@@ -1,7 +1,7 @@
 {
   "schema": "chiron-agent-rail/v1",
   "entry": "chiron.install",
-  "execution": "Agent interprets this declarative rail and invokes the pinned module procedures through actual host capabilities. No required script.",
+  "execution": "Apply these static routing contracts at Legis-compiled positions. Horus owns dispatch and Ada consumes each return.",
   "events": [
     "load",
     "user.go",
@@ -2261,5 +2261,17 @@
       "repair"
     ],
     "receipt": "recovery_effect"
+  },
+  "instruction_order": {
+    "actor": "legis",
+    "operator": "legis.compile",
+    "programs": [
+      "Execution",
+      "Healing"
+    ],
+    "entry": "references/patrons/legis/PROCEDURE.md",
+    "consumer": "horus",
+    "checkpoint": "ada.checkpoint",
+    "adapter": "scripts/dispatch.py"
   }
 }

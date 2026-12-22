@@ -1,0 +1,65 @@
+import json
+import os
+from pathlib import Path
+import sys
+import unittest
+from tempfile import TemporaryDirectory
+from shutil import copytree
+
+root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root/'skills/chiron-constellation/scripts'))
+from dispatch import bind, verify, REF
+
+class Installed(unittest.TestCase):
+    def setUp(self):
+        self.temp=TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.package=Path(os.environ['CHIRON_PACKAGE'])
+        self.manifest=dict(commission='smoke',authority='v1',execution='e1',
+                           cards=['a'],crossings=[])
+
+    def test_changed_compiler(self):
+        pkg=Path(self.temp.name)/'pkg'
+        copytree(self.package,pkg)
+        (pkg/'references/patrons/legis/scripts/legis.py').write_text('raise AssertionError')
+        with self.assertRaisesRegex(ValueError,'changed package'):
+            verify(pkg)
+
+    def test_missing_binding(self):
+        run=bind(self.package,self.manifest,self.temp.name,{})
+        with self.assertRaisesRegex(RuntimeError,'unbound recipient lovelace'):
+            run.run()
+        self.assertFalse(run.complete)
+
+    def test_consumption(self):
+        calls=[]
+        pending={}
+        def receive(op,frame):
+            calls.append((op,frame['phase']))
+            self.assertTrue(Path(frame['procedure']).is_file())
+            if frame['phase']=='execute':
+                self.assertEqual(frame['read_instruction']()['ticket'],frame['ticket'])
+                pending[frame['ticket']]=op
+            if frame['phase']=='review':
+                self.assertEqual(pending.pop(frame['ticket']),frame['result']['value'])
+                self.assertEqual(frame['result']['ticket'],frame['ticket'])
+                self.assertTrue(frame['observation'].startswith('canary:'))
+                self.assertEqual(frame['selection']['ticket'],frame['ticket'])
+            return dict(ticket=frame['ticket'],consumed=True,evidence='fixture',
+                        output=frame['output'],value=op,revision='v1',current=True,
+                        decision='dispatch' if frame['phase']=='select' else 'accept',
+                        imminent='local',epochal='consumer')
+        run=bind(self.package,self.manifest,self.temp.name,
+                 {'chiron-constellation':receive,'lovelace':receive})
+        with self.assertRaisesRegex(RuntimeError,'unbound recipient horus'):
+            run.run()
+        self.assertFalse(pending)
+        self.assertEqual(calls[:3],[('ada.checkpoint','select'),('chiron.install','execute'),
+                                    ('ada.checkpoint','review')])
+        self.assertEqual(sorted(row['matched_count'] for row in run.canary.matrix()),[0,1])
+        self.assertFalse(run.complete)
+
+    def test_mirror(self):
+        for f in verify(self.package)['horus']['files'].values():
+            self.assertEqual((root/f['repository_path']).read_bytes(),
+                             (self.package/f['path']).read_bytes())

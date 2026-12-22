@@ -29,12 +29,13 @@ Index the starting byte position and length of each document block, exact source
 
 ## 2. Instantiate distinct bindings
 
-Instantiate [the universe template](universe-template.json) into the working environment. Its ten separate bindings start unbound; fill their actual host actor or object bindings, readiness and installation receipts after checking the selected source revision and entry. The template is a schema and initial state, not evidence that installation has occurred.
+Instantiate [the universe template](universe-template.json) into the working environment. Its eleven separate bindings start unbound; fill their actual host actor or object bindings, readiness and installation receipts after checking the selected source revision and entry. The template is a schema and initial state, not evidence that installation has occurred.
 
 | Component | Kind | Entry identity | Actual binding |
 |---|---|---|---|
 | Chiron Constellation | Installation/execution node | chiron.install | Acting host agent installs the universe and opens the rail |
 | Horus | Actor / supervisor | horus.admit | Current responsible agent or authorized supervisory agent |
+| Legis | Actor/operator | legis.compile | Verify the instruction book and bind the compiler to Horus |
 | Hecate | Actor/operator | triple-hecate | Agent invokes the pinned expansion/reduction modes |
 | Jacquard | Actor/operator | jacquard | Agent applies the pinned authorized rubric procedure |
 | Ada Lovelace | Actor/operator | lovelace | Agent performs Bind, Order, Select at actual boundaries |
@@ -49,13 +50,15 @@ An actor may execute within the current agent, an isolated delegated agent or an
 
 Initialize durable storage in the current authorized workspace, defaulting to `.chiron/` when accessible. Save the active universe, compendium/index, exact source manifest, bindings and Pantheon rail alongside the Supergit registry, Canary matrix and tracking ledgers. Record installation provenance, selected procedures, scope and any availability gaps. If a backend exposes no filesystem, use an authorized durable file or artifact facility and record actual persistence and replay limits.
 
-## 3. Wire and activate the rail
+## 3. Bind instruction order and routing contracts
+
+Follow [host binding](host-binding.md). Resolve Legis before accepting construction. Verify the pinned compiler, book and Horus bridge, and bind Ada selection and consumption. Never treat the static Pantheon contracts as a replacement schedule.
 
 Read `pantheon-rail.json`. For each node resolve its actor or object pointer through bindings. Independently check every named output port against the destination input, guard, occurrence scope, receipt identity and actual reader. Bind global hooks to actual dispatch, read, return, checkpoint, diagnostic and termination boundaries. An absent automated event source means Horus must trigger the applicable operation directly at that boundary. Observer and ledger internals must not recursively observe themselves; their externally consumed records remain observable.
 
 Register expected mandatory and guarded nodes and returns before queueing work. Validate dependency and event graph, module availability and capability limits. Freeze the `universe` installation receipt with selected module revisions, compendium/index digests, rail revision, expected node catalog, actual bindings, host capabilities and open gaps. READY means the rail is installed with the exact admitted module procedures and an actual host binding for every applicable operation. A partial installation keeps unavailable work explicit and admits independently available actions.
 
-The rail is now active. An immediately supplied approved uberspec and go flows directly into horus.admit. Otherwise remain ready for the next authorized construction instruction. Installation and activation grant no independent authority to transmit data, incur costs or alter a user's product specification.
+The host is ready to compile. An approved uberspec and go starts legis.compile. Bind the resulting Admission instructions to the verified installation and actual commission. Otherwise remain ready for the next authorized construction instruction. Installation and activation grant no independent authority to transmit data, incur costs or alter a user's product specification.
 
 ## CC-01.1 · Recovery binding
 For dependency records with explicit repo and commit use those instead of the enclosing module in retrieval and literal headers. Before READY verify all six origins feed the current Ada frame, observations and Horus intervention, Ada feeds the intervention and its ordinary result routes back to the saved caller. Bind the event in every host including agent-only installations. Require a live dispatch and return capability or record the gap.
