@@ -11,11 +11,11 @@
     },
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "16b86eb7000750674d7d271b3a1c1ec650506329"
+      "commit": "99d451af912e182753ad7f37460e589ae44a8c7b"
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "16b86eb7000750674d7d271b3a1c1ec650506329"
+      "commit": "99d451af912e182753ad7f37460e589ae44a8c7b"
     },
     "jacquard": {
       "repo": "andyfunke/jacquard",

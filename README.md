@@ -13,3 +13,6 @@ This public entry package contains the complete installer, [universe template](s
 No external Python controller is required to activate or execute the agent rail. The current [Horus procedure](skills/horus/SKILL.md) is agent-operated. The previous Claude-assembled local controller and demarcation utilities remain in [legacy-local-reference](legacy-local-reference/README.md).
 
 A real delivered artifact and independent acceptance evidence determine shipment. The installed rail and static graph checks are infrastructure, and actual cloud execution still establishes the result.
+
+### Epochal swarm delivery
+Horus dispatches independent eligible epochs at host capacity, consumes qualified delivery envelopes, then runs a separate test-first integration epoch that wires actual producer and recipient ports. Canary observes runtime crossings and Megistus qualifies the wire matrix before root acceptance and Janus reduction.

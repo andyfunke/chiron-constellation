@@ -15,7 +15,12 @@
     "changed_prerequisite",
     "changed_premise",
     "qualified_root",
-    "termination"
+    "termination",
+    "swarm.slot_ready",
+    "swarm.epoch_delivered",
+    "wire.binding",
+    "wire.recipient_read",
+    "wire.qualified"
   ],
   "context_inputs": [
     "package",
@@ -41,7 +46,10 @@
     "child_qualified_if_applicable",
     "root_integration_if_applicable",
     "rival_rulings_if_applicable",
-    "all_required_epoch_qualified"
+    "all_required_epoch_qualified",
+    "expected_ports",
+    "swarm_rosters",
+    "epoch_deliveries"
   ],
   "nodes": [
     {
@@ -84,7 +92,8 @@
       "inputs": [
         "commission",
         "authority",
-        "root"
+        "root",
+        "expected_ports"
       ],
       "outputs": [
         "epoch"
@@ -248,9 +257,10 @@
       ],
       "outputs": [
         "epoch_qualified",
-        "defect"
+        "defect",
+        "epoch_delivery"
       ],
-      "acceptance": "Execute actual applicable compiler, frozen behavioral tests and independent recipient checks, then commit exact qualified epoch artifact.",
+      "acceptance": "Execute actual applicable compiler, frozen behavioral tests and independent recipient checks, then commit exact qualified epoch artifact. Return integration-ready epoch delivery envelope with exact artifact manifest, tests, branch commit/tree, provides/requires ports, concrete symbols, required bindings, controls, invocation receipts and disposition.",
       "failure": "reaper or defer"
     },
     {
@@ -382,7 +392,7 @@
       "outputs": [
         "resume_frame"
       ],
-      "acceptance": "Invalidate old/new dependent reader closure and watched absences; select saved node/occurrence and preserve healthy independent work.",
+      "acceptance": "Invalidate old/new dependent reader closure and watched absences; select saved node/occurrence and preserve healthy independent work. Reopen affected swarm delivery and wiring edges using the old and new dependency sets; preserve current healthy constituent deliveries.",
       "failure": "defer if prerequisite unavailable"
     },
     {
@@ -426,13 +436,15 @@
         "authority",
         "root_frozen_tests",
         "all_required_epoch_qualified",
-        "root_integration_if_applicable"
+        "root_integration_if_applicable",
+        "qualified_wiring",
+        "qualified_wire_matrix"
       ],
       "outputs": [
         "root_qualified",
         "defect"
       ],
-      "acceptance": "Integrate exact current child commits and accepted root tests; run actual compiler, native tests and recipient checks; verify exact delivered bytes.",
+      "acceptance": "Consume the exact qualified wired artifact, complete actual wire matrix, accepted epoch commits and frozen root tests. Independently verify the assembled root's actual required product and recipient behavior and accepted literal. Do not accept a root merely from locally qualified branches.",
       "failure": "reaper or defer"
     },
     {
@@ -458,14 +470,15 @@
       "inputs": [
         "authority",
         "release_snapshot",
-        "current_evidence"
+        "current_evidence",
+        "qualified_wire_matrix"
       ],
       "outputs": [
         "artifact",
         "report",
         "continuation"
       ],
-      "acceptance": "Deliver exact qualified artifact with source/test lineage and independent controls; return all partial work with open claims on terminal hold.",
+      "acceptance": "Deliver exact qualified artifact with source/test lineage and independent controls; return all partial work with open claims on terminal hold. Deliver the final qualified wire matrix, exact source/recipient effects and accepted child commit set for the product endpoint.",
       "failure": "defer and deliver recoverable partial"
     },
     {
@@ -519,6 +532,122 @@
       ],
       "acceptance": "Preserve exact current qualified work, raw failures, incomplete scope, owners, saved return and remaining allowance; do not grant root qualification.",
       "failure": "record terminal unresolved or missing observation"
+    },
+    {
+      "id": "horus.port_contract",
+      "actor": "horus",
+      "procedure": "Commission Jacquard source-derived common interface contract",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "commission",
+        "authority",
+        "root"
+      ],
+      "outputs": [
+        "expected_ports",
+        "defect",
+        "rivals"
+      ],
+      "acceptance": "Independently derive every required producer, recipient, actual port schema, guards, multiplicity, lifecycle and return binding from the literal spec; freeze common contracts before dependent construction.",
+      "failure": "reaper, janus or defer"
+    },
+    {
+      "id": "megistus.root_integration_testgen",
+      "actor": "trismegistus",
+      "procedure": "Hecate expansion/reduction and bidirectional Megistus root wiring Testgen",
+      "entry": "references/patrons/trismegistus/PROCEDURE.md",
+      "inputs": [
+        "authority",
+        "root",
+        "expected_ports"
+      ],
+      "outputs": [
+        "integration_tests",
+        "defect"
+      ],
+      "acceptance": "Freeze executable, independently discriminating root integration tests for required source edges, wrong/missing/stale/duplicate receivers and lawful controls before generating integration wiring. Other eligible source epochs continue.",
+      "failure": "reaper or defer"
+    },
+    {
+      "id": "horus.swarm_dispatch",
+      "actor": "horus",
+      "procedure": "Provision and dispatch actual independently eligible swarm workers",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "expected_ports",
+        "commission"
+      ],
+      "outputs": [
+        "epoch_dispatch",
+        "swarm_roster",
+        "defect"
+      ],
+      "acceptance": "Fill available authorized slots as independent contexts with exclusive write scope, shared allowance, exact epoch source and lease; record actual actor, dispatch and return address. Release capacity upon settlement; permit independent downstream phases when their own prerequisites qualify.",
+      "failure": "defer blocked slot, dispatch independent siblings"
+    },
+    {
+      "id": "horus.swarm_collect",
+      "actor": "horus",
+      "procedure": "Reconcile the expected swarm roster and actual epoch deliveries",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "epoch_deliveries",
+        "swarm_rosters",
+        "expected_ports",
+        "current_evidence"
+      ],
+      "outputs": [
+        "swarm_deliveries",
+        "defect",
+        "rivals"
+      ],
+      "acceptance": "Receive exact current qualified artifact/test/branch commitments and concrete provided/required ports for every independently required epoch; preserve missing and blocked slots. Final delivery set qualifies only when the required coverage is satisfied.",
+      "failure": "reaper, janus or defer affected joins"
+    },
+    {
+      "id": "horus.wire",
+      "actor": "horus",
+      "procedure": "Final wire-together Featuregen and integration epoch",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "root",
+        "authority",
+        "expected_ports",
+        "integration_tests",
+        "swarm_deliveries",
+        "root_frozen_tests",
+        "root_integration_if_applicable"
+      ],
+      "outputs": [
+        "wired_candidate",
+        "wire_matrix",
+        "defect",
+        "rivals"
+      ],
+      "acceptance": "Compose exact current accepted branch commits in integration-owned scope; connect actual producer exports to recipient implementations, imports, entrypoints, registrations, event subscriptions, lifecycle, callbacks and return routes. Record each expected binding and actual concrete symbols/source spans/commit pins. Detect collisions and return defective constituent interfaces to their owners.",
+      "failure": "janus for ownership/rivals, reaper for defective edges, defer if a required delivery is missing"
+    },
+    {
+      "id": "megistus.wire_gate",
+      "actor": "trismegistus",
+      "procedure": "Independent forward/reverse qualification of the integrated wire graph",
+      "entry": "references/patrons/trismegistus/PROCEDURE.md",
+      "inputs": [
+        "authority",
+        "expected_ports",
+        "integration_tests",
+        "wired_candidate",
+        "wire_matrix",
+        "current_evidence"
+      ],
+      "outputs": [
+        "qualified_wiring",
+        "qualified_wire_matrix",
+        "defect"
+      ],
+      "acceptance": "Execute frozen integration controls on the actual composed artifact, compiler/native and lawful/adverse recipient checks. Canary observes actual producer-to-recipient effects, and qualify all required wiring edges with current G1-G6 and exact accepted commit lineage. Retain observed matrix and open residuals.",
+      "failure": "reaper or defer"
     }
   ],
   "edges": [
@@ -553,14 +682,6 @@
       "consume": "root",
       "guard": "construction_endpoint",
       "scope": "run"
-    },
-    {
-      "from": "horus.epochs",
-      "emit": "epoch",
-      "to": "hecate.expand",
-      "consume": "epoch",
-      "guard": "epoch_eligible",
-      "scope": "each_epoch"
     },
     {
       "from": "hecate.expand",
@@ -985,6 +1106,286 @@
       "consume": "root_integration_if_applicable",
       "guard": "root_epoch_candidate",
       "scope": "root"
+    },
+    {
+      "from": "horus.admit",
+      "emit": "commission",
+      "to": "horus.port_contract",
+      "consume": "commission",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "from": "horus.admit",
+      "emit": "authority",
+      "to": "horus.port_contract",
+      "consume": "authority",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "from": "horus.admit",
+      "emit": "root",
+      "to": "horus.port_contract",
+      "consume": "root",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "horus.epochs",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "run"
+    },
+    {
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "megistus.root_integration_testgen",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "root"
+    },
+    {
+      "from": "horus.admit",
+      "emit": "root",
+      "to": "megistus.root_integration_testgen",
+      "consume": "root",
+      "guard": "construction_endpoint",
+      "scope": "root"
+    },
+    {
+      "from": "horus.admit",
+      "emit": "authority",
+      "to": "megistus.root_integration_testgen",
+      "consume": "authority",
+      "guard": "construction_endpoint",
+      "scope": "root"
+    },
+    {
+      "from": "horus.epochs",
+      "emit": "epoch",
+      "to": "horus.swarm_dispatch",
+      "consume": "epoch",
+      "guard": "epoch_eligible",
+      "scope": "each_epoch"
+    },
+    {
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "horus.swarm_dispatch",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "each_epoch"
+    },
+    {
+      "from": "horus.admit",
+      "emit": "commission",
+      "to": "horus.swarm_dispatch",
+      "consume": "commission",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "from": "horus.swarm_dispatch",
+      "emit": "epoch_dispatch",
+      "to": "hecate.expand",
+      "consume": "epoch",
+      "guard": "actual_slot_dispatched",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "horus.swarm_dispatch",
+      "emit": "swarm_roster",
+      "to": "horus.swarm_collect",
+      "consume": "swarm_rosters",
+      "guard": "roster_registered",
+      "scope": "run"
+    },
+    {
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_delivery",
+      "to": "horus.swarm_collect",
+      "consume": "epoch_deliveries",
+      "guard": "actual_epoch_delivery",
+      "scope": "run"
+    },
+    {
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "horus.swarm_collect",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "run"
+    },
+    {
+      "from": "horus.swarm_collect",
+      "emit": "swarm_deliveries",
+      "to": "horus.wire",
+      "consume": "swarm_deliveries",
+      "guard": "all_required_deliveries",
+      "scope": "root"
+    },
+    {
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "horus.wire",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "root"
+    },
+    {
+      "from": "megistus.root_integration_testgen",
+      "emit": "integration_tests",
+      "to": "horus.wire",
+      "consume": "integration_tests",
+      "guard": "integration_tests_frozen",
+      "scope": "root"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "horus.wire",
+      "consume": "root_frozen_tests",
+      "guard": "root_testgen",
+      "scope": "parent_root"
+    },
+    {
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_qualified",
+      "to": "horus.wire",
+      "consume": "root_integration_if_applicable",
+      "guard": "root_epoch_candidate",
+      "scope": "root"
+    },
+    {
+      "from": "horus.wire",
+      "emit": "wired_candidate",
+      "to": "megistus.wire_gate",
+      "consume": "wired_candidate",
+      "guard": "wire_candidate_returned",
+      "scope": "root"
+    },
+    {
+      "from": "horus.wire",
+      "emit": "wire_matrix",
+      "to": "megistus.wire_gate",
+      "consume": "wire_matrix",
+      "guard": "wire_candidate_returned",
+      "scope": "root"
+    },
+    {
+      "from": "horus.port_contract",
+      "emit": "expected_ports",
+      "to": "megistus.wire_gate",
+      "consume": "expected_ports",
+      "guard": "ports_frozen",
+      "scope": "root"
+    },
+    {
+      "from": "megistus.root_integration_testgen",
+      "emit": "integration_tests",
+      "to": "megistus.wire_gate",
+      "consume": "integration_tests",
+      "guard": "integration_tests_frozen",
+      "scope": "root"
+    },
+    {
+      "from": "megistus.wire_gate",
+      "emit": "qualified_wiring",
+      "to": "horus.root_join",
+      "consume": "qualified_wiring",
+      "guard": "all_required_wiring_qualified",
+      "scope": "root"
+    },
+    {
+      "from": "megistus.wire_gate",
+      "emit": "qualified_wire_matrix",
+      "to": "horus.root_join",
+      "consume": "qualified_wire_matrix",
+      "guard": "all_required_wiring_qualified",
+      "scope": "root"
+    },
+    {
+      "from": "megistus.wire_gate",
+      "emit": "qualified_wire_matrix",
+      "to": "horus.deliver",
+      "consume": "qualified_wire_matrix",
+      "guard": "qualified_root",
+      "scope": "run"
+    },
+    {
+      "from": "horus.port_contract",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "megistus.root_integration_testgen",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "horus.swarm_dispatch",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "horus.swarm_collect",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "horus.wire",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "megistus.wire_gate",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "horus.port_contract",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "from": "horus.swarm_collect",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "from": "horus.wire",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
     }
   ],
   "guards": {
@@ -1016,7 +1417,15 @@
     "material_rivals": "At least two supported alternatives predict different legitimate effects or collide on ownership.",
     "material_ruling": "A current pinned Janus result changes a relevant continuation or holds the material ambiguity.",
     "changed_diagnostic_evidence": "A distinct independent contrast or evidence revision changes the causal investigation.",
-    "root_epoch_candidate": "Root integration work produces a current independently checked candidate for the final root join."
+    "root_epoch_candidate": "Root integration work produces a current independently checked candidate for the final root join.",
+    "ports_frozen": "Current source-addressed shared port contracts are independently derived, versioned and admitted; unresolved mandatory ports hold only their dependent work.",
+    "actual_slot_dispatched": "A real eligible slot was granted, bound and dispatched to its identified actor under available capacity and shared allowance.",
+    "roster_registered": "Expected epoch slot, attempt, actor, branch, grants and return address are actually registered before dispatch.",
+    "actual_epoch_delivery": "The exact qualified worker return envelope, source/test/branch revision, files, ports and local tests are present and accepted.",
+    "all_required_deliveries": "The settled roster and source-derived expected epochs reconcile to all required current deliveries; missing/unknown/conflicting returns hold final integration without stopping siblings.",
+    "integration_tests_frozen": "Independent integration Testgen and six current judgments are frozen before actual root wiring.",
+    "wire_candidate_returned": "The integration owner returned real composed artifact bytes, exact merge parents and a source-addressed wire matrix.",
+    "all_required_wiring_qualified": "Independent current integration tests and actual recipient observations qualify every applicable required wire; missing or contested wiring remains open and prevents root acceptance."
   },
   "hook_bindings": [
     {
@@ -1103,6 +1512,32 @@
         "horus.resume"
       ],
       "effect": "Restore exact saved node; no duplicate uncertain effect."
+    },
+    {
+      "event": "eligible epoch slot or accepted test/feature return",
+      "nodes": [
+        "horus.swarm_dispatch",
+        "ada.checkpoint"
+      ],
+      "effect": "Fill real available independent worker capacity under one allowance; no global wait for unrelated epoch before its downstream phase."
+    },
+    {
+      "event": "actual swarm epoch delivery",
+      "nodes": [
+        "horus.swarm_collect",
+        "canary.actual",
+        "supergit.capture"
+      ],
+      "effect": "Reconcile delivery envelope and exact current qualified commits; actual receipt consumption."
+    },
+    {
+      "event": "actual wiring edge at integration",
+      "nodes": [
+        "canary.expected",
+        "canary.actual",
+        "supergit.capture"
+      ],
+      "effect": "Independently enumerate expected edges before wiring and observe real runtime recipient crossing."
     }
   ],
   "object_actions": {
@@ -1468,6 +1903,66 @@
       "type": "TerminalReceipt",
       "scope": "cut",
       "cardinality": "collection"
+    },
+    "expected_ports": {
+      "type": "ExpectedPortGraph",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "integration_tests": {
+      "type": "QualifiedIntegrationTests",
+      "scope": "root",
+      "cardinality": "one"
+    },
+    "epoch_dispatch": {
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "swarm_roster": {
+      "type": "SwarmRoster",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "swarm_rosters": {
+      "type": "SwarmRoster",
+      "scope": "run",
+      "cardinality": "collection"
+    },
+    "epoch_delivery": {
+      "type": "EpochDelivery",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "epoch_deliveries": {
+      "type": "EpochDelivery",
+      "scope": "root",
+      "cardinality": "complete_required_collection"
+    },
+    "swarm_deliveries": {
+      "type": "QualifiedSwarmDeliverySet",
+      "scope": "root",
+      "cardinality": "one"
+    },
+    "wired_candidate": {
+      "type": "WiredRootCandidate",
+      "scope": "root",
+      "cardinality": "one"
+    },
+    "wire_matrix": {
+      "type": "WireMatrix",
+      "scope": "root",
+      "cardinality": "one"
+    },
+    "qualified_wiring": {
+      "type": "QualifiedWiring",
+      "scope": "root",
+      "cardinality": "one"
+    },
+    "qualified_wire_matrix": {
+      "type": "QualifiedWireMatrix",
+      "scope": "root",
+      "cardinality": "one"
     }
   },
   "type_adapters": [

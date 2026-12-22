@@ -4,9 +4,9 @@
   "instance": null,
   "workspace": null,
   "authority": null,
-  "rail_sha256": "a4c067ed94f52b0d89f05ccc36868145389ae2a7482b94523a381fc311b6547f",
-  "compendium_sha256": "0e4c9d62a56ea0f36524dbfaa00694c15e74700eeefe5d6b871919ef279ae1b1",
-  "source_register_sha256": "738953db308f91dd0d37810af9a489bea8369968738aeb3bd791c13a6baa90bb",
+  "rail_sha256": "c1b5fac9f9b943330ac3993a9a698178c43d5a230f11a7cc3370b62671cd21fb",
+  "compendium_sha256": "608077f17783297adcfb8106788cd54012fc88587436749dea46fd5e74580033",
+  "source_register_sha256": "f3990f97bb468097d1608ae876265d4a9ffbc81b3a3297f36522d7975aaa8787",
   "bindings": {
     "canary": {
       "module": "canary",
@@ -23,7 +23,7 @@
       "module": "chiron-ledgers",
       "kind": "object",
       "repo": "andyfunke/horus",
-      "commit": "16b86eb7000750674d7d271b3a1c1ec650506329",
+      "commit": "99d451af912e182753ad7f37460e589ae44a8c7b",
       "entry": "references/patrons/chiron-ledgers/PROCEDURE.md",
       "entry_sha256": "7d9782ef5897643ea0568c2bf215e921a9106d427f6aa9346aae23f25be3a71a",
       "host_binding": null,
@@ -34,9 +34,9 @@
       "module": "horus",
       "kind": "actor",
       "repo": "andyfunke/horus",
-      "commit": "16b86eb7000750674d7d271b3a1c1ec650506329",
+      "commit": "99d451af912e182753ad7f37460e589ae44a8c7b",
       "entry": "references/patrons/horus/PROCEDURE.md",
-      "entry_sha256": "3d5e4ed3d4c7131cd33d46dd43ac4ff85f6f9a60350b2da8999f5f61429f2bc4",
+      "entry_sha256": "6122436bdc31458cde4379ba109098c15bb4bf5a780d7721b15ee16e351173b5",
       "host_binding": null,
       "status": "unbound",
       "receipt": null
@@ -147,7 +147,13 @@
     "horus.deliver",
     "horus.reproduce",
     "horus.settle",
-    "horus.partial"
+    "horus.partial",
+    "horus.port_contract",
+    "megistus.root_integration_testgen",
+    "horus.swarm_dispatch",
+    "horus.swarm_collect",
+    "horus.wire",
+    "megistus.wire_gate"
   ],
   "hook_events": [
     "load",
@@ -157,7 +163,10 @@
     "settled_cut",
     "material_rivals",
     "blocked or uncertain continuation",
-    "changed prerequisite or premise"
+    "changed prerequisite or premise",
+    "eligible epoch slot or accepted test/feature return",
+    "actual swarm epoch delivery",
+    "actual wiring edge at integration"
   ],
   "installation_receipt": null,
   "gaps": []

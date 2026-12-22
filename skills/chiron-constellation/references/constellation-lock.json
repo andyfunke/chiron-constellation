@@ -24,7 +24,7 @@
     },
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "16b86eb7000750674d7d271b3a1c1ec650506329",
+      "commit": "99d451af912e182753ad7f37460e589ae44a8c7b",
       "entry": "references/patrons/chiron-ledgers/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -59,7 +59,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "16b86eb7000750674d7d271b3a1c1ec650506329",
+      "commit": "99d451af912e182753ad7f37460e589ae44a8c7b",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "constellation-lock.json": {
@@ -77,18 +77,18 @@
           "git_blob": "9ae1ea7916d32fd249622436bd3d682f56d7506e"
         },
         "PROCEDURE.md": {
+          "sha256": "6122436bdc31458cde4379ba109098c15bb4bf5a780d7721b15ee16e351173b5",
           "path": "references/patrons/horus/PROCEDURE.md",
           "repository_path": "skills/horus/SKILL.md",
-          "sha256": "3d5e4ed3d4c7131cd33d46dd43ac4ff85f6f9a60350b2da8999f5f61429f2bc4",
-          "bytes": 5527,
-          "git_blob": "641498ae2c2deecca9102a8cadf0a0eff52b65d9"
+          "git_blob": "08d2cd29c7b6e169c2a2a148c021b8e4026c3579",
+          "bytes": 6325
         },
         "references/agent-execution.md": {
+          "sha256": "ffc74fef384034f025cbffa22704ba1b9baa9adee4036f299dc4e83503e07d54",
           "path": "references/patrons/horus/references/agent-execution.md",
           "repository_path": "skills/horus/references/agent-execution.md",
-          "sha256": "df968a1b429354987e8713631253aa7c7da2f1ce861f398b39a52597fa89a937",
-          "bytes": 8313,
-          "git_blob": "2d7b0311e4b0d8ac1c4d65ba58698d4836aa9173"
+          "git_blob": "288a591472f451d32369e5b8f965210b2973e73f",
+          "bytes": 8771
         },
         "references/genesis-round.md": {
           "path": "references/patrons/horus/references/genesis-round.md",
@@ -96,6 +96,13 @@
           "sha256": "3229b5fa3da654d5c9a31963e2dabb84af3c6bbcffca10fb425f486af65999fc",
           "bytes": 8387,
           "git_blob": "c8d88b05e5a9b253445ac98022c1b12c27d3c343"
+        },
+        "references/swarm-delivery.md": {
+          "sha256": "a4f62c8a343d34fc028a11d897419b2de1db8d887d37f8747733e35f3886c1a2",
+          "path": "references/patrons/horus/references/swarm-delivery.md",
+          "repository_path": "skills/horus/references/swarm-delivery.md",
+          "git_blob": "ca85ab5a9d1a0f0860a8134e9c4207d9725043e3",
+          "bytes": 4696
         }
       }
     },

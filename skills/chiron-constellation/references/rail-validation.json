@@ -1,14 +1,12 @@
 {
-  "node_count": 28,
-  "edge_count": 58,
-  "port_count": 54,
-  "guards": 29,
-  "hooks": 8,
-  "dynamic_routes": 5,
-  "reachable_with_hooks": 28,
+  "node_count": 34,
+  "edge_count": 92,
+  "port_count": 66,
+  "guards": 37,
+  "hooks": 11,
+  "reachable_with_hooks": 34,
   "unreachable": [],
-  "testgen_gate": true,
-  "all_defect_producers_routed": true,
-  "required_install_heal_release_routes": true,
-  "scope": "static rail graph and port checks, not live actor execution"
+  "bad_edges": [],
+  "unrouted_defects": [],
+  "scope": "static graph, port, and defect-route checks; live swarm execution unverified"
 }
