@@ -32,3 +32,6 @@ Initialize the host's durable working ledgers for source, expected duties, actua
 ## Tool and host boundaries
 
 Operate directly through host capabilities; an external Python orchestrator is unnecessary. Supply actual Git, filesystem, execution and independent verification tools when the host offers them. If no such capability is exposed, record the precise missing observation and pursue independently eligible duties without claiming unsupported artifact acceptance. Keep all user data within the approved account and scope. Use the connected authorized intelligence for healing, and apply the user's actual provider boundaries. The initial `go` never authorizes unrelated publication, ungranted external data transfer or a change to the intended product.
+
+## CC-01.1 · All Megistus crossings
+Use the rail recovery circuit throughout Testgen, planning, construction, integration and corrective work. Preserve failed attempts and counterexamples. Resume the earliest affected crossing with protected controls and recheck actual joins.

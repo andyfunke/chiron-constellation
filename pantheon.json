@@ -7,43 +7,43 @@
   "skills": {
     "canary": {
       "repo": "andyfunke/canary",
-      "commit": "b25b3b69d21ba0a83333c3dafad0a8f4cf41439a"
+      "commit": "7a5ff87f51640497187f454780b13442ece34bd4"
     },
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "99d451af912e182753ad7f37460e589ae44a8c7b"
+      "commit": "1456ee6d4e4a9af1f08a0d3380387058657a897d"
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "99d451af912e182753ad7f37460e589ae44a8c7b"
+      "commit": "1456ee6d4e4a9af1f08a0d3380387058657a897d"
     },
     "jacquard": {
       "repo": "andyfunke/jacquard",
-      "commit": "b385664fc65a423cb337452501efff32678756c2"
+      "commit": "1637a7671ed4da653c533adc43d6fcbf4774b9dc"
     },
     "janus": {
       "repo": "andyfunke/janus",
-      "commit": "bfa81085d629be4b2a07f2fa4f06e42e2de3cef2"
+      "commit": "d83b4a66ab9fa04f4937079b2ba08aa22ee8c60e"
     },
     "lovelace": {
       "repo": "andyfunke/lovelace",
-      "commit": "c8f999b2302d6642a6b434ed4b7fb9ade8adf947"
+      "commit": "a3d762a43137237d1e13bfb3d2c39eb1c2335957"
     },
     "reaper": {
       "repo": "andyfunke/reaper",
-      "commit": "63f9b375803bae2084b99efd9eaa765eb2affd91"
+      "commit": "b072f3148c628b2a761a336b53cf21c295fa1387"
     },
     "supergit": {
       "repo": "andyfunke/supergit",
-      "commit": "1802fcefa5b56ca4408f30c82bf968fa4611693f"
+      "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
     },
     "triple-hecate": {
       "repo": "andyfunke/triple-hecate",
-      "commit": "862c7f6f1383acd469b11d486dfc116720672b61"
+      "commit": "bbf516e39928101c1797260ee320cba5174056b1"
     },
     "trismegistus": {
       "repo": "andyfunke/trismegistus",
-      "commit": "33fa30db292140a9d4330065ced73f7c6a9da1d7"
+      "commit": "8e8c5b34f89d1cd8e94b6be9cf2f10f6f1310833"
     }
   }
 }

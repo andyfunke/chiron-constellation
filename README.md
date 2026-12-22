@@ -16,3 +16,16 @@ A real delivered artifact and independent acceptance evidence determine shipment
 
 ### Epochal swarm delivery
 Horus dispatches independent eligible epochs at host capacity, consumes qualified delivery envelopes, then runs a separate test-first integration epoch that wires actual producer and recipient ports. Canary observes runtime crossings and Megistus qualifies the wire matrix before root acceptance and Janus reduction.
+
+## CC-01.1 convergence recovery
+
+Horus hands stalled Megistus work to Lovelace and returns the observed consequences to the saved caller. Follow the [agent procedure](skills/chiron-constellation/references/rail-execution.md). The optional host adapter checks one handoff. Use a serialized durable mapping and retain the append-only history separately. Reconcile a pending claim under Horus before releasing it. No automatic retry follows a timeout.
+
+Run the bounded callback checks from this repository with Python 3.10 or later.
+
+```sh
+python -B tests/test_loop.py skills/chiron-constellation
+python -B tests/extra.py skills/chiron-constellation
+```
+
+These checks use controlled operators. Cloud execution requires actual host bindings and independent recipient evidence.

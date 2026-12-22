@@ -20,7 +20,8 @@
     "swarm.epoch_delivered",
     "wire.binding",
     "wire.recipient_read",
-    "wire.qualified"
+    "wire.qualified",
+    "megistus.convergence_stalled"
   ],
   "context_inputs": [
     "package",
@@ -165,7 +166,8 @@
       ],
       "outputs": [
         "test_candidate",
-        "defect"
+        "defect",
+        "convergence_frame"
       ],
       "acceptance": "Produce executable discriminating tests and independent expectations from source; freeze exact candidate revision before code exists.",
       "failure": "reaper or defer"
@@ -183,7 +185,8 @@
       ],
       "outputs": [
         "frozen_tests",
-        "defect"
+        "defect",
+        "convergence_frame"
       ],
       "acceptance": "Independently qualify executable test inventory, G1-G6 and exhaustion on the exact revision; commit qualified Testgen; if open return the counterexample upward.",
       "failure": "reaper; defer if unavailable"
@@ -200,7 +203,8 @@
       ],
       "outputs": [
         "qualified_plan",
-        "defect"
+        "defect",
+        "convergence_frame"
       ],
       "acceptance": "Consume actual source and frozen tests; qualify the plan crossing in both directions.",
       "failure": "reaper or defer"
@@ -218,7 +222,8 @@
       ],
       "outputs": [
         "candidate_code",
-        "defect"
+        "defect",
+        "convergence_frame"
       ],
       "acceptance": "Consume exact source, tests and plan and generate actual source artifact; qualify the crossing.",
       "failure": "reaper or defer"
@@ -563,7 +568,8 @@
       ],
       "outputs": [
         "integration_tests",
-        "defect"
+        "defect",
+        "convergence_frame"
       ],
       "acceptance": "Freeze executable, independently discriminating root integration tests for required source edges, wrong/missing/stale/duplicate receivers and lawful controls before generating integration wiring. Other eligible source epochs continue.",
       "failure": "reaper or defer"
@@ -644,10 +650,28 @@
       "outputs": [
         "qualified_wiring",
         "qualified_wire_matrix",
-        "defect"
+        "defect",
+        "convergence_frame"
       ],
       "acceptance": "Execute frozen integration controls on the actual composed artifact, compiler/native and lawful/adverse recipient checks. Canary observes actual producer-to-recipient effects, and qualify all required wiring edges with current G1-G6 and exact accepted commit lineage. Retain observed matrix and open residuals.",
       "failure": "reaper or defer"
+    },
+    {
+      "id": "horus.intervene",
+      "actor": "horus",
+      "procedure": "Consume the selected recovery and return its actual consequences",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "convergence_frame",
+        "continuation_decision"
+      ],
+      "outputs": [
+        "recovery_effect",
+        "blocker",
+        "changed_premise"
+      ],
+      "acceptance": "Match the current stalled frame and decision. Observe the selected authorized operation and actual saved recipient read. Preserve unqualified work.",
+      "failure": "Reconcile uncertain effects or defer the actual blocker."
     }
   ],
   "edges": [
@@ -1386,6 +1410,174 @@
       "consume": "rivals",
       "guard": "material_rivals",
       "scope": "affected_occurrence"
+    },
+    {
+      "from": "megistus.testgen",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.testgen",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.testgen",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.plan",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.plan",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.plan",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.code",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.code",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.code",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.root_integration_testgen",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.root_integration_testgen",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.root_integration_testgen",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.wire_gate",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.wire_gate",
+      "emit": "convergence_frame",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "megistus.wire_gate",
+      "emit": "convergence_frame",
+      "to": "horus.intervene",
+      "consume": "convergence_frame",
+      "guard": "convergence_stalled",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "ada.checkpoint",
+      "emit": "continuation_decision",
+      "to": "horus.intervene",
+      "consume": "continuation_decision",
+      "guard": "recovery_selected",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "horus.intervene",
+      "emit": "blocker",
+      "to": "horus.defer",
+      "consume": "blocker",
+      "guard": "recovery_blocked",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "horus.intervene",
+      "emit": "changed_premise",
+      "to": "horus.reopen",
+      "consume": "changed_premise",
+      "guard": "recovery_changed",
+      "scope": "same_occurrence"
     }
   ],
   "guards": {
@@ -1425,7 +1617,11 @@
     "all_required_deliveries": "The settled roster and source-derived expected epochs reconcile to all required current deliveries; missing/unknown/conflicting returns hold final integration without stopping siblings.",
     "integration_tests_frozen": "Independent integration Testgen and six current judgments are frozen before actual root wiring.",
     "wire_candidate_returned": "The integration owner returned real composed artifact bytes, exact merge parents and a source-addressed wire matrix.",
-    "all_required_wiring_qualified": "Independent current integration tests and actual recipient observations qualify every applicable required wire; missing or contested wiring remains open and prevents root acceptance."
+    "all_required_wiring_qualified": "Independent current integration tests and actual recipient observations qualify every applicable required wire; missing or contested wiring remains open and prevents root acceptance.",
+    "convergence_stalled": "Confirmed cycle or settled non-advancement. Preserve independent defects and suspend only this method.",
+    "recovery_selected": "Current supervisory disposition for this exact stalled occurrence, including a silent worker disposition.",
+    "recovery_blocked": "Saved caller has an actual unresolved prerequisite or uncertain effect.",
+    "recovery_changed": "Qualified changed premise and observed effect require reopening affected readers."
   },
   "hook_bindings": [
     {
@@ -1538,6 +1734,14 @@
         "supergit.capture"
       ],
       "effect": "Independently enumerate expected edges before wiring and observe real runtime recipient crossing."
+    },
+    {
+      "event": "megistus.convergence_stalled",
+      "nodes": [
+        "ada.checkpoint",
+        "horus.intervene"
+      ],
+      "effect": "Use the saved frame once. Coalesce overlapping hooks and never initiate a nested review of an unchanged ancestral obstruction."
     }
   ],
   "object_actions": {
@@ -1590,6 +1794,12 @@
       "output": "descendant_artifact",
       "target": "horus.reproduce.artifact",
       "condition": "Exactly two commissioned native reproduction edges, each consumes the immediately preceding qualified installed artifact and identical source; stop after grandchild."
+    },
+    {
+      "source": "horus.intervene",
+      "output": "recovery_effect",
+      "target": "Saved Megistus node and caller in the original frame",
+      "condition": "Observed ordinary effect with current matching claim and program. Deliver once and re-examine. Changed premises and deferrals take their own routes."
     }
   ],
   "record_envelope": {
@@ -1963,6 +2173,16 @@
       "type": "QualifiedWireMatrix",
       "scope": "root",
       "cardinality": "one"
+    },
+    "convergence_frame": {
+      "type": "ConvergenceFrame",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "recovery_effect": {
+      "type": "RecoveryEffect",
+      "scope": "occurrence",
+      "cardinality": "one"
     }
   },
   "type_adapters": [
@@ -1975,6 +2195,16 @@
       "from": "DefectReceipt",
       "to": "TerminalReceipt",
       "meaning": "Defect settlement includes raw terminal evidence."
+    },
+    {
+      "from": "ConvergenceFrame",
+      "to": "ExecutionFrame",
+      "meaning": "Project frame from the same current stalled occurrence without dropping caller identity."
+    },
+    {
+      "from": "ConvergenceFrame",
+      "to": "Evidence",
+      "meaning": "Project current_observations from the same current stalled occurrence without dropping caller identity."
     }
   ],
   "special_routes": [
@@ -1990,5 +2220,46 @@
       "condition": "same node admits dynamically recursive children",
       "rule": "Instantiate each child with its parent scope and require its current qualified return at the proper parent join."
     }
-  ]
+  ],
+  "recovery": {
+    "event": "megistus.convergence_stalled",
+    "origins": [
+      "megistus.testgen",
+      "megistus.test_gate",
+      "megistus.plan",
+      "megistus.code",
+      "megistus.root_integration_testgen",
+      "megistus.wire_gate"
+    ],
+    "identity": [
+      "run",
+      "epoch",
+      "node",
+      "caller",
+      "occurrence",
+      "attempt",
+      "authority_revision",
+      "evidence_revision"
+    ],
+    "decision": "ada.checkpoint",
+    "supervisor": "horus.intervene",
+    "holds": [
+      "hold",
+      "preserve",
+      "authority",
+      "reconcile",
+      "exhausted"
+    ],
+    "movements": [
+      "fresh",
+      "other",
+      "observe",
+      "hecate",
+      "jacquard",
+      "janus",
+      "reaper",
+      "repair"
+    ],
+    "receipt": "recovery_effect"
+  }
 }
