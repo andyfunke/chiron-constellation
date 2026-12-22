@@ -1,0 +1,1499 @@
+{
+  "schema": "chiron-agent-rail/v1",
+  "entry": "chiron.install",
+  "execution": "Agent interprets this declarative rail and invokes the pinned module procedures through actual host capabilities. No required script.",
+  "events": [
+    "load",
+    "user.go",
+    "epoch.admitted",
+    "dispatch",
+    "actual_read",
+    "return",
+    "settled_cut",
+    "material_rivals",
+    "defect",
+    "changed_prerequisite",
+    "changed_premise",
+    "qualified_root",
+    "termination"
+  ],
+  "context_inputs": [
+    "package",
+    "user.go",
+    "uberspec",
+    "universe",
+    "commission",
+    "authority",
+    "epoch",
+    "root",
+    "frame",
+    "actual_read",
+    "settled_cut",
+    "read_receipts",
+    "current_evidence",
+    "rivals",
+    "repair_grant",
+    "blocker",
+    "changed_prerequisite_or_reconciled_effect",
+    "reproduction_commission",
+    "terminal_node_receipts",
+    "saved_continuations_if_applicable",
+    "child_qualified_if_applicable",
+    "root_integration_if_applicable",
+    "rival_rulings_if_applicable",
+    "all_required_epoch_qualified"
+  ],
+  "nodes": [
+    {
+      "id": "chiron.install",
+      "actor": "chiron-constellation",
+      "procedure": "Install the pinned universe",
+      "entry": "SKILL.md",
+      "inputs": [
+        "package"
+      ],
+      "outputs": [
+        "universe"
+      ],
+      "acceptance": "Resolve and verify every selected module, compile the literal compendium, bind host actions, register rail and persist installation receipt.",
+      "failure": "defer impacted capability only"
+    },
+    {
+      "id": "horus.admit",
+      "actor": "horus",
+      "procedure": "Admit commission",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "universe",
+        "user.go",
+        "uberspec"
+      ],
+      "outputs": [
+        "commission",
+        "authority",
+        "root"
+      ],
+      "acceptance": "Bind exact specification bytes, authority, scope, endpoint, independent controls, capacities and data boundary.",
+      "failure": "defer"
+    },
+    {
+      "id": "horus.epochs",
+      "actor": "horus",
+      "procedure": "Enumerate and provision epochs",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "commission",
+        "authority",
+        "root"
+      ],
+      "outputs": [
+        "epoch"
+      ],
+      "acceptance": "Derive stable source-node inventory independently, provision owned branch/worktree and caller for each eligible node; record expected graph.",
+      "failure": "defer node; dispatch independent siblings"
+    },
+    {
+      "id": "hecate.expand",
+      "actor": "triple-hecate",
+      "procedure": "EXPAND, all three tiers",
+      "entry": "references/patrons/triple-hecate/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "authority"
+      ],
+      "outputs": [
+        "obligations",
+        "rivals",
+        "defect"
+      ],
+      "acceptance": "Enumerate all consequential node obligations, negative cases, conditions, dependencies and unresolved alternatives against literal source.",
+      "failure": "reaper or defer"
+    },
+    {
+      "id": "jacquard.bind",
+      "actor": "jacquard",
+      "procedure": "Recover authority and freeze rubric",
+      "entry": "references/patrons/jacquard/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "authority",
+        "obligations"
+      ],
+      "outputs": [
+        "rubric",
+        "defect"
+      ],
+      "acceptance": "Bind receiver, independent expected effects, adverse and invariant twins, conditions and join acceptance.",
+      "failure": "reaper or defer"
+    },
+    {
+      "id": "hecate.reduce",
+      "actor": "triple-hecate",
+      "procedure": "CONTRACT, all three tiers under the test obligation preservation charter",
+      "entry": "references/patrons/triple-hecate/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "obligations",
+        "rubric"
+      ],
+      "outputs": [
+        "reduced_obligations",
+        "defect"
+      ],
+      "acceptance": "Reduce only under evidence preserving all covered effects, exclusions and counterexamples; return exhaustive residuals.",
+      "failure": "reaper or defer"
+    },
+    {
+      "id": "megistus.testgen",
+      "actor": "trismegistus",
+      "procedure": "Testgen, upward and downward checking",
+      "entry": "references/patrons/trismegistus/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "authority",
+        "rubric",
+        "reduced_obligations"
+      ],
+      "outputs": [
+        "test_candidate",
+        "defect"
+      ],
+      "acceptance": "Produce executable discriminating tests and independent expectations from source; freeze exact candidate revision before code exists.",
+      "failure": "reaper or defer"
+    },
+    {
+      "id": "megistus.test_gate",
+      "actor": "trismegistus",
+      "procedure": "Six independent forward and backward judgments",
+      "entry": "references/patrons/trismegistus/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "authority",
+        "rubric",
+        "test_candidate"
+      ],
+      "outputs": [
+        "frozen_tests",
+        "defect"
+      ],
+      "acceptance": "Independently qualify executable test inventory, G1-G6 and exhaustion on the exact revision; commit qualified Testgen; if open return the counterexample upward.",
+      "failure": "reaper; defer if unavailable"
+    },
+    {
+      "id": "megistus.plan",
+      "actor": "trismegistus",
+      "procedure": "Featuregen: lower to pseudocode",
+      "entry": "references/patrons/trismegistus/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "authority",
+        "frozen_tests"
+      ],
+      "outputs": [
+        "qualified_plan",
+        "defect"
+      ],
+      "acceptance": "Consume actual source and frozen tests; qualify the plan crossing in both directions.",
+      "failure": "reaper or defer"
+    },
+    {
+      "id": "megistus.code",
+      "actor": "trismegistus",
+      "procedure": "Featuregen: lower to implementation",
+      "entry": "references/patrons/trismegistus/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "authority",
+        "frozen_tests",
+        "qualified_plan"
+      ],
+      "outputs": [
+        "candidate_code",
+        "defect"
+      ],
+      "acceptance": "Consume exact source, tests and plan and generate actual source artifact; qualify the crossing.",
+      "failure": "reaper or defer"
+    },
+    {
+      "id": "horus.epoch_join",
+      "actor": "horus",
+      "procedure": "Featuregen: compose node",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "authority",
+        "frozen_tests",
+        "candidate_code",
+        "child_qualified_if_applicable"
+      ],
+      "outputs": [
+        "epoch_candidate",
+        "defect",
+        "rivals"
+      ],
+      "acceptance": "Join accepted local files and any required current child revisions, preserve tests and exact paths; detect conflicts.",
+      "failure": "janus or reaper or defer"
+    },
+    {
+      "id": "horus.epoch_qualify",
+      "actor": "horus",
+      "procedure": "Commission independent epoch qualification",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "epoch",
+        "authority",
+        "rubric",
+        "frozen_tests",
+        "epoch_candidate"
+      ],
+      "outputs": [
+        "epoch_qualified",
+        "defect"
+      ],
+      "acceptance": "Execute actual applicable compiler, frozen behavioral tests and independent recipient checks, then commit exact qualified epoch artifact.",
+      "failure": "reaper or defer"
+    },
+    {
+      "id": "canary.expected",
+      "actor": "canary",
+      "procedure": "Interpolate expected placements before dispatch",
+      "entry": "references/patrons/canary/PROCEDURE.md",
+      "inputs": [
+        "authority",
+        "frame"
+      ],
+      "outputs": [
+        "placement_roster"
+      ],
+      "acceptance": "Derive expected graph and actual node-consumption placements independently; register current revision, guard, reader and multiplicity.",
+      "failure": "reaper or defer affected placement"
+    },
+    {
+      "id": "canary.actual",
+      "actor": "canary",
+      "procedure": "Observe actual consumption boundary",
+      "entry": "references/patrons/canary/PROCEDURE.md",
+      "inputs": [
+        "placement_roster",
+        "actual_read"
+      ],
+      "outputs": [
+        "read_receipt"
+      ],
+      "acceptance": "Capture exact value/effect, actor, recipient, site, attempt, ordinal, fence and raw receipt; preserve missing or transport-only observations.",
+      "failure": "reaper if discrepant"
+    },
+    {
+      "id": "canary.settle",
+      "actor": "canary",
+      "procedure": "Reconcile complete expected and observed cut",
+      "entry": "references/patrons/canary/PROCEDURE.md",
+      "inputs": [
+        "placement_roster",
+        "settled_cut",
+        "read_receipts"
+      ],
+      "outputs": [
+        "matrix"
+      ],
+      "acceptance": "Preserve actual recipient qualifications, discrepancies, unknowns, omissions, stale reads, passing controls and denominators.",
+      "failure": "reaper"
+    },
+    {
+      "id": "ada.checkpoint",
+      "actor": "lovelace",
+      "procedure": "Bind, Order, Select at actual boundaries",
+      "entry": "references/patrons/lovelace/PROCEDURE.md",
+      "inputs": [
+        "frame",
+        "current_observations"
+      ],
+      "outputs": [
+        "continuation_decision"
+      ],
+      "acceptance": "Apply pinned imminent and epochal predictions, preserve live leases, choose one eligible return or substantiated silent disposition.",
+      "failure": "defer or reaper"
+    },
+    {
+      "id": "janus.compare",
+      "actor": "janus",
+      "procedure": "Frame, fork, project, contest, reconcile, intersect, probe or reopen as applicable",
+      "entry": "references/patrons/janus/PROCEDURE.md",
+      "inputs": [
+        "authority",
+        "rivals",
+        "rubric",
+        "current_evidence"
+      ],
+      "outputs": [
+        "rival_ruling",
+        "defect"
+      ],
+      "acceptance": "Compare material conflicting predictions or ownership, preserve shared work, distinguish alternatives; report a selected/defeated/held disposition.",
+      "failure": "defer if unresolved"
+    },
+    {
+      "id": "reaper.inquire",
+      "actor": "reaper",
+      "procedure": "Register, instrument, qualify, accumulate, reconcile, localize, transpose, contrast, explain, separate and recur",
+      "entry": "references/patrons/reaper/PROCEDURE.md",
+      "inputs": [
+        "authority",
+        "matrix",
+        "settled_cut",
+        "current_evidence"
+      ],
+      "outputs": [
+        "finding",
+        "unresolved",
+        "rivals"
+      ],
+      "acceptance": "Consume entire reached defect and contrary-success population; derive bounded causal hypothesis, actual distinguishing test and responsible source node; no self-granted repair.",
+      "failure": "defer if finding not independently supported"
+    },
+    {
+      "id": "horus.flash",
+      "actor": "horus",
+      "procedure": "Flash Healing through authorized connected intelligence",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "authority",
+        "finding",
+        "epoch",
+        "repair_grant"
+      ],
+      "outputs": [
+        "changed_premise",
+        "defect"
+      ],
+      "acceptance": "Apply pinned relevant God procedures, preserve source promise and original branch; commit independently qualified correction to responsible epoch exactly.",
+      "failure": "defer or reaper on materially changed evidence"
+    },
+    {
+      "id": "horus.reopen",
+      "actor": "horus",
+      "procedure": "Return changed premise to the smallest responsible spool node",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "changed_premise",
+        "epoch",
+        "current_evidence"
+      ],
+      "outputs": [
+        "resume_frame"
+      ],
+      "acceptance": "Invalidate old/new dependent reader closure and watched absences; select saved node/occurrence and preserve healthy independent work.",
+      "failure": "defer if prerequisite unavailable"
+    },
+    {
+      "id": "horus.defer",
+      "actor": "horus",
+      "procedure": "Wright Brothers deferral",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "frame",
+        "blocker",
+        "current_evidence"
+      ],
+      "outputs": [
+        "saved_continuation"
+      ],
+      "acceptance": "Persist exact caller, branch revision, owner, blocker, failed attempt and required reopening condition; keep independent duties eligible.",
+      "failure": "hold until actual changed evidence"
+    },
+    {
+      "id": "horus.resume",
+      "actor": "horus",
+      "procedure": "Reconcile and restore saved continuation",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "saved_continuation",
+        "changed_prerequisite_or_reconciled_effect"
+      ],
+      "outputs": [
+        "resume_frame"
+      ],
+      "acceptance": "Verify exact authority, current input revision, branch lineage and matching return; do not resend an uncertain effect.",
+      "failure": "defer"
+    },
+    {
+      "id": "horus.root_join",
+      "actor": "horus",
+      "procedure": "Compose current root and run independent root controls",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "root",
+        "authority",
+        "root_frozen_tests",
+        "all_required_epoch_qualified",
+        "root_integration_if_applicable"
+      ],
+      "outputs": [
+        "root_qualified",
+        "defect"
+      ],
+      "acceptance": "Integrate exact current child commits and accepted root tests; run actual compiler, native tests and recipient checks; verify exact delivered bytes.",
+      "failure": "reaper or defer"
+    },
+    {
+      "id": "horus.reduce",
+      "actor": "horus",
+      "procedure": "Janus final reduction from qualified rulings",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "root_qualified",
+        "rival_rulings_if_applicable"
+      ],
+      "outputs": [
+        "release_snapshot"
+      ],
+      "acceptance": "Archive exact defeated alternatives with evidence, then retire authorized active refs; preserve qualified branches and reproducible join.",
+      "failure": "defer reduction if unsafe"
+    },
+    {
+      "id": "horus.deliver",
+      "actor": "horus",
+      "procedure": "Deliver root and close actual requested endpoint",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "authority",
+        "release_snapshot",
+        "current_evidence"
+      ],
+      "outputs": [
+        "artifact",
+        "report",
+        "continuation"
+      ],
+      "acceptance": "Deliver exact qualified artifact with source/test lineage and independent controls; return all partial work with open claims on terminal hold.",
+      "failure": "defer and deliver recoverable partial"
+    },
+    {
+      "id": "horus.reproduce",
+      "actor": "horus",
+      "procedure": "Commission each newly installed runner on the same literal source",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "artifact",
+        "authority",
+        "reproduction_commission"
+      ],
+      "outputs": [
+        "descendant_artifact",
+        "lineage_report"
+      ],
+      "acceptance": "Only when commissioned, the installed Genesis parent builds child, and child builds grandchild using identical source under independent native controls; host assistance separately attributed.",
+      "failure": "defer and preserve native failure"
+    },
+    {
+      "id": "horus.settle",
+      "actor": "horus",
+      "procedure": "Reconcile the reached dispatch cut",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "terminal_node_receipts",
+        "defects",
+        "current_evidence"
+      ],
+      "outputs": [
+        "settled_cut",
+        "current_evidence"
+      ],
+      "acceptance": "Collect each reached attempt and independent healthy sibling; preserve unknown, blocked and failed dispositions; retain the population and current caller. The cut becomes eligible when no independent work remains uncollected at the relevant scope.",
+      "failure": "hold unresolved graph, continue lawful siblings"
+    },
+    {
+      "id": "horus.partial",
+      "actor": "horus",
+      "procedure": "Return recoverable partial artifact and terminal continuation",
+      "entry": "references/patrons/horus/PROCEDURE.md",
+      "inputs": [
+        "settled_cut",
+        "current_evidence",
+        "saved_continuations_if_applicable"
+      ],
+      "outputs": [
+        "artifact",
+        "report",
+        "continuation"
+      ],
+      "acceptance": "Preserve exact current qualified work, raw failures, incomplete scope, owners, saved return and remaining allowance; do not grant root qualification.",
+      "failure": "record terminal unresolved or missing observation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "chiron.install",
+      "emit": "universe",
+      "to": "horus.admit",
+      "consume": "universe",
+      "guard": "go_authorized",
+      "scope": "run"
+    },
+    {
+      "from": "horus.admit",
+      "emit": "commission",
+      "to": "horus.epochs",
+      "consume": "commission",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "from": "horus.admit",
+      "emit": "authority",
+      "to": "horus.epochs",
+      "consume": "authority",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "from": "horus.admit",
+      "emit": "root",
+      "to": "horus.epochs",
+      "consume": "root",
+      "guard": "construction_endpoint",
+      "scope": "run"
+    },
+    {
+      "from": "horus.epochs",
+      "emit": "epoch",
+      "to": "hecate.expand",
+      "consume": "epoch",
+      "guard": "epoch_eligible",
+      "scope": "each_epoch"
+    },
+    {
+      "from": "hecate.expand",
+      "emit": "obligations",
+      "to": "jacquard.bind",
+      "consume": "obligations",
+      "guard": "scope_admitted",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "hecate.expand",
+      "emit": "obligations",
+      "to": "hecate.reduce",
+      "consume": "obligations",
+      "guard": "rubric_current",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "jacquard.bind",
+      "emit": "rubric",
+      "to": "hecate.reduce",
+      "consume": "rubric",
+      "guard": "scope_admitted",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "jacquard.bind",
+      "emit": "rubric",
+      "to": "megistus.testgen",
+      "consume": "rubric",
+      "guard": "scope_admitted",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "hecate.reduce",
+      "emit": "reduced_obligations",
+      "to": "megistus.testgen",
+      "consume": "reduced_obligations",
+      "guard": "preservation_established",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "megistus.testgen",
+      "emit": "test_candidate",
+      "to": "megistus.test_gate",
+      "consume": "test_candidate",
+      "guard": "candidate_returned",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "jacquard.bind",
+      "emit": "rubric",
+      "to": "megistus.test_gate",
+      "consume": "rubric",
+      "guard": "scope_admitted",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "megistus.plan",
+      "consume": "frozen_tests",
+      "guard": "featuregen_required",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "megistus.code",
+      "consume": "frozen_tests",
+      "guard": "featuregen_required",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "horus.epoch_join",
+      "consume": "frozen_tests",
+      "guard": "featuregen_required",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "horus.epoch_qualify",
+      "consume": "frozen_tests",
+      "guard": "featuregen_required",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "frozen_tests",
+      "to": "horus.root_join",
+      "consume": "root_frozen_tests",
+      "guard": "root_testgen",
+      "scope": "parent_root"
+    },
+    {
+      "from": "megistus.plan",
+      "emit": "qualified_plan",
+      "to": "megistus.code",
+      "consume": "qualified_plan",
+      "guard": "qualified_crossing",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "megistus.code",
+      "emit": "candidate_code",
+      "to": "horus.epoch_join",
+      "consume": "candidate_code",
+      "guard": "qualified_crossing",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_qualified",
+      "to": "horus.epoch_join",
+      "consume": "child_qualified_if_applicable",
+      "guard": "required_child",
+      "scope": "parent_epoch"
+    },
+    {
+      "from": "horus.epoch_join",
+      "emit": "epoch_candidate",
+      "to": "horus.epoch_qualify",
+      "consume": "epoch_candidate",
+      "guard": "current_composition",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "jacquard.bind",
+      "emit": "rubric",
+      "to": "horus.epoch_qualify",
+      "consume": "rubric",
+      "guard": "scope_admitted",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_qualified",
+      "to": "horus.root_join",
+      "consume": "all_required_epoch_qualified",
+      "guard": "all_required_children",
+      "scope": "parent_root"
+    },
+    {
+      "from": "canary.expected",
+      "emit": "placement_roster",
+      "to": "canary.actual",
+      "consume": "placement_roster",
+      "guard": "actual_read",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "canary.expected",
+      "emit": "placement_roster",
+      "to": "canary.settle",
+      "consume": "placement_roster",
+      "guard": "settled_cut",
+      "scope": "same_cut"
+    },
+    {
+      "from": "canary.actual",
+      "emit": "read_receipt",
+      "to": "canary.settle",
+      "consume": "read_receipts",
+      "guard": "settled_cut",
+      "scope": "same_cut"
+    },
+    {
+      "from": "canary.settle",
+      "emit": "matrix",
+      "to": "reaper.inquire",
+      "consume": "matrix",
+      "guard": "material_defect_or_gap",
+      "scope": "same_cut"
+    },
+    {
+      "from": "reaper.inquire",
+      "emit": "finding",
+      "to": "horus.flash",
+      "consume": "finding",
+      "guard": "qualified_cause_and_repair_grant",
+      "scope": "responsible_epoch"
+    },
+    {
+      "from": "horus.flash",
+      "emit": "changed_premise",
+      "to": "horus.reopen",
+      "consume": "changed_premise",
+      "guard": "qualified_changed_premise",
+      "scope": "responsible_epoch"
+    },
+    {
+      "from": "horus.defer",
+      "emit": "saved_continuation",
+      "to": "horus.resume",
+      "consume": "saved_continuation",
+      "guard": "changed_prerequisite_or_reconciled_effect",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "janus.compare",
+      "emit": "rival_ruling",
+      "to": "horus.reduce",
+      "consume": "rival_rulings_if_applicable",
+      "guard": "qualified_root",
+      "scope": "run"
+    },
+    {
+      "from": "horus.root_join",
+      "emit": "root_qualified",
+      "to": "horus.reduce",
+      "consume": "root_qualified",
+      "guard": "qualified_root",
+      "scope": "run"
+    },
+    {
+      "from": "horus.reduce",
+      "emit": "release_snapshot",
+      "to": "horus.deliver",
+      "consume": "release_snapshot",
+      "guard": "release_authorized",
+      "scope": "run"
+    },
+    {
+      "from": "horus.deliver",
+      "emit": "artifact",
+      "to": "horus.reproduce",
+      "consume": "artifact",
+      "guard": "reproduction_required",
+      "scope": "native_lineage"
+    },
+    {
+      "from": "hecate.expand",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "jacquard.bind",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "hecate.reduce",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "megistus.testgen",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "megistus.test_gate",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "megistus.plan",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "megistus.code",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "horus.epoch_join",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "horus.epoch_qualify",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "janus.compare",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "horus.flash",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "horus.root_join",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
+    },
+    {
+      "from": "horus.settle",
+      "emit": "settled_cut",
+      "to": "canary.settle",
+      "consume": "settled_cut",
+      "guard": "settled_cut",
+      "scope": "same_cut"
+    },
+    {
+      "from": "horus.settle",
+      "emit": "settled_cut",
+      "to": "reaper.inquire",
+      "consume": "settled_cut",
+      "guard": "material_defect_or_gap",
+      "scope": "same_cut"
+    },
+    {
+      "from": "horus.settle",
+      "emit": "current_evidence",
+      "to": "reaper.inquire",
+      "consume": "current_evidence",
+      "guard": "material_defect_or_gap",
+      "scope": "same_cut"
+    },
+    {
+      "from": "horus.settle",
+      "emit": "settled_cut",
+      "to": "horus.partial",
+      "consume": "settled_cut",
+      "guard": "terminal_hold",
+      "scope": "run"
+    },
+    {
+      "from": "horus.settle",
+      "emit": "current_evidence",
+      "to": "horus.partial",
+      "consume": "current_evidence",
+      "guard": "terminal_hold",
+      "scope": "run"
+    },
+    {
+      "from": "horus.defer",
+      "emit": "saved_continuation",
+      "to": "horus.partial",
+      "consume": "saved_continuations_if_applicable",
+      "guard": "terminal_hold",
+      "scope": "run"
+    },
+    {
+      "from": "hecate.expand",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "from": "horus.epoch_join",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "from": "reaper.inquire",
+      "emit": "rivals",
+      "to": "janus.compare",
+      "consume": "rivals",
+      "guard": "material_rivals",
+      "scope": "affected_occurrence"
+    },
+    {
+      "from": "janus.compare",
+      "emit": "rival_ruling",
+      "to": "ada.checkpoint",
+      "consume": "current_observations",
+      "guard": "material_ruling",
+      "scope": "same_occurrence"
+    },
+    {
+      "from": "janus.compare",
+      "emit": "rival_ruling",
+      "to": "reaper.inquire",
+      "consume": "current_evidence",
+      "guard": "changed_diagnostic_evidence",
+      "scope": "same_cut"
+    },
+    {
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_qualified",
+      "to": "horus.root_join",
+      "consume": "root_integration_if_applicable",
+      "guard": "root_epoch_candidate",
+      "scope": "root"
+    }
+  ],
+  "guards": {
+    "go_authorized": "User supplied actual uberspec and authorized construction, with applicable grants.",
+    "construction_endpoint": "The source asks for construction, with exact endpoint; other endpoints stop at their own qualified return.",
+    "epoch_eligible": "Current mandatory predecessor pins and branch ownership are admitted; no unresolved required approval or in-flight effect.",
+    "scope_admitted": "Literal source and scope match current commission.",
+    "rubric_current": "The current independently derived rubric is admitted.",
+    "preservation_established": "Authorized reduction retained all required positive and adverse obligations.",
+    "candidate_returned": "Actual test files and independent expectations exist.",
+    "featuregen_required": "Current exact Testgen is qualified and endpoint includes implementation.",
+    "root_testgen": "The qualified tests belong to the root scope.",
+    "qualified_crossing": "Current input and result were independently admitted in both directions.",
+    "required_child": "A recursively admitted child is required by this parent's join.",
+    "current_composition": "Current exact candidate bytes and qualified child/own tests compose.",
+    "all_required_children": "Every applicable child qualified, exact accepted commits and no material join conflict.",
+    "actual_read": "A real consumer reads a registered expected or unexpected site.",
+    "settled_cut": "Reached operations have settled or an evidenced hold, with no eligible uncollected work at that cut.",
+    "material_defect_or_gap": "The matrix or independently inspected suite contains discrepancy, unknown, or contrary success requiring causal diagnosis.",
+    "qualified_cause_and_repair_grant": "Independent distinguishing evidence supports a responsible node and correction is granted.",
+    "qualified_changed_premise": "Exact correction qualified; source authority unchanged unless separately amended.",
+    "matched_return": "Current authorized saved caller and changed evidence reconcile.",
+    "changed_prerequisite_or_reconciled_effect": "Named reopening condition is met, with current receipt or actual reconciliation of prior uncertainty.",
+    "qualified_root": "The root artifact independently qualifies against exact source and accepted tests.",
+    "release_authorized": "Requested endpoint accepted and actual artifact deliverable within scope.",
+    "reproduction_required": "The approved endpoint includes native reproduction, and installed runner is independently qualified.",
+    "defect_returned": "An actual terminal or returned defect, missing observation, failed independent judgment or stale crossing exists.",
+    "terminal_hold": "No eligible productive operation remains under actual authority or capacity; return evidence and recoverable work.",
+    "material_rivals": "At least two supported alternatives predict different legitimate effects or collide on ownership.",
+    "material_ruling": "A current pinned Janus result changes a relevant continuation or holds the material ambiguity.",
+    "changed_diagnostic_evidence": "A distinct independent contrast or evidence revision changes the causal investigation.",
+    "root_epoch_candidate": "Root integration work produces a current independently checked candidate for the final root join."
+  },
+  "hook_bindings": [
+    {
+      "event": "load",
+      "nodes": [
+        "chiron.install"
+      ],
+      "effect": "Required before accepting work."
+    },
+    {
+      "event": "before every actual operation",
+      "nodes": [
+        "supergit.capture",
+        "canary.expected",
+        "ada.checkpoint",
+        "chiron-ledgers.record"
+      ],
+      "effect": "Persist exact current frame and expected independent observations; Ada binds/chooses the next eligible lawful move. Hooks do not recur on their own internal operations; their externally consumed returns remain observable.",
+      "excludes": [
+        "supergit.capture",
+        "chiron-ledgers.record",
+        "canary.expected",
+        "canary.actual",
+        "canary.settle",
+        "ada.checkpoint"
+      ]
+    },
+    {
+      "event": "actual_read",
+      "nodes": [
+        "canary.actual",
+        "supergit.capture",
+        "chiron-ledgers.record"
+      ],
+      "effect": "Observe actual receipt; preserve raw evidence; never promote transport alone.",
+      "excludes": [
+        "supergit.capture",
+        "chiron-ledgers.record",
+        "canary.actual",
+        "canary.expected",
+        "canary.settle"
+      ]
+    },
+    {
+      "event": "return / handoff / retry / proposed stop / changed premise / lost worker",
+      "nodes": [
+        "ada.checkpoint",
+        "supergit.capture",
+        "chiron-ledgers.record"
+      ],
+      "effect": "Re-evaluate guarded continuation; a silent disposition is still recorded.",
+      "excludes": [
+        "ada.checkpoint",
+        "chiron-ledgers.record",
+        "supergit.capture"
+      ]
+    },
+    {
+      "event": "settled_cut",
+      "nodes": [
+        "canary.settle",
+        "reaper.inquire"
+      ],
+      "guard": "Reaper fires if material_defect_or_gap; record exclusion witness when no applicable investigation is due.",
+      "effect": "Diagnose accumulated population, not only the most recent defect."
+    },
+    {
+      "event": "material_rivals",
+      "nodes": [
+        "janus.compare"
+      ],
+      "effect": "Separate competing duties/bindings; preserve shared work and archive evidence; no unconditional comparison."
+    },
+    {
+      "event": "blocked or uncertain continuation",
+      "nodes": [
+        "horus.defer"
+      ],
+      "effect": "Save exact branch and reopening condition; independent eligible epochs continue."
+    },
+    {
+      "event": "changed prerequisite or premise",
+      "nodes": [
+        "horus.resume"
+      ],
+      "effect": "Restore exact saved node; no duplicate uncertain effect."
+    }
+  ],
+  "object_actions": {
+    "supergit.capture": {
+      "actor": "supergit",
+      "entry": "references/patrons/supergit/PROCEDURE.md",
+      "role": "Object operation: append raw receipts and immutable keys/revisions, reciprocal relations, current snapshot and invalidation records."
+    },
+    "chiron-ledgers.record": {
+      "actor": "chiron-ledgers",
+      "entry": "references/patrons/chiron-ledgers/PROCEDURE.md",
+      "role": "Object operation: capture host-available telemetry and metatelemetry."
+    }
+  },
+  "continuation": {
+    "on": "every admitted unsettled occurrence",
+    "select": "ordered ready work with qualified inputs, valid guard and available authority; scope to each epoch",
+    "consume": "exact receipt by revision and named reader, once per occurrence",
+    "defect_route": "settled_cut -> canary.settle -> reaper.inquire -> qualified and granted flash -> horus.reopen -> horus.resume -> smallest affected node",
+    "stop": "qualified requested endpoint, or evidenced bounded terminal hold with recoverable outputs",
+    "authority": "No script, auto trigger, or separate interpreter required. The acting Horus agent executes actual invocation and records each transition."
+  },
+  "dynamic_routes": [
+    {
+      "source": "horus.reopen",
+      "output": "resume_frame",
+      "target": "The earliest invalidated rail node explicitly recorded by stable ID in the frame",
+      "condition": "Current qualified changed premise, no unknown prior effect."
+    },
+    {
+      "source": "horus.resume",
+      "output": "resume_frame",
+      "target": "The exact saved rail node ID and attempt occurrence in the continuation",
+      "condition": "Matched prerequisite or reconciled actual effect."
+    },
+    {
+      "source": "any applicable invocation",
+      "output": "terminal_node_receipt",
+      "target": "horus.settle.terminal_node_receipts",
+      "condition": "Actual result, error, unknown, excluded or deferred disposition; preserve each occurrence once."
+    },
+    {
+      "source": "horus.defer",
+      "output": "saved_continuation",
+      "target": "horus.resume.saved_continuation",
+      "condition": "Only upon matching changed prerequisite or reconciled effect."
+    },
+    {
+      "source": "horus.reproduce",
+      "output": "descendant_artifact",
+      "target": "horus.reproduce.artifact",
+      "condition": "Exactly two commissioned native reproduction edges, each consumes the immediately preceding qualified installed artifact and identical source; stop after grandchild."
+    }
+  ],
+  "record_envelope": {
+    "required": [
+      "run",
+      "authority_revision",
+      "epoch",
+      "node_id",
+      "module",
+      "procedure",
+      "occurrence",
+      "attempt",
+      "actor",
+      "phase",
+      "input_revision_refs",
+      "output_revision_refs",
+      "evidence_refs",
+      "recipient",
+      "status"
+    ],
+    "statuses": [
+      "due",
+      "in_flight",
+      "returned",
+      "consumed",
+      "qualified",
+      "failed",
+      "missing",
+      "blocked",
+      "deferred",
+      "excluded",
+      "unknown",
+      "stale"
+    ],
+    "contexts": [
+      "commission",
+      "root",
+      "epoch",
+      "frame"
+    ],
+    "matching": "Type/port and exact current authority, epoch, occurrence, source revision and intended recipient. A current independently qualified receipt can release a mandatory successor; explicit excluded guard requires supporting evidence.",
+    "dispositions": "Raw dispatch, raw return, actual consumption and qualification remain separate durable events."
+  },
+  "port_types": {
+    "package": {
+      "type": "UniversePackage",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "user.go": {
+      "type": "CommissionInstruction",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "uberspec": {
+      "type": "SourceBytes",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "universe": {
+      "type": "UniverseBinding",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "commission": {
+      "type": "Commission",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "authority": {
+      "type": "AuthorityRevision",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "root": {
+      "type": "RootObligation",
+      "scope": "root",
+      "cardinality": "one"
+    },
+    "epoch": {
+      "type": "EpochFrame",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "obligations": {
+      "type": "ObligationSet",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "rubric": {
+      "type": "AcceptanceRubric",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "reduced_obligations": {
+      "type": "ObligationSet",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "test_candidate": {
+      "type": "TestCandidate",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "frozen_tests": {
+      "type": "QualifiedTests",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "root_frozen_tests": {
+      "type": "QualifiedTests",
+      "scope": "root",
+      "cardinality": "one"
+    },
+    "defect": {
+      "type": "DefectReceipt",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "defects": {
+      "type": "DefectReceipt",
+      "scope": "cut",
+      "cardinality": "collection"
+    },
+    "qualified_plan": {
+      "type": "QualifiedPlan",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "candidate_code": {
+      "type": "ImplementationCandidate",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "epoch_candidate": {
+      "type": "EpochArtifact",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "epoch_qualified": {
+      "type": "QualifiedEpoch",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "child_qualified_if_applicable": {
+      "type": "QualifiedEpoch",
+      "scope": "parent_epoch",
+      "cardinality": "collection_if_applicable"
+    },
+    "all_required_epoch_qualified": {
+      "type": "QualifiedEpoch",
+      "scope": "root",
+      "cardinality": "complete_required_collection"
+    },
+    "root_integration_if_applicable": {
+      "type": "QualifiedEpoch",
+      "scope": "root",
+      "cardinality": "if_applicable"
+    },
+    "frame": {
+      "type": "ExecutionFrame",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "placement_roster": {
+      "type": "ExpectedObservationRoster",
+      "scope": "cut",
+      "cardinality": "one"
+    },
+    "actual_read": {
+      "type": "ActualConsumption",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "read_receipt": {
+      "type": "CanaryReceipt",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "read_receipts": {
+      "type": "CanaryReceipt",
+      "scope": "cut",
+      "cardinality": "collection"
+    },
+    "settled_cut": {
+      "type": "SettledPopulation",
+      "scope": "cut",
+      "cardinality": "one"
+    },
+    "matrix": {
+      "type": "CanaryMatrix",
+      "scope": "cut",
+      "cardinality": "one"
+    },
+    "current_observations": {
+      "type": "Evidence",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "continuation_decision": {
+      "type": "ContinuationDecision",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "rivals": {
+      "type": "RivalSet",
+      "scope": "scope",
+      "cardinality": "one"
+    },
+    "rival_ruling": {
+      "type": "JanusRuling",
+      "scope": "scope",
+      "cardinality": "one"
+    },
+    "rival_rulings_if_applicable": {
+      "type": "JanusRuling",
+      "scope": "run",
+      "cardinality": "collection_if_applicable"
+    },
+    "current_evidence": {
+      "type": "Evidence",
+      "scope": "scope",
+      "cardinality": "one"
+    },
+    "finding": {
+      "type": "CausalFinding",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "unresolved": {
+      "type": "OpenResidual",
+      "scope": "scope",
+      "cardinality": "one"
+    },
+    "repair_grant": {
+      "type": "RepairAuthorization",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "changed_premise": {
+      "type": "QualifiedCorrection",
+      "scope": "epoch",
+      "cardinality": "one"
+    },
+    "resume_frame": {
+      "type": "ContinuationFrame",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "blocker": {
+      "type": "BlockedObligation",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "saved_continuation": {
+      "type": "SavedContinuation",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "saved_continuations_if_applicable": {
+      "type": "SavedContinuation",
+      "scope": "run",
+      "cardinality": "collection_if_applicable"
+    },
+    "changed_prerequisite_or_reconciled_effect": {
+      "type": "ReopeningEvidence",
+      "scope": "occurrence",
+      "cardinality": "one"
+    },
+    "root_qualified": {
+      "type": "QualifiedRoot",
+      "scope": "root",
+      "cardinality": "one"
+    },
+    "release_snapshot": {
+      "type": "ReleasedSnapshot",
+      "scope": "root",
+      "cardinality": "one"
+    },
+    "artifact": {
+      "type": "ArtifactDelivery",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "report": {
+      "type": "RunReport",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "continuation": {
+      "type": "ReturnAddress",
+      "scope": "run",
+      "cardinality": "one"
+    },
+    "reproduction_commission": {
+      "type": "NativeReproductionMandate",
+      "scope": "lineage",
+      "cardinality": "one"
+    },
+    "descendant_artifact": {
+      "type": "ArtifactDelivery",
+      "scope": "lineage",
+      "cardinality": "one"
+    },
+    "lineage_report": {
+      "type": "NativeLineageReport",
+      "scope": "lineage",
+      "cardinality": "one"
+    },
+    "terminal_node_receipts": {
+      "type": "TerminalReceipt",
+      "scope": "cut",
+      "cardinality": "collection"
+    }
+  },
+  "type_adapters": [
+    {
+      "from": "JanusRuling",
+      "to": "Evidence",
+      "meaning": "A pinned ruling is raw evidence; never a grant."
+    },
+    {
+      "from": "DefectReceipt",
+      "to": "TerminalReceipt",
+      "meaning": "Defect settlement includes raw terminal evidence."
+    }
+  ],
+  "special_routes": [
+    {
+      "condition": "test-only or plan-only or other bounded endpoint",
+      "rule": "Stop at the independently qualified requested endpoint and return its evidence. Do not claim a product root; the product delivery rail applies if the commission requires a product."
+    },
+    {
+      "condition": "test gate has a material changed premise or counterexample",
+      "rule": "The responsible epoch returns through the correction path and re-enters hecate.expand and follows its rubric/reduction/Megistus test cycle. Do not release Featuregen until the exact new tests qualify."
+    },
+    {
+      "condition": "same node admits dynamically recursive children",
+      "rule": "Instantiate each child with its parent scope and require its current qualified return at the proper parent join."
+    }
+  ]
+}

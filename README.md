@@ -1,9 +1,15 @@
 # Chiron Constellation
 
-**One load, one authorized uberspec, go.**
+**LOAD → INSTALL UNIVERSE → UBERSPEC + GO → EXECUTE RAIL → SHIP**
 
-Load [the Chiron Constellation Agent Skill](skills/chiron-constellation/SKILL.md). Drop in the approved uberspec and give the instruction **go**. The acting agent becomes Horus and binds the pinned procedures in the [canonical source register](skills/chiron-constellation/references/constellation-lock.json). It opens Supergit and telemetry ledgers, commissions concurrent Git-owned epochs, performs Testgen before Featuregen, operates Canary and Reaper, Flash Healing and Wright Brothers deferral, and independently qualifies the delivered root. It must deliver the actual artifact or preserve a recoverable terminal disposition backed by evidence.
+[Chiron Constellation](skills/chiron-constellation/SKILL.md) is the install and execution node. Once loaded, it performs [INSTALL](skills/chiron-constellation/references/INSTALL.md), instantiates the pinned Gods and objects, compiles their literal source documents into an indexed compendium, and binds every node and port of the [Pantheon execution rail](skills/chiron-constellation/references/pantheon-rail.json) to the actual host.
 
-The entire operating procedure is agent-native. It can be followed by ChatGPT, Claude or another capable AI host with the necessary authorized tools. The two private Patron repositories require their owner's authorized access. An owner-provided single-skill ZIP can contain all exact pinned procedure bytes for one offline installation.
+When the user supplies an authorized uberspec and says **go**, Horus interprets the active rail and executes the construction procedure through available tools and intelligence. The rail coordinates distinct actors and objects, concurrent test-first epochs, real recipient observations, accumulated diagnosis, Flash Healing, Wright Brothers deferral, isolated Git branch lineage and independently tested root composition.
 
-The current [Horus agent procedure](skills/horus/SKILL.md) is the cloud control plane. The earlier controller-based integration, demarcation tools and commission example are retained under [legacy-local-reference](legacy-local-reference/README.md) for historical and optional local use. The [pantheon index](pantheon.json) names the canonical current entry and pinned sources.
+## Distribution
+
+This public entry package contains the complete installer, [universe template](skills/chiron-constellation/references/universe-template.json), [source register](skills/chiron-constellation/references/constellation-lock.json), rail, and exact [compendium index](skills/chiron-constellation/references/compendium-index.json). It obtains the selected literal source bytes from the pinned repositories through authorized GitHub access. The owner's self-contained ZIP includes the compiled compendium and private Patron packages under their account control.
+
+No external Python controller is required to activate or execute the agent rail. The current [Horus procedure](skills/horus/SKILL.md) is agent-operated. The previous Claude-assembled local controller and demarcation utilities remain in [legacy-local-reference](legacy-local-reference/README.md).
+
+A real delivered artifact and independent acceptance evidence determine shipment. The installed rail and static graph checks are infrastructure, and actual cloud execution still establishes the result.
