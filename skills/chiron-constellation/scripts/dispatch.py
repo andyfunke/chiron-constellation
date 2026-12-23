@@ -78,7 +78,9 @@ def bind(package, manifest, workspace, actors, **host):
         if actor=='chiron-constellation':
             frame['procedure'] = str(SKILL/'SKILL.md')
         elif actor in modules:
-            frame['procedure'] = str(Path(package)/modules[actor]['entry'])
+            # Horus already cut the procedure to this operator; do not hand back the whole file.
+            if 'doctrine' not in frame:
+                frame['procedure'] = str(Path(package)/modules[actor]['entry'])
             frame['commit'] = modules[actor]['commit']
         if not callable(bindings.get(actor)):
             raise scope['Hold']('unbound recipient '+actor)

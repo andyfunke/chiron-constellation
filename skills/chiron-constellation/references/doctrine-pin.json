@@ -1,0 +1,14 @@
+{
+  "schema": "chiron-doctrine-pin/v1",
+  "repo": "andyfunke/agent-doctrine",
+  "private": true,
+  "commit": "456d1c2b1441b867ed2d2f0a6fd9338aa5a5e4f8",
+  "files": {
+    "doctrine.md": {
+      "bytes": 13965,
+      "git_blob": "f96d0dc4f3eb6e4a336193db7536187b433ceff9",
+      "sha256": "1978746b4857461563ad65aa4b535e670dfadfc8d61ff03db16a276cc77ba9d9"
+    }
+  },
+  "note": "Pin only. The content is private and is not copied here. Hash keys follow Supergit; this file defines none."
+}

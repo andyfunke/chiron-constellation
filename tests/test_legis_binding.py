@@ -37,6 +37,10 @@ class Installed(unittest.TestCase):
         def receive(op,frame):
             calls.append((op,frame['phase']))
             self.assertTrue(Path(frame['procedure']).is_file())
+            # The worker gets the operator's keyed part, not the whole Patron file.
+            if op!='chiron.install':
+                self.assertTrue(frame['doctrine'])
+                self.assertEqual(Path(frame['procedure']).parent.name,'refs')
             if frame['phase']=='execute':
                 self.assertEqual(frame['read_instruction']()['ticket'],frame['ticket'])
                 pending[frame['ticket']]=op
