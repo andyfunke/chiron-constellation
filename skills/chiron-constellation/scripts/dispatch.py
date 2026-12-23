@@ -10,6 +10,23 @@ from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1]
 REF = SKILL / 'references'
+DOCTRINE = SKILL / 'doctrine'
+
+
+def standing_rules(template):
+    """The doctrine folder, checked against the hashes this package pins."""
+    path = DOCTRINE/'index.json'
+    raw = path.read_bytes() if path.is_file() else b''
+    if hashlib.sha256(raw).hexdigest() != template['doctrine_sha256']:
+        raise ValueError('missing or changed doctrine file index.json')
+    index = json.loads(raw)
+    files = {}
+    for name, sha in index['files'].items():
+        path = DOCTRINE/name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+            raise ValueError('missing or changed doctrine file ' + name)
+        files[name] = dict(path=str(path), sha256=sha)
+    return dict(files=files, default=index['default'], operators=index['operators'])
 
 
 def verify(package):
@@ -21,6 +38,7 @@ def verify(package):
         raise ValueError('changed source register')
     if hashlib.sha256((REF/'pantheon-rail.json').read_bytes()).hexdigest() != template['rail_sha256']:
         raise ValueError('changed routing contracts')
+    standing_rules(template)
     modules = json.loads(raw)['skills']
     if modules.keys() != template['bindings'].keys() or modules.keys() != index['modules'].keys():
         raise ValueError('inconsistent installation')
@@ -68,6 +86,7 @@ def bind(package, manifest, workspace, actors, **host):
     slices (the folder Legis's slices.py admit wrote).
     """
     modules = verify(package)
+    rules = standing_rules(json.loads((REF/'universe-template.json').read_bytes()))
     patrons = Path(package)/'references/patrons'
     path = patrons/'horus/scripts/legis_host.py'
     scope = {'__file__':str(path), '__name__':'chiron_horus'}
@@ -86,7 +105,7 @@ def bind(package, manifest, workspace, actors, **host):
             raise scope['Hold']('unbound recipient '+actor)
         return bindings[actor](code,frame)
 
-    return scope['Run'](patrons,manifest,workspace,invoke,**host)
+    return scope['Run'](patrons,manifest,workspace,invoke,standing_rules=rules,**host)
 
 
 def execute(package, manifest, workspace, actors, capacity=None, **host):

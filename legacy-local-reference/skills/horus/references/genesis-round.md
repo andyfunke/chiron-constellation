@@ -6,7 +6,7 @@ Inherit fields from the nearest enclosing commission or frame. Specialization mu
 
 | ID | Required binding |
 |---|---|
-| P01 | Owner, commissioned promise and literal endpoint, authority locator/revision/raw bytes/input manifest, starting source or snapshot, verified Patron and agent-doctrine manifest. |
+| P01 | Owner, commissioned promise and literal endpoint, authority locator/revision/raw bytes/input manifest, starting source or snapshot, verified Patron and doctrine manifest. |
 | P02 | Permitted operations/effects, protected and writable scope, actual tools and connected adapters, actor grants, authorization boundary. |
 | P03 | Current host/product instance and run, origin and lineage evidence. For a same-spec reproduction trial freeze identical literal inputs across generations and adapters. A Genesis commission delivers one parent. A child or grandchild is another standalone native invocation with its own admitted authority; host assistance is separately attributed. |
 | P04 | Independent acceptance owner/examiner and observer/oracle identity and revision, executable controls, expected and forbidden effects, observer availability and failure controls. |
