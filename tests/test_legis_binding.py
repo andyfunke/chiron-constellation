@@ -26,7 +26,8 @@ class Installed(unittest.TestCase):
             verify(pkg)
 
     def test_missing_binding(self):
-        run=bind(self.package,self.manifest,self.temp.name,{},tools=lambda actor,op: [])
+        run=bind(self.package,self.manifest,self.temp.name,{},tools=lambda actor,op: [],
+                 settings=dict(code_first=False))
         with self.assertRaisesRegex(RuntimeError,'unbound recipient lovelace'):
             run.run()
         self.assertFalse(run.complete)
@@ -57,7 +58,7 @@ class Installed(unittest.TestCase):
                         imminent='local',epochal='consumer')
         run=bind(self.package,self.manifest,self.temp.name,
                  {'chiron-constellation':receive,'lovelace':receive},
-                 tools=lambda actor,op: [])
+                 tools=lambda actor,op: [], settings=dict(code_first=False))
         with self.assertRaisesRegex(RuntimeError,'unbound recipient horus'):
             run.run()
         self.assertFalse(pending)

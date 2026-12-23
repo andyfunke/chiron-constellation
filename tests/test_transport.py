@@ -56,6 +56,12 @@ def answer(actor, code, f, records):
     if code == 'horus.run_suite':
         r.update(suite=f['suite']['sha256'], actor='runner',
                  cases=[dict(id='case', result='failed' if f['blank'] else 'passed')])
+        if f.get('report'):          # code first: one central report, every row green
+            name = f'{f["ticket"]}-report'
+            records[name] = dict(rows=[dict(feature=n, test='t', status='green')
+                                       for n in ('a', 'b', 'c', 'ROOT')]
+                                 + [dict(feature='a-b', test='wiring', status='green')])
+            r['report'] = r['value'] = name
     return r
 
 
@@ -140,7 +146,7 @@ class Transport(unittest.TestCase):
         self.assertEqual(sorted(seen['executed']), sorted(wide['executed']))
 
     def test_silent_worker_is_caught(self):
-        seen, code = self.drive(silent=lambda op, f: op == 'megistus.code' and f['scope'] == 'card:a'
+        seen, code = self.drive(silent=lambda op, f: op == 'megistus.lower_code' and f['scope'] == 'card:a'
                                 and f['phase'] == 'execute')
         self.assertIn('stalled', seen['end']['held'])
         self.assertEqual(code, 1)
