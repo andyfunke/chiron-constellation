@@ -1,5 +1,7 @@
 # Routing and observation contracts
 
+**Standard order is code first ([Legis](../../horus/references/legis.md)).** Where this document names a Megistus pass or judgment before the final one, or a Reaper inquiry outside Healing, the standard order passes it by rule. Only reds in the central report are healed.
+
 Horus, apply these contracts at the corresponding positions compiled by Legis. Follow the job barriers, guarded returns and exact caller restoration in the [host binding](host-binding.md). Each node is a concrete invocation or host action with a module identity, input contract, output port, acceptance predicate, and failure route. Execute the node's exact bound procedure. The declarative graph is a routing and activation contract; the pinned module owns its reasoning semantics.
 
 ## Execute events

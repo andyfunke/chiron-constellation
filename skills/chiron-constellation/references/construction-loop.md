@@ -1,5 +1,7 @@
 # Horus construction loop
 
+**Standard order is code first ([Legis](../../horus/references/legis.md)).** Where this document names a Megistus pass or judgment before the final one, or a Reaper inquiry outside Healing, the standard order passes it by rule. Only reds in the central report are healed.
+
 Input is the exact authorized uberspec, requested endpoint and actual host capabilities. Output is the independently observed delivered artifact or a recoverable terminal disposition with the complete accumulated evidence.
 
 ## Open
