@@ -1,10 +1,14 @@
 # Chiron Constellation
 
-**LOAD → INSTALL UNIVERSE → UBERSPEC + GO → EXECUTE RAIL → SHIP**
+**LOAD → INSTALL UNIVERSE → UBERSPEC + GO → COMPILE WITH LEGIS → EXECUTE → SHIP**
 
 [Chiron Constellation](skills/chiron-constellation/SKILL.md) is the install and execution node. Once loaded, it performs [INSTALL](skills/chiron-constellation/references/INSTALL.md), instantiates the pinned Gods and objects, compiles their literal source documents into an indexed compendium, and binds every node and port of the [Pantheon execution rail](skills/chiron-constellation/references/pantheon-rail.json) to the actual host.
 
-When the user supplies an authorized uberspec and says **go**, Horus interprets the active rail and executes the construction procedure through available tools and intelligence. The rail coordinates distinct actors and objects, concurrent test-first epochs, real recipient observations, accumulated diagnosis, Flash Healing, Wright Brothers deferral, isolated Git branch lineage and independently tested root composition.
+When the user supplies an authorized uberspec and says **go**, Horus consumes the schedule compiled by Legis and executes the construction procedure through available tools and intelligence. Horus coordinates distinct actors and objects, concurrent test-first epochs, real recipient observations, accumulated diagnosis, Flash Healing, Wright Brothers deferral, isolated Git branch lineage and independently tested root composition.
+
+## Legis
+
+Read the [host binding](skills/chiron-constellation/references/host-binding.md) and [dispatch contract](skills/horus/references/legis.md). The [Chiron adapter](skills/chiron-constellation/scripts/dispatch.py) verifies the installation, loads the pinned compiler and dispatches through the installed Horus bridge. Ada selects and reviews each occurrence. The host supplies the actual intelligence and independent effect witnesses.
 
 ## Distribution
 
