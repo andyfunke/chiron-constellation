@@ -56,8 +56,11 @@ def verify(package):
     return modules
 
 
-def bind(package, manifest, workspace, actors):
-    """Bind verified Horus and Legis to host-provided operator callables."""
+def bind(package, manifest, workspace, actors, **host):
+    """Bind verified Horus and Legis to host-provided operator callables.
+
+    host passes Run's duties through: resume, reconcile, settings, binding, record, tools.
+    """
     modules = verify(package)
     patrons = Path(package)/'references/patrons'
     path = patrons/'horus/scripts/legis_host.py'
@@ -75,17 +78,20 @@ def bind(package, manifest, workspace, actors):
             raise scope['Hold']('unbound recipient '+actor)
         return bindings[actor](code,frame)
 
-    return scope['Run'](patrons,manifest,workspace,invoke)
+    return scope['Run'](patrons,manifest,workspace,invoke,**host)
 
 
-def execute(package, manifest, workspace, actors, capacity=1):
-    return bind(package,manifest,workspace,actors).run(capacity)
+def execute(package, manifest, workspace, actors, capacity=1, **host):
+    run = bind(package,manifest,workspace,actors,**host)
+    return run.resume(capacity) if host.get('resume') else run.run(capacity)
 
 
 def exchange(code, frame):
     """Single-flight JSON line protocol for a connected agent host."""
     if frame['phase']=='execute':
         frame['selection']=frame.pop('read_instruction')()
+    # Functions cannot cross the line; references are files in SESSION/refs named by sha256.
+    frame = {k: v for k, v in frame.items() if not callable(v)}
     print(json.dumps(dict(code=code,frame=frame)),flush=True)
     return json.loads(input())
 
@@ -97,7 +103,9 @@ if __name__=='__main__':
     parser.add_argument('manifest', type=Path)
     parser.add_argument('workspace', type=Path)
     args=parser.parse_args()
-    names=set(verify(args.package)) | {'chiron-constellation','bound reader','independent examiner'}
+    names=set(verify(args.package)) | {'chiron-constellation','bound reader','independent examiner',
+                                       'bound runner'}
+    # The line carries no tokens to watch, so the stall timeout is off.
     result=execute(args.package,json.loads(args.manifest.read_bytes()),args.workspace,
-                   dict.fromkeys(names, exchange))
+                   dict.fromkeys(names, exchange), settings=dict(stall_seconds=None))
     print(json.dumps(dict(admissions=result)))

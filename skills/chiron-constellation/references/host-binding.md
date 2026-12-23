@@ -16,7 +16,7 @@ A host with a bidirectional process channel can invoke the following command fro
 python3 -B scripts/dispatch.py PACKAGE MANIFEST.json FRESH_SESSION
 ```
 
-Read one JSON line containing code and frame. Resolve the supplied procedure and execute it on the frame. Return one JSON object on stdin with the ticket, consumption, evidence and phase-specific fields from the Horus contract. The transport reads the instruction before emitting an execute frame. That placement witnesses adapter intake only. Observe actual worker reads and product effects independently. This transport serializes requests. Use the callable binding for concurrent dispatch. Treat channel loss as uncertain execution and inspect the session before resuming. The file protocol cannot force a stopped cloud agent to wake.
+Read one JSON line containing code and frame. A reference in a frame is the file FRESH_SESSION/refs/SHA256. This transport supplies no record store or tool grants, so a run holds at the first claim that must resolve to a record. Use the callable binding and pass record, tools, binding and reconcile to dispatch.execute. Resolve the supplied procedure and execute it on the frame. Return one JSON object on stdin with the ticket, consumption, evidence and phase-specific fields from the Horus contract. The transport reads the instruction before emitting an execute frame. That placement witnesses adapter intake only. Observe actual worker reads and product effects independently. This transport serializes requests. Use the callable binding for concurrent dispatch. Treat channel loss as uncertain execution and inspect the session before resuming. The file protocol cannot force a stopped cloud agent to wake.
 
 ## Verification
 
