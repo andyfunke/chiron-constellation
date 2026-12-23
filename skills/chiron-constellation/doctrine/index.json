@@ -1,0 +1,128 @@
+{
+  "schema": "chiron-doctrine/v1",
+  "files": {
+    "authority.md": "00af18e20a35af70318c2e225288e9a9aa1b809f65ef279d2e0355c860167e1b",
+    "records.md": "0294a93c18c254817c6c9b2fa492c2c0ec5d931aa807cf6b1beb216d77340ea1",
+    "build.md": "d7892162728f1043f1f1000d41f89dfe25989a3dc6b9b0bd8f298d1159f7ed5d",
+    "tests.md": "5bee98904bb8951434686ae6186a156569b7859f74dd59a5befc39d226a8cd47",
+    "judging.md": "d13ce45961bde88b76d2b111538f6bb18be88f50d5fe3db928c3c86c05952a87",
+    "release.md": "273d5b870e350b32df1e2288f1fa4e84b67512eb8d97b2d6fb8c2c1205e0104c"
+  },
+  "default": [
+    "authority.md",
+    "records.md"
+  ],
+  "operators": {
+    "megistus.testgen": [
+      "authority.md",
+      "records.md",
+      "tests.md"
+    ],
+    "megistus.root_integration_testgen": [
+      "authority.md",
+      "records.md",
+      "tests.md"
+    ],
+    "megistus.lower_plan": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md"
+    ],
+    "megistus.lower_code": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md"
+    ],
+    "megistus.gate_repair": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md"
+    ],
+    "horus.flash": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md"
+    ],
+    "horus.wire": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md"
+    ],
+    "horus.port_contract": [
+      "authority.md",
+      "records.md",
+      "build.md"
+    ],
+    "megistus.test_gate": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md",
+      "judging.md"
+    ],
+    "megistus.plan": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md",
+      "judging.md"
+    ],
+    "megistus.code": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md",
+      "judging.md"
+    ],
+    "megistus.wire_gate": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md",
+      "judging.md"
+    ],
+    "megistus.gates": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md",
+      "judging.md"
+    ],
+    "megistus.reader": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md",
+      "judging.md"
+    ],
+    "megistus.join": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md",
+      "judging.md"
+    ],
+    "examiner.independent": [
+      "authority.md",
+      "records.md",
+      "build.md",
+      "tests.md",
+      "judging.md"
+    ],
+    "horus.deliver": [
+      "authority.md",
+      "records.md",
+      "release.md"
+    ],
+    "horus.reproduce": [
+      "authority.md",
+      "records.md",
+      "release.md"
+    ]
+  }
+}
