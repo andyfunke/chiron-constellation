@@ -59,7 +59,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "23be178038d66b68a1aa62fcbafd729f4a51d389",
+      "commit": "bba200e390fb8775eeb91979f221e67ad52e4c49",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -79,9 +79,9 @@
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "8a054b79127a120af514185d332ec1b32450808acecd9ad803a41b13708fbd83",
+          "sha256": "68c8c6ddb42b4d66993cf4221c2456cbaa91081d866bb0fb85992e3a8dc586c7",
           "bytes": 19389,
-          "git_blob": "fd19052b6b2db6964a3cdaecb6a1d746231ad45b"
+          "git_blob": "91d8990e4690db3a9ac0868ad510e29dea62c70a"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
@@ -107,16 +107,16 @@
         "references/swarm-delivery.md": {
           "path": "references/patrons/horus/references/swarm-delivery.md",
           "repository_path": "skills/horus/references/swarm-delivery.md",
-          "sha256": "765d82eeecc995158a1e75f53b55fc4d237bbbe70f628b59559886282d84cbf5",
-          "bytes": 4667,
-          "git_blob": "b1f5e118daa9616e518feee6a55386d8eca4234d"
+          "sha256": "4d7dad495208bbf6e3cadab50304af48bdce4289f9ec196c52148b25e69da46e",
+          "bytes": 4772,
+          "git_blob": "113d76a0804a4906116b3abb8b6122a6779bbf4c"
         },
         "scripts/legis_host.py": {
           "path": "references/patrons/horus/scripts/legis_host.py",
           "repository_path": "skills/horus/scripts/legis_host.py",
-          "sha256": "e530e5b04a022f4f8c8f9416f1ab9ceb4227e2bc1ef156a055e34b9893db0a3b",
-          "bytes": 14921,
-          "git_blob": "d32dcb011a204db1a1b66f5add1d16bd11d322ee"
+          "sha256": "5748840dbe36f32421cf577ad0ddc357bad7d718019764b16a972d3775d8b59b",
+          "bytes": 50005,
+          "git_blob": "b4f4183873b122f3f0ff6dde623002e50e809e87"
         }
       }
     },
@@ -497,7 +497,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "1a2091225c571156fc5c3d2d7a26c37c910c2f09",
+      "commit": "eed6138acaca88ac8eb9c8e96305236d8a5f6e00",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -510,9 +510,9 @@
         "references/Legis.json": {
           "path": "references/patrons/legis/references/Legis.json",
           "repository_path": "skills/legis/references/Legis.json",
-          "sha256": "c4ae7041ec76122f9c46835364db8968a50c347ed37acfbbf177d5124a0af7fc",
-          "bytes": 9179,
-          "git_blob": "7d6e2d7eb19e5984c126b93b19cf87d73f0a811f"
+          "sha256": "1ca5a078283e5526acc9116e0ea3253d3a0329489aa279b78f1b0b84f77af4e0",
+          "bytes": 9850,
+          "git_blob": "f17862fe162aca36b844b489e01d29cb547cbfd4"
         },
         "references/PROCEDURE.md": {
           "path": "references/patrons/legis/references/PROCEDURE.md",
