@@ -52,6 +52,10 @@
     "ariadne": {
       "repo": "andyfunke/ariadne",
       "commit": "6931d30e2ee9bbb0a3a8f1b9b464536b2ce87f4a"
+    },
+    "isis": {
+      "repo": "andyfunke/Isis",
+      "commit": "9f65fe6db83d1fdf7637ba87d2f58ff45f707e24"
     }
   }
 }

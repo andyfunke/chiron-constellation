@@ -6,8 +6,8 @@
   "authority": null,
   "doctrine_sha256": "dac221a84f632f0c225ee39db75dcab7e00c5ea97457873b90ac3a5603d8c1f2",
   "rail_sha256": "a3444dae25a8f0b61fd947dba6458b9434f09afd0c2354c831e14748672f206b",
-  "compendium_sha256": "c9de782f25d6eba79e33c38c254d0b757393ca959db24f71784ba63e930ef7c7",
-  "source_register_sha256": "d587128e0ca1d7a1bbe6186cc3208b6c2aa38e3031a61ac0a582ef5b70e8abf7",
+  "compendium_sha256": "5d9b232b59b0025400461b684ed2c0568e240ed7ac896ce754d7cbac70bf1a96",
+  "source_register_sha256": "cce02ff9f7c0e5e42b166ac53f7b308d953287d0ca7bdf90cd2d2f183b644127",
   "bindings": {
     "canary": {
       "module": "canary",
@@ -137,6 +137,17 @@
       "commit": "6931d30e2ee9bbb0a3a8f1b9b464536b2ce87f4a",
       "entry": "references/patrons/ariadne/PROCEDURE.md",
       "entry_sha256": "5751b44c7b6ba8d51bd374ce0efa727ecc30dcca0e7ec39ca0fa2a6a186263d9",
+      "host_binding": null,
+      "status": "unbound",
+      "receipt": null
+    },
+    "isis": {
+      "module": "isis",
+      "kind": "actor",
+      "repo": "andyfunke/Isis",
+      "commit": "9f65fe6db83d1fdf7637ba87d2f58ff45f707e24",
+      "entry": "references/patrons/isis/PROCEDURE.md",
+      "entry_sha256": "9ea0ec3af4064ab7dedbb4101d61faf23e489cb1d1abc42c97b75765633c7f98",
       "host_binding": null,
       "status": "unbound",
       "receipt": null

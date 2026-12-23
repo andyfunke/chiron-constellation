@@ -29,7 +29,7 @@ Index the starting byte position and length of each document block, exact source
 
 ## 2. Instantiate distinct bindings
 
-Instantiate [the universe template](universe-template.json) into the working environment. Its twelve separate bindings start unbound; fill their actual host actor or object bindings, readiness and installation receipts after checking the selected source revision and entry. The template is a schema and initial state, not evidence that installation has occurred.
+Instantiate [the universe template](universe-template.json) into the working environment. Its thirteen separate bindings start unbound; fill their actual host actor or object bindings, readiness and installation receipts after checking the selected source revision and entry. The template is a schema and initial state, not evidence that installation has occurred.
 
 | Component | Kind | Entry identity | Actual binding |
 |---|---|---|---|
@@ -44,6 +44,7 @@ Instantiate [the universe template](universe-template.json) into the working env
 | Canary | Actor/observer | canary | Actual expected-placement and recipient-read observations |
 | Reaper | Actor/investigator | reaper | Agent consumes the full settled cut and returns causal findings |
 | Ariadne | Actor/auditor | ariadne | Called on a stop, not in the compiled order: rules from witnesses, repairs nothing |
+| Isis | Actor/operator | isis | Patches an existing artifact on a draft branch, test first; never merges |
 | Supergit | Object | supergit | Host-backed identity, revision, raw evidence and correspondence operations |
 | Chiron ledgers | Object utility | chiron-ledgers | Host-backed event, telemetry and metatelemetry records |
 

@@ -513,6 +513,19 @@
           "source": "skills/ariadne/SKILL.md"
         }
       }
+    },
+    "isis": {
+      "repo": "andyfunke/Isis",
+      "commit": "9f65fe6db83d1fdf7637ba87d2f58ff45f707e24",
+      "entry": "references/patrons/isis/PROCEDURE.md",
+      "documents": {
+        "PROCEDURE.md": {
+          "path": "references/patrons/isis/PROCEDURE.md",
+          "block": "9ea0ec3af4064ab7dedbb4101d61faf23e489cb1d1abc42c97b75765633c7f98",
+          "source": "skills/isis/SKILL.md"
+        }
+      },
+      "objects": {}
     }
   },
   "blocks": {
@@ -739,7 +752,14 @@
       "sha256": "5751b44c7b6ba8d51bd374ce0efa727ecc30dcca0e7ec39ca0fa2a6a186263d9",
       "module": "ariadne",
       "source": "skills/ariadne/SKILL.md"
+    },
+    "9ea0ec3af4064ab7dedbb4101d61faf23e489cb1d1abc42c97b75765633c7f98": {
+      "offset": 389741,
+      "length": 2360,
+      "sha256": "9ea0ec3af4064ab7dedbb4101d61faf23e489cb1d1abc42c97b75765633c7f98",
+      "module": "isis",
+      "source": "skills/isis/SKILL.md"
     }
   },
-  "compendium_sha256": "c9de782f25d6eba79e33c38c254d0b757393ca959db24f71784ba63e930ef7c7"
+  "compendium_sha256": "5d9b232b59b0025400461b684ed2c0568e240ed7ac896ce754d7cbac70bf1a96"
 }

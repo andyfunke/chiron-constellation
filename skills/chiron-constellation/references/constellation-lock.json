@@ -690,6 +690,20 @@
           "git_blob": "765c95926578d4d99d58e120671ffead0ffb3514"
         }
       }
+    },
+    "isis": {
+      "repo": "andyfunke/Isis",
+      "commit": "9f65fe6db83d1fdf7637ba87d2f58ff45f707e24",
+      "entry": "references/patrons/isis/PROCEDURE.md",
+      "files": {
+        "PROCEDURE.md": {
+          "path": "references/patrons/isis/PROCEDURE.md",
+          "repository_path": "skills/isis/SKILL.md",
+          "sha256": "9ea0ec3af4064ab7dedbb4101d61faf23e489cb1d1abc42c97b75765633c7f98",
+          "bytes": 2360,
+          "git_blob": "b5219de0ab5538c226269aa9399f530274d756f1"
+        }
+      }
     }
   },
   "objects": [
