@@ -59,7 +59,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "fa1ee40ab5725cb625b6ba055b2e7a9219783e1f",
+      "commit": "dfa55eb5f190b4f0a6380e1029216ca7718c7df8",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -79,9 +79,9 @@
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "15db2d8fcb1c1779536379b3113c8db91f7d909bba11bf9c7c01b0dc6c9a8e74",
+          "sha256": "ba4a900f8e10139f7daf5b572e77991c3dd3165081fa2bf656e89c1099cc7b25",
           "bytes": 23153,
-          "git_blob": "1e168279fecddb6bda0b42e1bfd08caee9c56adb"
+          "git_blob": "a17762bbd9b07856d8e9e803b593c70baa50e099"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
@@ -497,7 +497,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "25664e4497d5d1de1da1f5906d8c7d97206a07cc",
+      "commit": "09c51d3134d60586e72a946af2a1e5b150957e8d",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -587,9 +587,9 @@
         "scripts/spot_heal.py": {
           "path": "references/patrons/legis/scripts/spot_heal.py",
           "repository_path": "skills/legis/scripts/spot_heal.py",
-          "sha256": "52954e32d36b00ff201312f48c7e905b00884e0fc3db0f87afdd2911e81af0cd",
-          "bytes": 17319,
-          "git_blob": "719ef2b8d3ba1828d341eeb330195ce84b4d4462"
+          "sha256": "ddff4bd45849e4c47fc36054a811b586b73064d50f676156ca2e1adf562505ae",
+          "bytes": 17434,
+          "git_blob": "785247fac2ad5965e8f48c0b13e043638d99c99b"
         },
         "scripts/ts_nodes.mjs": {
           "path": "references/patrons/legis/scripts/ts_nodes.mjs",
@@ -601,9 +601,9 @@
         "scripts/index.json": {
           "path": "references/patrons/legis/scripts/index.json",
           "repository_path": "skills/legis/scripts/index.json",
-          "sha256": "c3de4be44cd3c3f6e73a0e376f868c1d2ebffb6aa58fbb23d30627966e51e09e",
+          "sha256": "5c317bce21c6540389f9f9d24cfe2103b5d9005200d18bab3dedb6475c32172b",
           "bytes": 1002,
-          "git_blob": "fa22454958d13d471042eda0d7300e43276c622f"
+          "git_blob": "329a51490578c2f0d92ac1039535ed398a5925db"
         },
         "scripts/README.md": {
           "path": "references/patrons/legis/scripts/README.md",
