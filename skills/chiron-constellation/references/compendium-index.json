@@ -51,7 +51,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "bba200e390fb8775eeb91979f221e67ad52e4c49",
+      "commit": "bdba237491d40a1e6e3ec52c06450616b5b9a016",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -92,7 +92,7 @@
       },
       "objects": {
         "scripts/legis_host.py": {
-          "sha256": "5748840dbe36f32421cf577ad0ddc357bad7d718019764b16a972d3775d8b59b",
+          "sha256": "59a43983aef81052a3ed90bb45a998b569681bf508426329706ed38a36a16976",
           "path": "references/patrons/horus/scripts/legis_host.py",
           "source": "skills/horus/scripts/legis_host.py"
         }
@@ -608,5 +608,5 @@
       "source": "skills/legis/references/components.md"
     }
   },
-  "compendium_sha256": "382989e35fcffe47cbc691c62e05df6ba1ddd5b537e878a6cc5ffac413413a0f"
+  "compendium_sha256": "0b6c0583b52596eb697cc2bb7fb6d66099661f39dcf99b2b9d5ef0403096bf4e"
 }
