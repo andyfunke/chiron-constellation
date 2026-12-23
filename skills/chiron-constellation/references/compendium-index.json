@@ -51,7 +51,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "748041a46dd6d1f14bab29d26772b9ed194ac295",
+      "commit": "7b077af0309d3efa06ec38ce5672e9e033f1ef60",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -677,5 +677,5 @@
       "source": "skills/legis/scripts/README.md"
     }
   },
-  "compendium_sha256": "428c6d1efe69681fa9057dd876b0a1a4aeeb2bde890c1d6b96a25e68524e5128"
+  "compendium_sha256": "44ab6142c749a78872542f2cac48c24942653acd0b00ca0091f9e12b00f261a8"
 }

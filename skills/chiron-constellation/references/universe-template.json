@@ -5,8 +5,8 @@
   "workspace": null,
   "authority": null,
   "rail_sha256": "a3444dae25a8f0b61fd947dba6458b9434f09afd0c2354c831e14748672f206b",
-  "compendium_sha256": "428c6d1efe69681fa9057dd876b0a1a4aeeb2bde890c1d6b96a25e68524e5128",
-  "source_register_sha256": "328daf8630bbc5d56c23a2585d87fdc64fea0a54c01f6f9914fdead1729fc966",
+  "compendium_sha256": "44ab6142c749a78872542f2cac48c24942653acd0b00ca0091f9e12b00f261a8",
+  "source_register_sha256": "6a87260657f0ddc2c12aaf555e4ecf7896b877120d8b0bf5bfba27167545c6a2",
   "bindings": {
     "canary": {
       "module": "canary",
@@ -34,7 +34,7 @@
       "module": "horus",
       "kind": "actor",
       "repo": "andyfunke/horus",
-      "commit": "748041a46dd6d1f14bab29d26772b9ed194ac295",
+      "commit": "7b077af0309d3efa06ec38ce5672e9e033f1ef60",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "entry_sha256": "b17ddb52bd1e977f5fd5035bcd87a30338d3ff5ec0c5415d8d4e565527291563",
       "host_binding": null,
