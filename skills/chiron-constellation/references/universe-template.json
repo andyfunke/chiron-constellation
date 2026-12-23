@@ -5,8 +5,8 @@
   "workspace": null,
   "authority": null,
   "rail_sha256": "a3444dae25a8f0b61fd947dba6458b9434f09afd0c2354c831e14748672f206b",
-  "compendium_sha256": "47660dc1fa20b0e293ee308641ec45cd890403697ca495f4535ca77f6ea12f1d",
-  "source_register_sha256": "5cbe45a2767419ef9b3427385b23f2a03db01cd147a6e61b5a9f9370ed6a938c",
+  "compendium_sha256": "8b6aec7162059dad7cb25cca24a1b8887a1996bd4b7ae5ec420c3577470e626d",
+  "source_register_sha256": "302941d544e672ed9cb4731fc320350638c5c7663fe53f0a240a5313d7357a12",
   "bindings": {
     "canary": {
       "module": "canary",
@@ -34,7 +34,7 @@
       "module": "horus",
       "kind": "actor",
       "repo": "andyfunke/horus",
-      "commit": "345df37bcb5d8a68e04eaa95948d98a686065759",
+      "commit": "bd1e66580d8df830aea68f5b8b9a82fa30c6fd5e",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "entry_sha256": "1866d278eab73e8c216b8e1391ae5d13b4206ec64fac0e55644fe7b3b4bf7b47",
       "host_binding": null,
@@ -122,7 +122,7 @@
       "module": "legis",
       "kind": "actor",
       "repo": "andyfunke/Legis",
-      "commit": "1404e60fd43bb76a7a142b6264191885ee3d2a90",
+      "commit": "c4edcc0ce9ab1f0f5d9330cced6081ed0ebf932a",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "entry_sha256": "bce2fa984064c8e1b181eb2f2d06157d182d6b5a3f88c684466c47dbdb4535b0",
       "host_binding": null,
