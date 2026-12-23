@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 import unittest
 from pathlib import Path
@@ -12,6 +13,7 @@ from tempfile import TemporaryDirectory
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRATCH = tempfile.mkdtemp()
 PACKAGE = Path(os.environ['CHIRON_PACKAGE'])
 BOOK = json.loads((PACKAGE/'references/patrons/legis/references/Legis.json').read_bytes())
 SHELL = ('chiron.install', 'megistus.code', 'megistus.lower_code', 'megistus.trace_wire',
@@ -34,6 +36,15 @@ def answer(actor, code, f, records):
                              verdict='PASS', actor=who)
         return name
 
+    if f['phase'] == 'execute' and 'report_files' in f:
+        # A real file for each position that writes one; the rails hash it.
+        writes = code.endswith(('testgen', 'lower_code'))
+        r['files'] = []
+        if writes:
+            handle, path = tempfile.mkstemp(dir=SCRATCH)
+            os.write(handle, f['address'].encode())
+            os.close(handle)
+            r['files'] = [path]
     if f['phase'] == 'select':
         r['decision'] = 'dispatch'
     if f['phase'] == 'execute':
