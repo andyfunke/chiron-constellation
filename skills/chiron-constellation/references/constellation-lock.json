@@ -59,7 +59,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "5ffe406ed67ed2b8db286980d65396bf9dea16b0",
+      "commit": "25f61cf2ac864930e0b6848a727eef341f4f5210",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -79,9 +79,9 @@
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "78d00163fc9b6d17eba5480405e499cc5cb3f562fb19ffbff9889989bcdd3f41",
+          "sha256": "4db712e7c1c76e32eedd7a178b8168282cbb00ef991fc89e472d6221e7730c35",
           "bytes": 24811,
-          "git_blob": "cfc3e450afd8725f58401a26856fa1412e6f7b48"
+          "git_blob": "c5d7cea071adfaf0447add881de6701579da1740"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
@@ -497,7 +497,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "d91847eb1b941d1efa8c6002582f45b4404c30a9",
+      "commit": "e9b1661c2fc27d312f9a7fb7c0949a6956b13c95",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -601,9 +601,9 @@
         "scripts/index.json": {
           "path": "references/patrons/legis/scripts/index.json",
           "repository_path": "skills/legis/scripts/index.json",
-          "sha256": "7df297582524752f89eb95ddabc5d1d0b0a91f0c420a247707c90a22aa8ea6fc",
+          "sha256": "fc23f1a73c495a417fff6c3096a74a8be75fa86119a102e3ddaa8aedf244f734",
           "bytes": 1338,
-          "git_blob": "cf06a0b73b466a5d0453c90636b77af1b2c6cc68"
+          "git_blob": "3afeb3d349ad0c759e5b1440085413f2c2032131"
         },
         "scripts/README.md": {
           "path": "references/patrons/legis/scripts/README.md",
@@ -629,9 +629,9 @@
         "scripts/audit.py": {
           "path": "references/patrons/legis/scripts/audit.py",
           "repository_path": "skills/legis/scripts/audit.py",
-          "sha256": "cf975a60ea6d4547d18556b5ad6c5139e9bd104c7829ee077dba2d04131c7559",
-          "bytes": 53795,
-          "git_blob": "56a6a9fe12c2402aa356a95489cbb8d80577acfb"
+          "sha256": "f2bb626dd281e1a8dbffa11da61e22ccf0d4ae62287fece190b75d0d43cd8978",
+          "bytes": 53830,
+          "git_blob": "fc09b7e00a7bc66c51ec4eb18a32c6c4427e2d4c"
         }
       }
     },
