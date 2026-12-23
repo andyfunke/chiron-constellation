@@ -64,7 +64,8 @@ def verify(package):
 def bind(package, manifest, workspace, actors, **host):
     """Bind verified Horus and Legis to host-provided operator callables.
 
-    host passes Run's duties through: resume, reconcile, settings, binding, record, tools.
+    host passes Run's duties through: resume, reconcile, settings, binding, record, tools,
+    slices (the folder Legis's slices.py admit wrote).
     """
     modules = verify(package)
     patrons = Path(package)/'references/patrons'
@@ -197,13 +198,15 @@ def main(argv=None):
                         help='silence that marks a worker stalled')
     parser.add_argument('--tool-deadline', type=float, default=600,
                         help='longest tool or test run in a step that has a shell')
+    parser.add_argument('--slices', type=Path,
+                        help='keyed specification pieces written by Legis slices.py admit')
     args = parser.parse_args(argv)
     names = set(verify(args.package)) | {'chiron-constellation', 'bound reader',
                                          'independent examiner', 'bound runner'}
     line = Line(args.workspace, patience=args.stall_seconds)
     actors = {n: (lambda code, frame, n=n: line.act(n, code, frame)) for n in names}
     run = line.run = bind(args.package, json.loads(args.manifest.read_bytes()), args.workspace,
-                          actors, record=line.record, tools=line.tools,
+                          actors, record=line.record, tools=line.tools, slices=args.slices,
                           settings=dict(stall_seconds=args.stall_seconds))
     for op in run.settings['shell_operators']:
         run.binding.setdefault(op, {})['deadline'] = args.tool_deadline
