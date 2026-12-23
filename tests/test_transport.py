@@ -2,6 +2,7 @@
 import heapq
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,6 +22,47 @@ SHELL = ('chiron.install', 'megistus.code', 'megistus.lower_code', 'megistus.tra
          'horus.flash', 'horus.deliver', 'horus.reproduce', 'examiner.independent')
 
 
+GOOD = ('import unittest\nfrom pkg.calc import add\n\n\nclass T(unittest.TestCase):\n'
+        '    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n')
+WITNESS = {'tests': {'test_x.T.test_add': {
+    'kind': 'new', 'right': {'pkg/calc.py': 'def add(a, b):\n    return a + b\n'},
+    'wrong': [{'why': 'subtracts', 'files': {'pkg/calc.py': 'def add(a, b):\n    return a - b\n'}}]}}}
+
+
+def born_files(f):
+    """A real test and its witness for the born step, one folder per scope; the root's second
+    writer gets its own file."""
+    folder = Path(SCRATCH)/'born'/f['scope'].replace(':', '-')
+    if 'root_integration' not in f['operator']:
+        shutil.rmtree(folder, ignore_errors=True)     # an earlier drive's files
+    (folder/'tests').mkdir(parents=True, exist_ok=True)
+    name, klass = ('test_int', 'I') if 'root_integration' in f['operator'] else ('test_x', 'T')
+    (folder/'tests'/(name + '.py')).write_text(GOOD.replace('class T', 'class ' + klass))
+    (folder/'tests'/(name + '.witness.json')).write_text(json.dumps(
+        json.loads(json.dumps(WITNESS).replace('test_x.T', f'{name}.{klass}'))))
+    return folder, [str(folder/'tests'/(name + '.py')), str(folder/'tests'/(name + '.witness.json'))]
+
+
+BORN_CACHE = {}
+
+
+def born_report(f, records):
+    """The report is the same for every scope that wrote the same text: run born.py once each."""
+    folder = Path(SCRATCH)/'born'/f['scope'].replace(':', '-')
+    kind = tuple(sorted(p.name for p in (folder/'tests').iterdir()))
+    if kind in BORN_CACHE:
+        name = f'{f["ticket"]}-born'
+        records[name] = BORN_CACHE[kind]
+        return name
+    (folder/'feature.json').write_text(json.dumps(dict(
+        name='stub', mode='new', tests='tests', source=['src'], modules=['pkg/calc.py'])))
+    subprocess.run([sys.executable, '-B', str(PACKAGE/'references/patrons/legis/scripts/born.py'),
+                    str(folder/'feature.json'), '--out', str(folder/'out')], capture_output=True)
+    name = f'{f["ticket"]}-born'
+    records[name] = BORN_CACHE[kind] = json.loads((folder/'out/born-stub.json').read_text())
+    return name
+
+
 def answer(actor, code, f, records):
     guards = BOOK['guards']
     r = dict(ticket=f['ticket'], evidence='fixture', output=f['output'], value=f['address'],
@@ -36,7 +78,10 @@ def answer(actor, code, f, records):
                              verdict='PASS', actor=who)
         return name
 
-    if f['phase'] == 'execute' and 'report_files' in f:
+    if f['phase'] == 'execute' and 'report_files' in f and 'horus.born' in BOOK['operators'] \
+            and code in ('megistus.testgen', 'megistus.root_integration_testgen'):
+        r['files'] = born_files(dict(f, operator=code))[1]
+    elif f['phase'] == 'execute' and 'report_files' in f:
         # A real file for each position that writes one; the rails hash it.
         writes = code.endswith(('testgen', 'lower_code'))
         r['files'] = []
@@ -58,6 +103,8 @@ def answer(actor, code, f, records):
             r['independent_witness'] = record('witness', who='examiner')
         if code == 'horus.deliver':
             r['recipient_effect'] = record('effect', who='recipient')
+    if code == 'horus.born' and f['phase'] == 'execute':
+        r['value'] = born_report(f, records)
     if code == 'canary.actual':
         r.update(reader=f['scope'][7:], receipt='fixture')
     if code == 'canary.settle':
