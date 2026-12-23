@@ -51,7 +51,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "92468c7185cf82da4ad97ebe3f33f325986a8e89",
+      "commit": "87a1a9a47ac332798efaa01aadefa1dbc25b614f",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -66,7 +66,7 @@
         },
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
-          "block": "6b7842d6a709e4735faa7a78cab664da164d6d37aab63786e8e1fea6dc0ff8d9",
+          "block": "42d0ad2cb1080c0bea056de4baca866b90d94ffe4e1ccda4ce39a09dc3b934eb",
           "source": "skills/horus/pin-lock.json"
         },
         "references/agent-execution.md": {
@@ -370,7 +370,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "97cbf9f22f4a8108430d14c88ce469310f1a42b0",
+      "commit": "2506a3190151122fd2401be7a1f6d16c2fb206d5",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -526,10 +526,10 @@
       "module": "horus",
       "source": "skills/horus/constellation-lock.json"
     },
-    "6b7842d6a709e4735faa7a78cab664da164d6d37aab63786e8e1fea6dc0ff8d9": {
+    "42d0ad2cb1080c0bea056de4baca866b90d94ffe4e1ccda4ce39a09dc3b934eb": {
       "offset": 21328,
       "length": 25181,
-      "sha256": "6b7842d6a709e4735faa7a78cab664da164d6d37aab63786e8e1fea6dc0ff8d9",
+      "sha256": "42d0ad2cb1080c0bea056de4baca866b90d94ffe4e1ccda4ce39a09dc3b934eb",
       "module": "horus",
       "source": "skills/horus/pin-lock.json"
     },
@@ -716,5 +716,5 @@
       "source": "skills/ariadne/SKILL.md"
     }
   },
-  "compendium_sha256": "158e404495314903708670db95c491a01c77b3e3f49d1417d51ce6c1cd6d3173"
+  "compendium_sha256": "79f8939b89a5c9b4d9e275a725c55b248205a49db4f79c4193aca86ad3673295"
 }
