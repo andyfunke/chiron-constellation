@@ -1,6 +1,11 @@
 """Chiron package verification and host dispatch. Never import a mutable Legis checkout."""
+import argparse
 import hashlib
 import json
+import queue
+import re
+import sys
+import threading
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -56,8 +61,12 @@ def verify(package):
     return modules
 
 
-def bind(package, manifest, workspace, actors):
-    """Bind verified Horus and Legis to host-provided operator callables."""
+def bind(package, manifest, workspace, actors, **host):
+    """Bind verified Horus and Legis to host-provided operator callables.
+
+    host passes Run's duties through: resume, reconcile, settings, binding, record, tools,
+    slices (the folder Legis's slices.py admit wrote).
+    """
     modules = verify(package)
     patrons = Path(package)/'references/patrons'
     path = patrons/'horus/scripts/legis_host.py'
@@ -69,35 +78,153 @@ def bind(package, manifest, workspace, actors):
         if actor=='chiron-constellation':
             frame['procedure'] = str(SKILL/'SKILL.md')
         elif actor in modules:
-            frame['procedure'] = str(Path(package)/modules[actor]['entry'])
+            # Horus already cut the procedure to this operator; do not hand back the whole file.
+            if 'doctrine' not in frame:
+                frame['procedure'] = str(Path(package)/modules[actor]['entry'])
             frame['commit'] = modules[actor]['commit']
         if not callable(bindings.get(actor)):
             raise scope['Hold']('unbound recipient '+actor)
         return bindings[actor](code,frame)
 
-    return scope['Run'](patrons,manifest,workspace,invoke)
+    return scope['Run'](patrons,manifest,workspace,invoke,**host)
 
 
-def execute(package, manifest, workspace, actors, capacity=1):
-    return bind(package,manifest,workspace,actors).run(capacity)
+def execute(package, manifest, workspace, actors, capacity=None, **host):
+    run = bind(package,manifest,workspace,actors,**host)
+    return run.resume(capacity) if host.get('resume') else run.run(capacity)
 
 
-def exchange(code, frame):
-    """Single-flight JSON line protocol for a connected agent host."""
-    if frame['phase']=='execute':
-        frame['selection']=frame.pop('read_instruction')()
-    print(json.dumps(dict(code=code,frame=frame)),flush=True)
-    return json.loads(input())
+class Line:
+    """JSON lines to a connected agent host. Each message has an id, so steps can overlap.
+
+    out  {id, actor, code, frame}        in  {id, reply, records?} | {id, activity} | {id, limit}
+                                             | {id, busy}  (one request at a time; not started)
+    out  {id, tools_for, code}           in  {id, tools}
+    """
+
+    def __init__(self, session, patience=30, source=None, sink=None):
+        self.session = Path(session).resolve()
+        self.patience = patience
+        self.source, self.sink = source or sys.stdin, sink or sys.stdout
+        self.lock = threading.Lock()
+        self.waiting, self.count, self.closed = {}, 0, False
+        self.run = None
+        threading.Thread(target=self.listen, daemon=True).start()
+
+    def listen(self):
+        for line in self.source:
+            try:
+                message = json.loads(line)
+                inbox = self.waiting.get(message['id'])
+            except (ValueError, KeyError, TypeError):
+                print('ignored line from the host', file=sys.stderr)
+                continue
+            if inbox:
+                inbox.put(message)
+        with self.lock:
+            self.closed = True
+            for inbox in self.waiting.values():
+                inbox.put(None)
+
+    def send(self, message):
+        with self.lock:
+            self.count += 1
+            inbox = self.waiting[self.count] = queue.Queue()
+            if self.closed:
+                inbox.put(None)
+            self.sink.write(json.dumps(dict(message, id=self.count)) + '\n')
+            self.sink.flush()
+        return inbox
+
+    def errors(self):
+        return self.run.send.__globals__
+
+    def act(self, actor, code, frame):
+        if frame['phase'] == 'execute':
+            frame['selection'] = frame.pop('read_instruction')()
+        activity = frame.pop('activity', lambda kind='token': None)
+        # Functions cannot cross the line; references are files named by sha256.
+        frame = {k: v for k, v in frame.items() if not callable(v)}
+        frame['reference_store'] = str(self.session/'refs')
+        inbox = self.send(dict(actor=actor, code=code, frame=frame))
+        while True:
+            message = inbox.get()
+            if message is None:
+                raise self.errors()['Uncertain']('the host channel closed in ' + code)
+            if 'activity' in message:
+                activity(message['activity'])
+            elif 'busy' in message:
+                raise self.errors()['Busy']()
+            elif 'limit' in message:
+                raise self.errors()['RateLimit'](**message['limit'])
+            else:
+                for reference, body in message.get('records', {}).items():
+                    self.keep(reference, body)
+                return message.get('reply')
+
+    def tools(self, actor, code):
+        try:
+            message = self.send(dict(tools_for=actor, code=code)).get(timeout=self.patience)
+        except queue.Empty:
+            return None
+        return message and message.get('tools')
+
+    def path(self, reference):
+        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,127}', reference):
+            raise self.errors()['Hold']('bad record name')
+        return self.session/'records'/reference
+
+    def keep(self, reference, body):
+        """Store a record the host sent on the line. A record is written once."""
+        path, raw = self.path(reference), json.dumps(body, sort_keys=True).encode()
+        path.parent.mkdir(exist_ok=True)
+        try:
+            with path.open('xb') as handle:
+                handle.write(raw)
+        except FileExistsError:
+            if path.read_bytes() != raw:
+                raise self.errors()['Hold']('record rewritten: ' + reference) from None
+
+    def record(self, reference):
+        path = self.path(reference)
+        if not path.is_file():
+            return None
+        raw = path.read_bytes()
+        return dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=raw)
 
 
-if __name__=='__main__':
-    import argparse
-    parser=argparse.ArgumentParser()
+def main(argv=None):
+    parser = argparse.ArgumentParser()
     parser.add_argument('package', type=Path)
     parser.add_argument('manifest', type=Path)
     parser.add_argument('workspace', type=Path)
-    args=parser.parse_args()
-    names=set(verify(args.package)) | {'chiron-constellation','bound reader','independent examiner'}
-    result=execute(args.package,json.loads(args.manifest.read_bytes()),args.workspace,
-                   dict.fromkeys(names, exchange))
-    print(json.dumps(dict(admissions=result)))
+    parser.add_argument('--capacity', type=int,
+                        help='the most steps the host can run at once; unstated, the swarm '
+                             'starts at 4 and scales up')
+    parser.add_argument('--stall-seconds', type=float, default=30,
+                        help='silence that marks a worker stalled')
+    parser.add_argument('--tool-deadline', type=float, default=600,
+                        help='longest tool or test run in a step that has a shell')
+    parser.add_argument('--slices', type=Path,
+                        help='keyed specification pieces written by Legis slices.py admit')
+    args = parser.parse_args(argv)
+    names = set(verify(args.package)) | {'chiron-constellation', 'bound reader',
+                                         'independent examiner', 'bound runner'}
+    line = Line(args.workspace, patience=args.stall_seconds)
+    actors = {n: (lambda code, frame, n=n: line.act(n, code, frame)) for n in names}
+    run = line.run = bind(args.package, json.loads(args.manifest.read_bytes()), args.workspace,
+                          actors, record=line.record, tools=line.tools, slices=args.slices,
+                          settings=dict(stall_seconds=args.stall_seconds))
+    for op in run.settings['shell_operators']:
+        run.binding.setdefault(op, {})['deadline'] = args.tool_deadline
+    try:
+        result = run.run(args.capacity)
+    except RuntimeError as error:
+        print(json.dumps(dict(held=str(error))), flush=True)
+        return 1
+    print(json.dumps(dict(admissions=result)), flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

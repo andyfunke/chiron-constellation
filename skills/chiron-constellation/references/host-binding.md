@@ -13,10 +13,23 @@ Follow the [Horus contract](../../horus/references/legis.md). For each select an
 A host with a bidirectional process channel can invoke the following command from the Chiron skill directory.
 
 ```sh
-python3 -B scripts/dispatch.py PACKAGE MANIFEST.json FRESH_SESSION
+python3 -B scripts/dispatch.py PACKAGE MANIFEST.json FRESH_SESSION --stall-seconds 30 --tool-deadline 600
 ```
 
-Read one JSON line containing code and frame. Resolve the supplied procedure and execute it on the frame. Return one JSON object on stdin with the ticket, consumption, evidence and phase-specific fields from the Horus contract. The transport reads the instruction before emitting an execute frame. That placement witnesses adapter intake only. Observe actual worker reads and product effects independently. This transport serializes requests. Use the callable binding for concurrent dispatch. Treat channel loss as uncertain execution and inspect the session before resuming. The file protocol cannot force a stopped cloud agent to wake.
+Every line in both directions is one JSON object with an id. Several requests are open at once, so answer each as it finishes, in any order, repeating its id. The standard is 4, scaling up toward 28 while steps wait; pass `--capacity N` only to state the most your host can run. A host that can take only one request at a time passes `--capacity 1`, or answers a second with `{"id": n, "busy": true}` without starting it; the run settles to one worker and carries on. See Horus's Swarm width rule.
+
+| Chiron writes | You answer |
+|---|---|
+| `{id, tools_for, code}` | `{id, tools: [names]}` for the worker you will start for this actor and code |
+| `{id, actor, code, frame}` | `{id, reply: {...}, records: {name: body}}` |
+
+While a worker generates, write `{id, activity: "token"}`; while it runs a tool or test, `{id, activity: "tool"}`. Silence for stall-seconds marks a stall and holds that lane; a late answer is ignored. On a provider limit answer `{id, limit: {retry_after: seconds, sent: false}}`, with sent false only if nothing was sent.
+
+The reply follows the [Horus contract](../../horus/references/legis.md), including "Configure a host", which covers the tool allow-list, record bodies and the suite runner. Send each record body under `records` with the reply that names it. Chiron stores it once in FRESH_SESSION/records. A frame's references are the files in frame.reference_store, named by sha256. Keep workers from writing anywhere under the session folder; this transport cannot enforce that.
+
+A tool set that is not reported, or holds anything beyond shell and files, holds the step. For Claude Code use the worker types in the repository's `.claude/agents/`: `rails-worker` for operators that run something and `rails-worker-files` for the rest.
+
+The transport reads the instruction before emitting an execute frame. That placement witnesses adapter intake only. Observe actual worker reads and product effects independently. The command ends with `{admissions}` or `{held}`. Treat channel loss as uncertain execution and inspect the session before resuming. Resume and reconciliation need the callable binding, dispatch.execute. The file protocol cannot force a stopped cloud agent to wake.
 
 ## Verification
 

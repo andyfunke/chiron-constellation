@@ -26,7 +26,8 @@ class Installed(unittest.TestCase):
             verify(pkg)
 
     def test_missing_binding(self):
-        run=bind(self.package,self.manifest,self.temp.name,{})
+        run=bind(self.package,self.manifest,self.temp.name,{},tools=lambda actor,op: [],
+                 settings=dict(code_first=False))
         with self.assertRaisesRegex(RuntimeError,'unbound recipient lovelace'):
             run.run()
         self.assertFalse(run.complete)
@@ -37,6 +38,10 @@ class Installed(unittest.TestCase):
         def receive(op,frame):
             calls.append((op,frame['phase']))
             self.assertTrue(Path(frame['procedure']).is_file())
+            # The worker gets the operator's keyed part, not the whole Patron file.
+            if op!='chiron.install':
+                self.assertTrue(frame['doctrine'])
+                self.assertEqual(Path(frame['procedure']).parent.name,'refs')
             if frame['phase']=='execute':
                 self.assertEqual(frame['read_instruction']()['ticket'],frame['ticket'])
                 pending[frame['ticket']]=op
@@ -47,16 +52,19 @@ class Installed(unittest.TestCase):
                 self.assertEqual(frame['selection']['ticket'],frame['ticket'])
             return dict(ticket=frame['ticket'],consumed=True,evidence='fixture',
                         output=frame['output'],value=op,revision='v1',current=True,
+                        # A clean step now advances by rule; this asks Ada to review.
+                        counterexample=frame['phase']=='execute',
                         decision='dispatch' if frame['phase']=='select' else 'accept',
                         imminent='local',epochal='consumer')
         run=bind(self.package,self.manifest,self.temp.name,
-                 {'chiron-constellation':receive,'lovelace':receive})
+                 {'chiron-constellation':receive,'lovelace':receive},
+                 tools=lambda actor,op: [], settings=dict(code_first=False))
         with self.assertRaisesRegex(RuntimeError,'unbound recipient horus'):
             run.run()
         self.assertFalse(pending)
-        self.assertEqual(calls[:3],[('ada.checkpoint','select'),('chiron.install','execute'),
-                                    ('ada.checkpoint','review')])
-        self.assertEqual(sorted(row['matched_count'] for row in run.canary.matrix()),[0,1])
+        self.assertEqual(calls[:2],[('chiron.install','execute'),('ada.checkpoint','review')])
+        # Unread: horus.admit, and the settle position that now closes each of the six jobs.
+        self.assertEqual(sorted(row['matched_count'] for row in run.canary.matrix()),[0]*7+[1])
         self.assertFalse(run.complete)
 
     def test_mirror(self):
