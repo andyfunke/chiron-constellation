@@ -60,7 +60,7 @@ def answer(actor, code, f, records):
 
 
 class Transport(unittest.TestCase):
-    def drive(self, silent=lambda code, f: False, extra=(), report=True, stall=1.0):
+    def drive(self, silent=lambda code, f: False, extra=(), report=True, stall=1.0, one=False):
         with TemporaryDirectory() as temp:
             session = Path(temp)/'session'
             manifest = Path(temp)/'manifest.json'
@@ -74,7 +74,7 @@ class Transport(unittest.TestCase):
             lines = Queue()
             Thread(target=lambda: [lines.put(x) for x in host.stdout] + [lines.put(None)],
                    daemon=True).start()
-            seen = dict(open=0, peak=0, executed=[], end=None)
+            seen = dict(open=0, peak=0, executed=[], end=None, refused=0)
             due, n = [], 0
 
             def write(message):
@@ -105,6 +105,12 @@ class Transport(unittest.TestCase):
                         seen['executed'].append((m['code'], f['scope']))
                     if silent(m['code'], f):
                         continue
+                    if one and seen['open']:
+                        seen['refused'] += 1
+                        if f['phase'] == 'execute':
+                            seen['executed'].pop()
+                        write(dict(id=m['id'], busy=True))
+                        continue
                     reply = answer(m['actor'], m['code'], f, records)
                     seen['open'] += 1
                     seen['peak'] = max(seen['peak'], seen['open'])
@@ -124,6 +130,14 @@ class Transport(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertGreater(seen['records'], 0)
         self.assertGreaterEqual(seen['peak'], 2)
+
+    def test_a_host_that_takes_one_request_at_a_time_completes(self):
+        wide, _ = self.drive()
+        seen, code = self.drive(one=True)
+        self.assertEqual(code, 0, seen['end'])
+        self.assertGreater(seen['refused'], 0)
+        self.assertEqual(seen['peak'], 1)
+        self.assertEqual(sorted(seen['executed']), sorted(wide['executed']))
 
     def test_silent_worker_is_caught(self):
         seen, code = self.drive(silent=lambda op, f: op == 'megistus.code' and f['scope'] == 'card:a'

@@ -89,7 +89,7 @@ def bind(package, manifest, workspace, actors, **host):
     return scope['Run'](patrons,manifest,workspace,invoke,**host)
 
 
-def execute(package, manifest, workspace, actors, capacity=1, **host):
+def execute(package, manifest, workspace, actors, capacity=None, **host):
     run = bind(package,manifest,workspace,actors,**host)
     return run.resume(capacity) if host.get('resume') else run.run(capacity)
 
@@ -98,6 +98,7 @@ class Line:
     """JSON lines to a connected agent host. Each message has an id, so steps can overlap.
 
     out  {id, actor, code, frame}        in  {id, reply, records?} | {id, activity} | {id, limit}
+                                             | {id, busy}  (one request at a time; not started)
     out  {id, tools_for, code}           in  {id, tools}
     """
 
@@ -152,6 +153,8 @@ class Line:
                 raise self.errors()['Uncertain']('the host channel closed in ' + code)
             if 'activity' in message:
                 activity(message['activity'])
+            elif 'busy' in message:
+                raise self.errors()['Busy']()
             elif 'limit' in message:
                 raise self.errors()['RateLimit'](**message['limit'])
             else:
@@ -195,7 +198,9 @@ def main(argv=None):
     parser.add_argument('package', type=Path)
     parser.add_argument('manifest', type=Path)
     parser.add_argument('workspace', type=Path)
-    parser.add_argument('--capacity', type=int, default=4, help='steps in flight at once')
+    parser.add_argument('--capacity', type=int,
+                        help='the most steps the host can run at once; unstated, the swarm '
+                             'starts at 4 and scales up')
     parser.add_argument('--stall-seconds', type=float, default=30,
                         help='silence that marks a worker stalled')
     parser.add_argument('--tool-deadline', type=float, default=600,

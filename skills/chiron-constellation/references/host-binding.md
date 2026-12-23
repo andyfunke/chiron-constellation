@@ -13,10 +13,10 @@ Follow the [Horus contract](../../horus/references/legis.md). For each select an
 A host with a bidirectional process channel can invoke the following command from the Chiron skill directory.
 
 ```sh
-python3 -B scripts/dispatch.py PACKAGE MANIFEST.json FRESH_SESSION --capacity 4 --stall-seconds 30 --tool-deadline 600
+python3 -B scripts/dispatch.py PACKAGE MANIFEST.json FRESH_SESSION --stall-seconds 30 --tool-deadline 600
 ```
 
-Every line in both directions is one JSON object with an id. Up to `capacity` requests are open at once, so answer each as it finishes, in any order, repeating its id.
+Every line in both directions is one JSON object with an id. Several requests are open at once, so answer each as it finishes, in any order, repeating its id. The standard is 4, scaling up toward 28 while steps wait; pass `--capacity N` only to state the most your host can run. A host that can take only one request at a time passes `--capacity 1`, or answers a second with `{"id": n, "busy": true}` without starting it; the run settles to one worker and carries on. See Horus's Swarm width rule.
 
 | Chiron writes | You answer |
 |---|---|
