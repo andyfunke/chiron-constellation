@@ -15,7 +15,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "050d31c0f8390298b2ba4da6f4b220e7e5fa6c03"
+      "commit": "fa1ee40ab5725cb625b6ba055b2e7a9219783e1f"
     },
     "jacquard": {
       "repo": "andyfunke/jacquard",
@@ -47,7 +47,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "a30b75895bb899c176d25d36de2f29a2dc33c86f"
+      "commit": "25664e4497d5d1de1da1f5906d8c7d97206a07cc"
     }
   }
 }
