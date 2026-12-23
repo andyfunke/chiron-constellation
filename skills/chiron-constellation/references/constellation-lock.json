@@ -59,7 +59,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "b309f0bf3c42ad1a13d025f22a39a0533f5d6d46",
+      "commit": "cb304800563e123e7f023b874e7c8d08a66c3be9",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -79,9 +79,9 @@
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "dd1d925abd5418b15e81110eeefc2d01a4ca3898bea179677dbf65f377438d98",
+          "sha256": "84a423f265f63176ed4f725fa72d0e18bdcf2da926cbf9776d4f607df716b60f",
           "bytes": 24811,
-          "git_blob": "2ebdbc72dfae7f309de7e4a9faa6bf84b63d4237"
+          "git_blob": "945e23f72515d9f6015b25fc6fc6cf10841bc205"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
@@ -114,9 +114,9 @@
         "scripts/legis_host.py": {
           "path": "references/patrons/horus/scripts/legis_host.py",
           "repository_path": "skills/horus/scripts/legis_host.py",
-          "sha256": "87d2937669dc9352790390b691f07d7b299b7ebfdafb91e8b4d22f736778155d",
-          "bytes": 90123,
-          "git_blob": "710c076a5f5cd42c39a890c60a232a4dfb954fda"
+          "sha256": "ff02522f728ead2ec1e983a8273d667882c5b198e70dace243d714760dac765e",
+          "bytes": 94962,
+          "git_blob": "38ca6a29cffc926f4733b5ff2d28841b495843fb"
         }
       }
     },
@@ -497,7 +497,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "22cd76adc98f3c0feb36fda86845896f5d4d5ab6",
+      "commit": "37d9135cfdf08d20f65685401ceef8bf3725b8d2",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -601,9 +601,9 @@
         "scripts/index.json": {
           "path": "references/patrons/legis/scripts/index.json",
           "repository_path": "skills/legis/scripts/index.json",
-          "sha256": "2d0894e2318fe3a0b7f1043b1408f825fd28e4da2007fb99f966c44db6d984bd",
+          "sha256": "e777d93326d9834519152d53927848296b30ad9b36547eabdab3c477d9d166bc",
           "bytes": 1338,
-          "git_blob": "4f1a7ecfaea0d0bd0225d64255195cbcd8087f87"
+          "git_blob": "e85b2ad1e43e2e4a3c43c5bd7ccdb7713e04e574"
         },
         "scripts/README.md": {
           "path": "references/patrons/legis/scripts/README.md",
@@ -629,23 +629,23 @@
         "scripts/audit.py": {
           "path": "references/patrons/legis/scripts/audit.py",
           "repository_path": "skills/legis/scripts/audit.py",
-          "sha256": "0a7bf49243dd9e37abd3bf1f6bf2676e6b674b02f95eecaec2b0a5f9165837e1",
-          "bytes": 33961,
-          "git_blob": "c3444fa5fd74f5fbb7e9f6a4d202ace99e2fe881"
+          "sha256": "9304a4427523dfc30ba941fb100f2707bbd8eb6f8f67afb16ddf002b7b0010c3",
+          "bytes": 41366,
+          "git_blob": "ca6008fc38e7d9c3d69f6735750ce940e3944002"
         }
       }
     },
     "ariadne": {
       "repo": "andyfunke/ariadne",
-      "commit": "83d2ecc3b9424195630a987e4eb8d44e2ff510f9",
+      "commit": "6931d30e2ee9bbb0a3a8f1b9b464536b2ce87f4a",
       "entry": "references/patrons/ariadne/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
           "path": "references/patrons/ariadne/PROCEDURE.md",
           "repository_path": "skills/ariadne/SKILL.md",
-          "sha256": "cf086cdad6ad3c3fabc33c6970ce846fee3b117acd10db4aea8c8976bf237544",
-          "bytes": 6249,
-          "git_blob": "cdf2fd576dc0feddc4a62e5bcac14992aac860e6"
+          "sha256": "5751b44c7b6ba8d51bd374ce0efa727ecc30dcca0e7ec39ca0fa2a6a186263d9",
+          "bytes": 7064,
+          "git_blob": "765c95926578d4d99d58e120671ffead0ffb3514"
         }
       }
     }
