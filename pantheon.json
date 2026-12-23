@@ -15,23 +15,23 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "0c063b04db9700607882172bd21b257addfbdaf3"
+      "commit": "02f8fd9e7a14c8b37159eccb4fdb73943c66f698"
     },
     "jacquard": {
       "repo": "andyfunke/jacquard",
-      "commit": "1637a7671ed4da653c533adc43d6fcbf4774b9dc"
+      "commit": "5fa4a938a9fd20f8580a6caa0361e348ca6b8fed"
     },
     "janus": {
       "repo": "andyfunke/janus",
-      "commit": "d83b4a66ab9fa04f4937079b2ba08aa22ee8c60e"
+      "commit": "20d8e39e9b892b6da625be5fa274a851efd22e90"
     },
     "lovelace": {
       "repo": "andyfunke/lovelace",
-      "commit": "a3d762a43137237d1e13bfb3d2c39eb1c2335957"
+      "commit": "ad7087a0d798df2377b91a88f94d2e4b2e24ad63"
     },
     "reaper": {
       "repo": "andyfunke/reaper",
-      "commit": "b072f3148c628b2a761a336b53cf21c295fa1387"
+      "commit": "95832e208f9462b1a0853a1596c98b04684850a7"
     },
     "supergit": {
       "repo": "andyfunke/supergit",
@@ -39,15 +39,15 @@
     },
     "triple-hecate": {
       "repo": "andyfunke/triple-hecate",
-      "commit": "bbf516e39928101c1797260ee320cba5174056b1"
+      "commit": "e3e8ad786ef28187a4db7a78c5d70cdd1669ddfa"
     },
     "trismegistus": {
       "repo": "andyfunke/trismegistus",
-      "commit": "8e8c5b34f89d1cd8e94b6be9cf2f10f6f1310833"
+      "commit": "25a93b38a432e6e759d9da13bc644e53f9c3a56e"
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "483cb173ce544650824ee70899addc45745359b6"
+      "commit": "9ff257b5fd2841d00d91261ef03cb39aec6b6a35"
     },
     "ariadne": {
       "repo": "andyfunke/ariadne",
