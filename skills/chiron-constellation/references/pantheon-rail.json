@@ -103,54 +103,19 @@
       "failure": "defer node; dispatch independent siblings"
     },
     {
-      "id": "hecate.expand",
+      "id": "hecate.enumerate",
       "actor": "triple-hecate",
-      "procedure": "EXPAND, all three tiers",
+      "procedure": "Enumerate the test cases once, as a capped tree",
       "entry": "references/patrons/triple-hecate/PROCEDURE.md",
       "inputs": [
         "epoch",
         "authority"
       ],
       "outputs": [
-        "obligations",
-        "rivals",
+        "case_list",
         "defect"
       ],
-      "acceptance": "Enumerate all consequential node obligations, negative cases, conditions, dependencies and unresolved alternatives against literal source.",
-      "failure": "reaper or defer"
-    },
-    {
-      "id": "jacquard.bind",
-      "actor": "jacquard",
-      "procedure": "Recover authority and freeze rubric",
-      "entry": "references/patrons/jacquard/PROCEDURE.md",
-      "inputs": [
-        "epoch",
-        "authority",
-        "obligations"
-      ],
-      "outputs": [
-        "rubric",
-        "defect"
-      ],
-      "acceptance": "Bind receiver, independent expected effects, adverse and invariant twins, conditions and join acceptance.",
-      "failure": "reaper or defer"
-    },
-    {
-      "id": "hecate.reduce",
-      "actor": "triple-hecate",
-      "procedure": "CONTRACT, all three tiers under the test obligation preservation charter",
-      "entry": "references/patrons/triple-hecate/PROCEDURE.md",
-      "inputs": [
-        "epoch",
-        "obligations",
-        "rubric"
-      ],
-      "outputs": [
-        "reduced_obligations",
-        "defect"
-      ],
-      "acceptance": "Reduce only under evidence preserving all covered effects, exclusions and counterexamples; return exhaustive residuals.",
+      "acceptance": "Testgen only. From this entry's specification slice, one tree: the obligation, its branches and one case per leaf, each leaf naming its specification line; a cut branch is marked cut. No reduction, convergence, judgment or repeat.",
       "failure": "reaper or defer"
     },
     {
@@ -161,8 +126,7 @@
       "inputs": [
         "epoch",
         "authority",
-        "rubric",
-        "reduced_obligations"
+        "case_list"
       ],
       "outputs": [
         "test_candidate",
@@ -180,7 +144,6 @@
       "inputs": [
         "epoch",
         "authority",
-        "rubric",
         "test_candidate"
       ],
       "outputs": [
@@ -256,7 +219,6 @@
       "inputs": [
         "epoch",
         "authority",
-        "rubric",
         "frozen_tests",
         "epoch_candidate"
       ],
@@ -337,7 +299,6 @@
       "inputs": [
         "authority",
         "rivals",
-        "rubric",
         "current_evidence"
       ],
       "outputs": [
@@ -559,7 +520,7 @@
     {
       "id": "megistus.root_integration_testgen",
       "actor": "trismegistus",
-      "procedure": "Hecate expansion/reduction and bidirectional Megistus root wiring Testgen",
+      "procedure": "One capped case enumeration and bidirectional Megistus root wiring Testgen",
       "entry": "references/patrons/trismegistus/PROCEDURE.md",
       "inputs": [
         "authority",
@@ -708,59 +669,11 @@
       "scope": "run"
     },
     {
-      "from": "hecate.expand",
-      "emit": "obligations",
-      "to": "jacquard.bind",
-      "consume": "obligations",
-      "guard": "scope_admitted",
-      "scope": "same_epoch"
-    },
-    {
-      "from": "hecate.expand",
-      "emit": "obligations",
-      "to": "hecate.reduce",
-      "consume": "obligations",
-      "guard": "rubric_current",
-      "scope": "same_epoch"
-    },
-    {
-      "from": "jacquard.bind",
-      "emit": "rubric",
-      "to": "hecate.reduce",
-      "consume": "rubric",
-      "guard": "scope_admitted",
-      "scope": "same_epoch"
-    },
-    {
-      "from": "jacquard.bind",
-      "emit": "rubric",
-      "to": "megistus.testgen",
-      "consume": "rubric",
-      "guard": "scope_admitted",
-      "scope": "same_epoch"
-    },
-    {
-      "from": "hecate.reduce",
-      "emit": "reduced_obligations",
-      "to": "megistus.testgen",
-      "consume": "reduced_obligations",
-      "guard": "preservation_established",
-      "scope": "same_epoch"
-    },
-    {
       "from": "megistus.testgen",
       "emit": "test_candidate",
       "to": "megistus.test_gate",
       "consume": "test_candidate",
       "guard": "candidate_returned",
-      "scope": "same_epoch"
-    },
-    {
-      "from": "jacquard.bind",
-      "emit": "rubric",
-      "to": "megistus.test_gate",
-      "consume": "rubric",
-      "guard": "scope_admitted",
       "scope": "same_epoch"
     },
     {
@@ -833,14 +746,6 @@
       "to": "horus.epoch_qualify",
       "consume": "epoch_candidate",
       "guard": "current_composition",
-      "scope": "same_epoch"
-    },
-    {
-      "from": "jacquard.bind",
-      "emit": "rubric",
-      "to": "horus.epoch_qualify",
-      "consume": "rubric",
-      "guard": "scope_admitted",
       "scope": "same_epoch"
     },
     {
@@ -938,30 +843,6 @@
       "consume": "artifact",
       "guard": "reproduction_required",
       "scope": "native_lineage"
-    },
-    {
-      "from": "hecate.expand",
-      "emit": "defect",
-      "to": "horus.settle",
-      "consume": "defects",
-      "guard": "defect_returned",
-      "scope": "affected_cut"
-    },
-    {
-      "from": "jacquard.bind",
-      "emit": "defect",
-      "to": "horus.settle",
-      "consume": "defects",
-      "guard": "defect_returned",
-      "scope": "affected_cut"
-    },
-    {
-      "from": "hecate.reduce",
-      "emit": "defect",
-      "to": "horus.settle",
-      "consume": "defects",
-      "guard": "defect_returned",
-      "scope": "affected_cut"
     },
     {
       "from": "megistus.testgen",
@@ -1084,14 +965,6 @@
       "scope": "run"
     },
     {
-      "from": "hecate.expand",
-      "emit": "rivals",
-      "to": "janus.compare",
-      "consume": "rivals",
-      "guard": "material_rivals",
-      "scope": "affected_occurrence"
-    },
-    {
       "from": "horus.epoch_join",
       "emit": "rivals",
       "to": "janus.compare",
@@ -1210,14 +1083,6 @@
       "consume": "commission",
       "guard": "construction_endpoint",
       "scope": "run"
-    },
-    {
-      "from": "horus.swarm_dispatch",
-      "emit": "epoch_dispatch",
-      "to": "hecate.expand",
-      "consume": "epoch",
-      "guard": "actual_slot_dispatched",
-      "scope": "same_epoch"
     },
     {
       "from": "horus.swarm_dispatch",
@@ -1578,6 +1443,30 @@
       "consume": "changed_premise",
       "guard": "recovery_changed",
       "scope": "same_occurrence"
+    },
+    {
+      "from": "horus.swarm_dispatch",
+      "emit": "epoch_dispatch",
+      "to": "hecate.enumerate",
+      "consume": "epoch",
+      "guard": "actual_slot_dispatched",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "hecate.enumerate",
+      "emit": "case_list",
+      "to": "megistus.testgen",
+      "consume": "case_list",
+      "guard": "candidate_returned",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "hecate.enumerate",
+      "emit": "defect",
+      "to": "horus.settle",
+      "consume": "defects",
+      "guard": "defect_returned",
+      "scope": "affected_cut"
     }
   ],
   "guards": {
@@ -1585,8 +1474,6 @@
     "construction_endpoint": "The source asks for construction, with exact endpoint; other endpoints stop at their own qualified return.",
     "epoch_eligible": "Current mandatory predecessor pins and branch ownership are admitted; no unresolved required approval or in-flight effect.",
     "scope_admitted": "Literal source and scope match current commission.",
-    "rubric_current": "The current independently derived rubric is admitted.",
-    "preservation_established": "Authorized reduction retained all required positive and adverse obligations.",
     "candidate_returned": "Actual test files and independent expectations exist.",
     "featuregen_required": "Current exact Testgen is qualified and endpoint includes implementation.",
     "root_testgen": "The qualified tests belong to the root scope.",
@@ -1884,21 +1771,6 @@
       "scope": "epoch",
       "cardinality": "one"
     },
-    "obligations": {
-      "type": "ObligationSet",
-      "scope": "epoch",
-      "cardinality": "one"
-    },
-    "rubric": {
-      "type": "AcceptanceRubric",
-      "scope": "epoch",
-      "cardinality": "one"
-    },
-    "reduced_obligations": {
-      "type": "ObligationSet",
-      "scope": "epoch",
-      "cardinality": "one"
-    },
     "test_candidate": {
       "type": "TestCandidate",
       "scope": "epoch",
@@ -2183,6 +2055,11 @@
       "type": "RecoveryEffect",
       "scope": "occurrence",
       "cardinality": "one"
+    },
+    "case_list": {
+      "type": "CaseTree",
+      "scope": "epoch",
+      "cardinality": "one"
     }
   },
   "type_adapters": [
@@ -2214,7 +2091,7 @@
     },
     {
       "condition": "test gate has a material changed premise or counterexample",
-      "rule": "The responsible epoch returns through the correction path and re-enters hecate.expand and follows its rubric/reduction/Megistus test cycle. Do not release Featuregen until the exact new tests qualify."
+      "rule": "The responsible epoch returns through the correction path to megistus.testgen with its existing case list. The enumeration is not repeated. Do not release Featuregen until the exact new tests qualify."
     },
     {
       "condition": "same node admits dynamically recursive children",
@@ -2254,7 +2131,6 @@
       "fresh",
       "other",
       "observe",
-      "hecate",
       "jacquard",
       "janus",
       "reaper",

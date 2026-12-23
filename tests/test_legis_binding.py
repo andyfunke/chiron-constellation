@@ -58,8 +58,8 @@ class Installed(unittest.TestCase):
             run.run()
         self.assertFalse(pending)
         self.assertEqual(calls[:2],[('chiron.install','execute'),('ada.checkpoint','review')])
-        # Unread: horus.admit, and the settle position that now closes each of the five jobs.
-        self.assertEqual(sorted(row['matched_count'] for row in run.canary.matrix()),[0]*6+[1])
+        # Unread: horus.admit, and the settle position that now closes each of the six jobs.
+        self.assertEqual(sorted(row['matched_count'] for row in run.canary.matrix()),[0]*7+[1])
         self.assertFalse(run.complete)
 
     def test_mirror(self):

@@ -24,7 +24,7 @@ def answer(actor, code, f, records):
     r = dict(ticket=f['ticket'], evidence='fixture', output=f['output'], value=f['address'],
              consumed=True, decision='accept', imminent='local', epochal='recipient',
              claim=f['address'], current=True, coverage='fixture', revision=f['revision'],
-             tiers=guards['tiers'].get(code), authorization='fixture', preservation=True,
+             authorization='fixture', preservation=True,
              current_expansion=True, search_exhausted=True, actor='worker:' + actor,
              **dict.fromkeys(guards['megistus'], 'PASS'))
 
@@ -37,7 +37,11 @@ def answer(actor, code, f, records):
     if f['phase'] == 'select':
         r['decision'] = 'dispatch'
     if f['phase'] == 'execute':
-        if f.get('gate') and f['gate'] != 'hecate':
+        if code == 'hecate.enumerate':
+            name = f'{f["ticket"]}-cases'
+            records[name] = dict(title=f['scope'], children=[dict(title='case', spec='L1')])
+            r['value'] = name
+        if f.get('gate'):
             r['records'] = {g: record('gate', g) for g in guards['megistus']}
         if code == 'examiner.independent':
             r['independent_witness'] = record('witness', who='examiner')
