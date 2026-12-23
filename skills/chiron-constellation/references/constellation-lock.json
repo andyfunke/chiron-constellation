@@ -59,7 +59,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "48c2a719dc675dc827b429e32d60bdf7e4d58761",
+      "commit": "9a432e77e5290686be37eccaac99d75cdd706a66",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {

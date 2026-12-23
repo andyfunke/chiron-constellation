@@ -51,7 +51,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "48c2a719dc675dc827b429e32d60bdf7e4d58761",
+      "commit": "9a432e77e5290686be37eccaac99d75cdd706a66",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -741,5 +741,5 @@
       "source": "skills/ariadne/SKILL.md"
     }
   },
-  "compendium_sha256": "4de5afb3494b24106a64ee141ad9ea744d7ca12f948d8e4cab003d2aea91c0e1"
+  "compendium_sha256": "1077944d79876f6bff73a931f59bb0caf66bcf8b9b088d797bb7c0e53d36c391"
 }
