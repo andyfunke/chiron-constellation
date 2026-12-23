@@ -59,7 +59,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "bd1e66580d8df830aea68f5b8b9a82fa30c6fd5e",
+      "commit": "7629c0ed1172e308355d1022971a3f10e4159c32",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -79,9 +79,9 @@
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "bd7b374dc05ccb3ba286be896ed9749bf587d09413ad5c44ec4acd95ef2875c0",
+          "sha256": "d08a9ae5844d921c6e7a2400a57b8ed671c5b262188e148e58a527aac2c5855d",
           "bytes": 25181,
-          "git_blob": "6555d16468f649f79c9710958604defd94ea5167"
+          "git_blob": "113e1c361c64e3ee3aacc2c2ead03ed0f6b1aa9d"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
@@ -497,7 +497,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "c4edcc0ce9ab1f0f5d9330cced6081ed0ebf932a",
+      "commit": "442733de62165b96c33536aeb8e65065c40a2e0d",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
