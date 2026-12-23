@@ -51,7 +51,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "f37a081212dcf676bab0a2cfe653b0d044ca4fbd",
+      "commit": "92468c7185cf82da4ad97ebe3f33f325986a8e89",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -66,7 +66,7 @@
         },
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
-          "block": "a1d723a8a8dd46b37dd187e88cd144c740ef597d93727b00549e9db714053708",
+          "block": "6b7842d6a709e4735faa7a78cab664da164d6d37aab63786e8e1fea6dc0ff8d9",
           "source": "skills/horus/pin-lock.json"
         },
         "references/agent-execution.md": {
@@ -370,7 +370,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "947440c2bbf2a769441dee31d083bfa7e5a7b163",
+      "commit": "97cbf9f22f4a8108430d14c88ce469310f1a42b0",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -400,7 +400,7 @@
         },
         "scripts/index.json": {
           "path": "references/patrons/legis/scripts/index.json",
-          "block": "8187fb7e877957c6b08a23cdfc80b9ca0407c33b0cae4718053c84cebbb89a98",
+          "block": "f3f9b8481740281bc028b79685fd944c544cb8dd1be4aa9f1ee8123ac6f383ce",
           "source": "skills/legis/scripts/index.json"
         },
         "scripts/README.md": {
@@ -471,7 +471,7 @@
           "source": "skills/legis/scripts/walk.py"
         },
         "scripts/audit.py": {
-          "sha256": "3d1afebd81582220ae4846a37f664fc78b9f7fe9f383d0acdb60bc5abc80b8a0",
+          "sha256": "871b2ab5541f5945b24d4b98a3bcb7eef8e43e08e89e6750447ce2d79b3feeab",
           "path": "references/patrons/legis/scripts/audit.py",
           "source": "skills/legis/scripts/audit.py"
         }
@@ -526,10 +526,10 @@
       "module": "horus",
       "source": "skills/horus/constellation-lock.json"
     },
-    "a1d723a8a8dd46b37dd187e88cd144c740ef597d93727b00549e9db714053708": {
+    "6b7842d6a709e4735faa7a78cab664da164d6d37aab63786e8e1fea6dc0ff8d9": {
       "offset": 21328,
       "length": 25181,
-      "sha256": "a1d723a8a8dd46b37dd187e88cd144c740ef597d93727b00549e9db714053708",
+      "sha256": "6b7842d6a709e4735faa7a78cab664da164d6d37aab63786e8e1fea6dc0ff8d9",
       "module": "horus",
       "source": "skills/horus/pin-lock.json"
     },
@@ -694,10 +694,10 @@
       "module": "legis",
       "source": "skills/legis/references/components.md"
     },
-    "8187fb7e877957c6b08a23cdfc80b9ca0407c33b0cae4718053c84cebbb89a98": {
+    "f3f9b8481740281bc028b79685fd944c544cb8dd1be4aa9f1ee8123ac6f383ce": {
       "offset": 370248,
       "length": 1446,
-      "sha256": "8187fb7e877957c6b08a23cdfc80b9ca0407c33b0cae4718053c84cebbb89a98",
+      "sha256": "f3f9b8481740281bc028b79685fd944c544cb8dd1be4aa9f1ee8123ac6f383ce",
       "module": "legis",
       "source": "skills/legis/scripts/index.json"
     },
@@ -716,5 +716,5 @@
       "source": "skills/ariadne/SKILL.md"
     }
   },
-  "compendium_sha256": "58a07dc858448d098404b2f06ffd72564f40d843599d7bbd434f34ec35eb1372"
+  "compendium_sha256": "158e404495314903708670db95c491a01c77b3e3f49d1417d51ce6c1cd6d3173"
 }
