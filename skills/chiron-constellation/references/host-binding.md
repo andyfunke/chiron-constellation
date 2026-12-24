@@ -43,7 +43,7 @@ CHIRON_PACKAGE=/path/to/package python3 -B -m unittest discover -s tests -p test
 
 Read [Archimedes in TestGen](../../horus/references/legis.md#archimedes-in-testgen). Each execute frame for either TestGen writer carries an `archimedes.cases` mapping. Use an exact key in each witness's `case` field. The integration writer covers the root roster again with separate tests. At `horus.born` copy `frame.born.cases` into the feature JSON, announce tool activity and keep servicing sibling requests while the runner works. Preserve ordinary report storage and independent verification.
 
-A successful local join has a proof reference at `born[scope].archimedes` in the session's CanaryBox.json. Resolve it in the session refs store and verify its digest. Inspect its occurrence bindings, cuts, writer roles, report digest and Panoptic decision. Only retained cases are in scope. An observer of this join cannot certify product behavior.
+A successful local join has a proof reference at `born[scope].archimedes` in the session's CanaryBox.json. Resolve it in the session refs store and verify its digest. Inspect its occurrence bindings, cuts, writer roles, report digest and Parallax decision. Only retained cases are in scope. An observer of this join cannot certify product behavior.
 
 The transport test exercises both parallel and single-worker hosts, including an independent negative control for silence.
 
@@ -53,15 +53,25 @@ CHIRON_PACKAGE=/path/to/package python3 -B -m unittest discover -s tests -p test
 
 ## Parallax at Lovelace review
 
-Horus runs Ada’s pinned spell on each actual review. Automatic clean transitions
-do not commission a review. The Python host supplies a trusted read-only callable
+Ada casts Parallax on a settled review. Automatic rule decisions, including Wiring and suite execution, run the same check without another worker call. The Python host supplies a trusted read-only callable
 at `binding["ada.checkpoint"]["parallax"]` taking ticket and revision. The CLI
 accepts `--parallax-dir DIR` with one atomic `<ticket>.json` snapshot per review.
 Restrict write access to the independent observer. Keep this directory outside
 worker control. Supply current inputs before returning the execute reply.
 
-Use [Ada’s schema and units](https://github.com/andyfunke/lovelace/blob/1196d82a4ea38eb61076860b92c596cc71c6a500/skills/lovelace/PARALLAX.md).
-Bind the ticket and revision to the frozen plan and its verified receipt set.
+Use [Ada’s schema and units](https://github.com/andyfunke/lovelace/blob/b537c9e2afb2faa950632fb12061bfe0e2297108/skills/lovelace/PARALLAX.md).
+Bind ticket, revision and operator to the frozen decision and its verified receipt set.
+Include execution.plan mapping each work ticket to [parent or null, recipient].
+Supply execution.events as authenticated send, start, finish and ack records with
+epoch, revision, ticket, node and action. Include passed and evidence only at finish.
+Insert the string "seal" after the last root send and "invalidate" on revocation.
+Each receipt locator must match its finish evidence. A live parallax_observer journal
+takes precedence over the supplied snapshot. See the [observer contract](../../horus/references/panoptic.md).
+
+Resolve ledger.ada_receipt through the session refs store for Ada’s selection, review,
+admission or automatic disposition. A settled record includes the preceding effect
+and a Parallax trace reference. Selection and admission alone grant no credit.
+Reconcile missing acknowledgments before retry and recast on changed premises.
 The reader authenticates the actual events. Never accept a worker's self-rating.
 Missing or stale snapshots give HOLD on reinforcement. A broken reader can halt
 the host. The review frame and ledger carry verdict, trajectory and a reference

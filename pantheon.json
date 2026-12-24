@@ -15,7 +15,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "e5fa1244494aaaf85abe7c79afa0f5c3729b21dd"
+      "commit": "f99baa00bfb470048d8beb424eac43381259144e"
     },
     "jacquard": {
       "repo": "andyfunke/jacquard",
@@ -27,7 +27,7 @@
     },
     "lovelace": {
       "repo": "andyfunke/lovelace",
-      "commit": "1196d82a4ea38eb61076860b92c596cc71c6a500"
+      "commit": "b537c9e2afb2faa950632fb12061bfe0e2297108"
     },
     "reaper": {
       "repo": "andyfunke/reaper",
