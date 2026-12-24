@@ -3,7 +3,7 @@
   "entry": "skills/chiron-constellation/SKILL.md",
   "authority": "skills/chiron-constellation/references/constellation-lock.json",
   "supervisor": "horus",
-  "note": "The source register is authoritative; the earlier controller integration is preserved under legacy-local-reference.",
+  "note": "The source register is authoritative.",
   "skills": {
     "canary": {
       "repo": "andyfunke/canary",

@@ -14,7 +14,7 @@ Read the [host binding](skills/chiron-constellation/references/host-binding.md) 
 
 This public entry package contains the complete installer, [universe template](skills/chiron-constellation/references/universe-template.json), [source register](skills/chiron-constellation/references/constellation-lock.json), rail, and exact [compendium index](skills/chiron-constellation/references/compendium-index.json). It obtains the selected literal source bytes from the pinned repositories through authorized GitHub access. The owner's self-contained ZIP includes the compiled compendium and private Patron packages under their account control.
 
-No external Python controller is required to activate or execute the agent rail. The current [Horus procedure](skills/horus/SKILL.md) is agent-operated. The previous Claude-assembled local controller and demarcation utilities remain in [legacy-local-reference](legacy-local-reference/README.md).
+No external Python controller is required to activate or execute the agent rail. The current [Horus procedure](skills/horus/SKILL.md) is agent-operated.
 
 A real delivered artifact and independent acceptance evidence determine shipment. The installed rail and static graph checks are infrastructure, and actual cloud execution still establishes the result.
 
