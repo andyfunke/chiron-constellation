@@ -59,15 +59,15 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "9a432e77e5290686be37eccaac99d75cdd706a66",
+      "commit": "09e9a49c7992c964274b288b139ea0dc10feff0d",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
           "path": "references/patrons/horus/PROCEDURE.md",
           "repository_path": "skills/horus/SKILL.md",
-          "sha256": "45cfcc75d8f8275ff92a0d75e9970915db475cda5c87a281d2df8a5d8a79bc62",
-          "bytes": 7837,
-          "git_blob": "edb6c8bf3eb3dafd44a2389b73099e01513c3993"
+          "sha256": "bafa83b1d4be90211f979d93c13204ca795df49549957a061de2fa7e95fc9223",
+          "bytes": 7569,
+          "git_blob": "a98f4131c2dee132662e64220de2eafdc42c3d6d"
         },
         "constellation-lock.json": {
           "path": "references/patrons/horus/constellation-lock.json",
@@ -79,9 +79,9 @@
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "fce0ef1e5a52b640c84776ef4c227a1ba4f975317e209fea81e01f46a007430e",
-          "bytes": 27053,
-          "git_blob": "b95be87733e182b877a33bfe5489845086c7b361"
+          "sha256": "ddf31bfebd4940fa9e9b173293bc0e5fc4a397d90e491b79a328ce01083f7cf7",
+          "bytes": 27045,
+          "git_blob": "55122e89e45bd4bf8b61496581d3090e20d9b03f"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
@@ -497,7 +497,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "9ff257b5fd2841d00d91261ef03cb39aec6b6a35",
+      "commit": "90cf995b3ea33fbe6114cf4b0a24b564093064dd",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -570,13 +570,6 @@
           "bytes": 2954,
           "git_blob": "1e64dddb9398bf4f5439dc9ddd6768c1a98fd6bb"
         },
-        "scripts/work_queue.py": {
-          "path": "references/patrons/legis/scripts/work_queue.py",
-          "repository_path": "skills/legis/scripts/work_queue.py",
-          "sha256": "dad693375bc252fa53b8c6bdd4e1d4548ed3a8684a337fa5397f7d7d6d2ee05d",
-          "bytes": 2884,
-          "git_blob": "a80dd09931c0d344b9ae0c3f5c2eab9c38d6c429"
-        },
         "scripts/run_suite.py": {
           "path": "references/patrons/legis/scripts/run_suite.py",
           "repository_path": "skills/legis/scripts/run_suite.py",
@@ -587,9 +580,9 @@
         "scripts/spot_heal.py": {
           "path": "references/patrons/legis/scripts/spot_heal.py",
           "repository_path": "skills/legis/scripts/spot_heal.py",
-          "sha256": "c56b92f5ae03c4f3e29eca07573da9f66abd75a96085b64be751c3a9b15841ea",
-          "bytes": 17965,
-          "git_blob": "de8068a7c77cf4d5b27ac0324d79fcc80ae508e5"
+          "sha256": "d992c2308c42d82d66b497f43e755b691e5fa45093b185a43310ee0e3b4a0855",
+          "bytes": 18252,
+          "git_blob": "9106e579ce9b8d59aaecf3f966b3252858e588bd"
         },
         "scripts/ts_nodes.mjs": {
           "path": "references/patrons/legis/scripts/ts_nodes.mjs",
@@ -601,23 +594,23 @@
         "scripts/index.json": {
           "path": "references/patrons/legis/scripts/index.json",
           "repository_path": "skills/legis/scripts/index.json",
-          "sha256": "9b96bf9613c4723e4faa59f569f5b453f6ef5cef67aba6f867d4cbdf1d64aff2",
-          "bytes": 1995,
-          "git_blob": "188c2481cad64c4e135e4a88bb5e4ef8fca071ec"
+          "sha256": "2f3c38e7ab23dc2572e9ef48e41c5697ed3d030aa91a3acea13c9def5a7be6fc",
+          "bytes": 1991,
+          "git_blob": "e900ab13319645733044a42e0087e85fe10f5bc1"
         },
         "scripts/README.md": {
           "path": "references/patrons/legis/scripts/README.md",
           "repository_path": "skills/legis/scripts/README.md",
-          "sha256": "ce9fe366d411d7282d621133a177fb3cd3214dacb2cb8a87b274144192c7062f",
-          "bytes": 4186,
-          "git_blob": "f8e0b9efb260a94139b7e096b6d5fe0a005139ed"
+          "sha256": "c194885eae2cdfde20352ab1f9f07a18f018afb2d0967ec8baed54a1af7f5acd",
+          "bytes": 4051,
+          "git_blob": "6c8f8ed8ed64ff66b9e816f44b45f52dadb21f26"
         },
         "scripts/report.py": {
           "path": "references/patrons/legis/scripts/report.py",
           "repository_path": "skills/legis/scripts/report.py",
-          "sha256": "95bb8102eb40d7e2cd276e8413ef2aa8662892e634a6e26330e1dd566e815fb8",
-          "bytes": 37125,
-          "git_blob": "29b03fa2d152f92c61718917f13d7fd71cf2d2af"
+          "sha256": "83fcb45e82bbe98e5953e6ca338f16638a5704e30712d9c8032db04fe7f81e1c",
+          "bytes": 37384,
+          "git_blob": "4ea46e373efe02c9fe420f3c001fcb65ed055bcd"
         },
         "scripts/contracts_gen.py": {
           "path": "references/patrons/legis/scripts/contracts_gen.py",
@@ -657,9 +650,9 @@
         "scripts/relock.py": {
           "path": "references/patrons/legis/scripts/relock.py",
           "repository_path": "skills/legis/scripts/relock.py",
-          "sha256": "36137a5c3ff59dd242206e8efbb08872878101707ee562354d8146613eb0f0f2",
-          "bytes": 6944,
-          "git_blob": "7aac66f46526cef5be1432fc1cef6f9f74552f52"
+          "sha256": "8813622d98ee3834e1c8ab27aa24e8ba3edc8cc954dd32488edf545fb5aa6bc9",
+          "bytes": 7676,
+          "git_blob": "76282097fe30e79fcbc75bc90b84a6c2fb9cfd92"
         },
         "scripts/tombstone.py": {
           "path": "references/patrons/legis/scripts/tombstone.py",
@@ -674,6 +667,13 @@
           "sha256": "0a3e77064a617ac86566e943793a4f812fa8f11e41fa5cce90b7eceaf959e1ee",
           "bytes": 36684,
           "git_blob": "03c96aaef40eb0161e0c8626e841bd3ed36b9e38"
+        },
+        "scripts/inject.py": {
+          "path": "references/patrons/legis/scripts/inject.py",
+          "repository_path": "skills/legis/scripts/inject.py",
+          "sha256": "cfb63bd9fdba4a33c64096493d0955ee5dd2374d82843a047c029c1e33fe8ef9",
+          "bytes": 7600,
+          "git_blob": "050c1c6bfb93063674e88b1ac05b9b9928145500"
         }
       }
     },
