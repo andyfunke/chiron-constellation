@@ -19,7 +19,7 @@ class Installed(unittest.TestCase):
                            cards=['a'],crossings=[])
 
     def test_testgen_dependencies_are_verified(self):
-        for name in ('archimedes', 'panoptic', 'false_battery'):
+        for name in ('archimedes', 'parallax', 'false_battery'):
             with self.subTest(name=name):
                 pkg = Path(self.temp.name)/name
                 copytree(self.package, pkg)

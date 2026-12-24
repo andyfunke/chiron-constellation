@@ -133,7 +133,7 @@
         "defect",
         "convergence_frame"
       ],
-      "acceptance": "Consume any verified Archimedes oracle classes after enumeration, preserving all member inputs. Bind each Archimedes occurrence ID to its test witness and require Panoptic coverage of current Born marks. Produce executable discriminating tests and independent expectations from source, then freeze exact candidate revision before code exists. Retain the exact case, input, writer and witness identities for false-battery reconstruction before release.",
+      "acceptance": "Consume any verified Archimedes oracle classes after enumeration, preserving all member inputs. Bind each Archimedes occurrence ID to its test witness and require Parallax coverage of current Born marks. Produce executable discriminating tests and independent expectations from source, then freeze exact candidate revision before code exists. Retain the exact case, input, writer and witness identities for false-battery reconstruction before release.",
       "failure": "reaper or defer"
     },
     {
@@ -288,7 +288,7 @@
       "outputs": [
         "continuation_decision"
       ],
-      "acceptance": "Apply pinned imminent and epochal predictions, preserve live leases, choose one eligible return or substantiated silent disposition.",
+      "acceptance": "Cast Parallax and issue an Ada receipt for the disposition. Apply pinned imminent and epochal predictions, preserve live leases, choose one eligible return or substantiated silent disposition.",
       "failure": "defer or reaper"
     },
     {
@@ -532,7 +532,7 @@
         "defect",
         "convergence_frame"
       ],
-      "acceptance": "Keep every input in the root reduction plan. Recheck the Archimedes root roster through Panoptic with the integration witnesses before freeze. Freeze executable, independently discriminating root integration tests for required source edges, wrong/missing/stale/duplicate receivers and lawful controls before generating integration wiring. Other eligible source epochs continue. Retain the exact case, input, writer and witness identities for false-battery reconstruction before release.",
+      "acceptance": "Keep every input in the root reduction plan. Recheck the Archimedes root roster through Parallax with the integration witnesses before freeze. Freeze executable, independently discriminating root integration tests for required source edges, wrong/missing/stale/duplicate receivers and lawful controls before generating integration wiring. Other eligible source epochs continue. Retain the exact case, input, writer and witness identities for false-battery reconstruction before release.",
       "failure": "reaper or defer"
     },
     {
@@ -2137,6 +2137,18 @@
       "repair"
     ],
     "receipt": "recovery_effect"
+  },
+  "parallax": {
+    "owner": "lovelace",
+    "checkpoint": "ada.checkpoint",
+    "runner_positions": ["horus.wire", "horus.run_suite"],
+    "binding": ["ticket", "revision", "operator"],
+    "execution": ["plan", "events"],
+    "events": ["send", "seal", "start", "finish", "ack", "invalidate"],
+    "review": ["verdict", "causal", "trajectory", "reference"],
+    "receipt": "ada.receipt/v1",
+    "ledger_reference": "ada_receipt",
+    "dispatch": "horus"
   },
   "instruction_order": {
     "actor": "legis",

@@ -224,8 +224,13 @@ class Transport(unittest.TestCase):
                                     alternatives=['big','small'], bounds={'big':[40,40],'small':[70,70]},
                                     probability=[900,900], floor=800, tolerance=0, model=True)
                         receipt = dict(node='root',revision=rev,recipient='reader',action='big',
-                                       children=[],hit=True,join=True,verified=True)
+                                       children=[],hit=True,join=True,verified=True,locator='read/1')
+                        events = [dict(epoch=t,revision=rev,ticket='root',node='reader',action=a)
+                                  for a in ('send','start','finish','ack')]
+                        events[2].update(passed=True,evidence='read/1')
+                        events.insert(1,'seal')
                         data = dict(ticket=t,revision=rev,root='root',plan={'root':plan},
+                                    operator=m['code'],execution=dict(plan={'root':[None,'reader']},events=events),
                                     receipts=[receipt],history=[[True,True,True]]*2)
                         if spell == 'PASS':
                             plan['bounds']['big'] = [70,70]
@@ -259,6 +264,14 @@ class Transport(unittest.TestCase):
                 state = json.loads((session/'CanaryBox.json').read_bytes())
                 if spell:
                     self.assertIn(seen['advice'], [row.get('parallax') for row in state['ledger']])
+                    receipts = [json.loads((session/'refs'/row['ada_receipt']['sha256']).read_bytes())
+                                for row in state['ledger'] if 'ada_receipt' in row]
+                    self.assertTrue({'horus.wire','horus.run_suite'} <=
+                                    {r['occurrence']['operator'] for r in receipts})
+                    receipt, = [r for r in receipts if r['occurrence']['ticket']==seen['ticket']]
+                    self.assertEqual(receipt['schema'], 'ada.receipt/v1')
+                    self.assertEqual(receipt['parallax'],seen['advice'])
+                    self.assertEqual(receipt['parallax']['causal'],'HOLD' if spell=='HOLD' else 'PASS')
                 self.assertIn(seen['release'],state['false_battery'].values())
                 self.assertEqual(set(state['born']), {'ROOT', 'card:a', 'card:b', 'card:c'})
                 for scope, row in state['born'].items():
