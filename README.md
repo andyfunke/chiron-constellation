@@ -1,34 +1,77 @@
 # Chiron Constellation
 
+Chiron Constellation is the install and execution node for a pinned universe of agent operators (Gods) and objects. It loads a bounded set of literal procedures, binds them to the host, compiles an indexed compendium, and opens an execution rail. When given an authorized uberspec and the command `go`, Horus (the supervisor) consumes the schedule produced by Legis and drives concurrent, test-first construction to a qualified artifact.
+
+The flow is:
+
 **LOAD → INSTALL UNIVERSE → UBERSPEC + GO → COMPILE WITH LEGIS → EXECUTE → SHIP**
 
-[Chiron Constellation](skills/chiron-constellation/SKILL.md) is the install and execution node. Once loaded, it performs [INSTALL](skills/chiron-constellation/references/INSTALL.md), instantiates the pinned Gods and objects, compiles their literal source documents into an indexed compendium, and binds every node and port of the [Pantheon execution rail](skills/chiron-constellation/references/pantheon-rail.json) to the actual host.
+No external Python controller is required. The host agent performs the procedures. Actual delivered artifacts and independent acceptance evidence determine shipment. Static rail checks are infrastructure only.
 
-When the user supplies an authorized uberspec and says **go**, Horus consumes the schedule compiled by Legis and executes the construction procedure through available tools and intelligence. Horus coordinates distinct actors and objects, concurrent test-first epochs, real recipient observations, accumulated diagnosis, Flash Healing, Wright Brothers deferral, isolated Git branch lineage and independently tested root composition.
+## Project topography
 
-## Legis
+```
+.
+├── README.md                          ← this file (public face)
+├── pantheon.json                      ← pinned skill revisions
+├── skills/
+│   ├── chiron-constellation/           ← install/execution node
+│   │   ├── SKILL.md                   ← operational entry
+│   │   ├── doctrine/                  ← standing rules (authority, records, release, …)
+│   │   ├── references/                ← INSTALL, rail contracts, locks, templates
+│   │   └── scripts/                   ← mechanical adapters (dispatch, convergence)
+│   └── horus/                         ← supervisor / superrunner
+│       ├── SKILL.md
+│       ├── references/                ← agent-execution, legis dispatch, swarm, genesis
+│       └── scripts/
+└── tests/                            ← doctrine, loop, transport, legis binding
+```
 
-Read the [host binding](skills/chiron-constellation/references/host-binding.md) and [dispatch contract](skills/horus/references/legis.md). The [Chiron adapter](skills/chiron-constellation/scripts/dispatch.py) verifies the installation, loads the pinned compiler and dispatches through the installed Horus bridge. Ada selects and reviews each occurrence. The host supplies the actual intelligence and independent effect witnesses.
+Large JSON files (`pantheon-rail.json`, `constellation-lock.json`, `compendium-index.json`) are the frozen source register and compiled schedule. They are not edited by hand; they are produced by the installer and verified by hash.
+
+## Documentation rules
+
+Documentation follows the standards established by the prime examples:
+
+- **Triple Hecate** (`andyfunke/triple-hecate`): five ordered invariants, amplification/attenuation operators, six judgments, explicit dataflow, sparse activation. Every claim is either necessary or sufficient under a frozen charter.
+- **Supergit** (`andyfunke/supergit`): hash-key identity, bidirectional correspondence between promise and evidence, git-only recovery and replay, frozen epochs.
+- **Trismegistus / Megistus** (`andyfunke/trismegistus`): bidirectional checks (downward duties imply the promise; upward recovery from the log reconstructs those duties). Aggregate counters are insufficient.
+
+Rules applied here:
+
+1. **Public face is precise and self-contained.** README.md and each SKILL.md state the method, the dataflow, the acceptance predicates, and the usage. They point to deeper `.md` files for full doctrine. No unexplained jargon.
+2. **One artifact, progressively refined.** Do not pose the same question five ways. Invariants and operators act on a single artifact.
+3. **Identity and evidence first.** Every pinned source carries a SHA-256. Correspondence is checked in both directions. Receipts are captured before synthesis.
+4. **Necessity and sufficiency.** A decomposition is valid only if the duties imply the top-level promise. An observation supports the claim only if the matching (or equivalent recovery) succeeds.
+5. **Sparse activation.** Uniform traversal of every layer is a defect. Activate only what changes the result.
+6. **Host-specific stubs are vestigial.** Remove them. The procedures are host-agnostic; the host supplies the intelligence and tools.
+7. **No silent authority.** Optional profiles or adapters cannot disable a required judgment or supply hidden state.
+
+## Usage
+
+Load the skill, supply an authorized uberspec, and say `go`.
+
+Example:
+
+> Load Chiron Constellation. Here is the uberspec. Go.
+
+Horus will:
+- Admit the exact specification bytes.
+- Run Testgen (Triple Hecate enumerates cases once; tests are written once before Featuregen).
+- Dispatch concurrent epochs at host capacity.
+- Compose, settle, heal, and qualify the root with independent recipient evidence.
+- Require a fresh false-battery PASS before any shipment.
+
+For installation details see [INSTALL](skills/chiron-constellation/references/INSTALL.md). For the supervisor procedure see [Horus](skills/horus/SKILL.md). For the full standing rules see [doctrine/](skills/chiron-constellation/doctrine/).
 
 ## Distribution
 
-This public entry package contains the complete installer, [universe template](skills/chiron-constellation/references/universe-template.json), [source register](skills/chiron-constellation/references/constellation-lock.json), rail, and exact [compendium index](skills/chiron-constellation/references/compendium-index.json). It obtains the selected literal source bytes from the pinned repositories through authorized GitHub access. The owner's self-contained ZIP includes the compiled compendium and private Patron packages under their account control.
+This repository is the public entry package. It contains the installer, universe template, source register, rail contracts, and exact compendium index. Literal source bytes are retrieved from the pinned repositories under authorized GitHub access. The owner’s self-contained distribution includes the compiled compendium.
 
-No external Python controller is required to activate or execute the agent rail. The current [Horus procedure](skills/horus/SKILL.md) is agent-operated.
+## Related
 
-A real delivered artifact and independent acceptance evidence determine shipment. The installed rail and static graph checks are infrastructure, and actual cloud execution still establishes the result.
-
-### Epochal swarm delivery
-Horus dispatches independent eligible epochs at host capacity, consumes qualified delivery envelopes, then runs a separate test-first integration epoch that wires actual producer and recipient ports. Canary observes runtime crossings and Megistus qualifies the wire matrix before root acceptance and Janus reduction.
-
-## TestGen with Archimedes and Panoptic
-
-The installed Horus bridge carries [Archimedes](https://github.com/andyfunke/archimedes) and [Panoptic](https://github.com/andyfunke/panoptic) as verified modules. For both feature and root tests, keep the [witness and runner contract](skills/horus/references/legis.md#archimedes-in-testgen) when updating host adapters. Existing installations need the new registered Horus files together.
-
-## Parallax
-
-[Bind independent evidence for Ada reviews](skills/chiron-constellation/references/host-binding.md#parallax-at-lovelace-review). Missing evidence withholds reinforcement.
-
-## Release gate
-
-[Stage false-battery](skills/chiron-constellation/references/host-binding.md#mandatory-false-battery-release-gate). Horus requires a fresh PASS and current TestGen evidence before sending an artifact. A held run keeps its continuation locally.
+- [Triple Hecate](https://github.com/andyfunke/triple-hecate) — test case enumeration and necessity/sufficiency judgments
+- [Supergit](https://github.com/andyfunke/supergit) — identity, receipts, correspondence
+- [Trismegistus](https://github.com/andyfunke/trismegistus) — bidirectional Testgen and recovery
+- [Legis](https://github.com/andyfunke/Legis) — instruction compilation
+- [Horus](https://github.com/andyfunke/horus) — supervisor (also present here as a skill)
