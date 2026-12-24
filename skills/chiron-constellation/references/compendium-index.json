@@ -51,7 +51,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "4791235d36a14edced8818ea4126859fd9d343b4",
+      "commit": "e3a68b64f5ef87bc2a9046bcf8fcad2439666471",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -66,7 +66,7 @@
         },
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
-          "block": "cd73b5e56b2bcd27f44078f30368c04899266cee8e688affc724199a5deed21e",
+          "block": "8c16d35f4cd4f15e9d1e5b7b380cdba58fb3b05561c96af0342bea9c9e09beeb",
           "source": "skills/horus/pin-lock.json"
         },
         "references/agent-execution.md": {
@@ -370,7 +370,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "d12ce4c5c25750fcbe0d5d9fa817462b8e43b7a8",
+      "commit": "c37508ddf70e78f6d25e6b026313a389c4e11227",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -400,7 +400,7 @@
         },
         "scripts/index.json": {
           "path": "references/patrons/legis/scripts/index.json",
-          "block": "14c58c3313627cb0ab777d6c86533b7b6c99c5b79884bd1c856459ed57d0de3d",
+          "block": "5b8e42030bc4f13ef142a61c8252e20763bfd7b0a343aca031f782f1009440b1",
           "source": "skills/legis/scripts/index.json"
         },
         "scripts/README.md": {
@@ -436,7 +436,7 @@
           "source": "skills/legis/scripts/fetch.py"
         },
         "scripts/run_suite.py": {
-          "sha256": "a7c8bd4b9086824828aaaaf63ec12ec63892576e090928baad1ea85c56599764",
+          "sha256": "24cdaca8e6593d967ed7601c45a1e6261c7620443b3b1a1c976cfb64c77e2017",
           "path": "references/patrons/legis/scripts/run_suite.py",
           "source": "skills/legis/scripts/run_suite.py"
         },
@@ -446,7 +446,7 @@
           "source": "skills/legis/scripts/spot_heal.py"
         },
         "scripts/ts_nodes.mjs": {
-          "sha256": "57619ee3774de65e753fcd929186e1abd7030aa4c7e2c166de54ce0c71c38426",
+          "sha256": "9659ff5dfbc06bdd5da83505726d627149cf227f7a1ebd8e0dead7d443b60a21",
           "path": "references/patrons/legis/scripts/ts_nodes.mjs",
           "source": "skills/legis/scripts/ts_nodes.mjs"
         },
@@ -501,7 +501,7 @@
           "source": "skills/legis/scripts/inject.py"
         },
         "scripts/flow.py": {
-          "sha256": "de810f57df649cb6fab8d94e3d0299976efcd1aae39efc3e06dcccb5a30397fc",
+          "sha256": "cef0efbdfbbd9cd49da6280e39f4e91337a5e82caad6c3244a20f5dc2188e251",
           "path": "references/patrons/legis/scripts/flow.py",
           "source": "skills/legis/scripts/flow.py"
         },
@@ -566,10 +566,10 @@
       "module": "horus",
       "source": "skills/horus/constellation-lock.json"
     },
-    "cd73b5e56b2bcd27f44078f30368c04899266cee8e688affc724199a5deed21e": {
+    "8c16d35f4cd4f15e9d1e5b7b380cdba58fb3b05561c96af0342bea9c9e09beeb": {
       "offset": 21158,
       "length": 28169,
-      "sha256": "cd73b5e56b2bcd27f44078f30368c04899266cee8e688affc724199a5deed21e",
+      "sha256": "8c16d35f4cd4f15e9d1e5b7b380cdba58fb3b05561c96af0342bea9c9e09beeb",
       "module": "horus",
       "source": "skills/horus/pin-lock.json"
     },
@@ -734,10 +734,10 @@
       "module": "legis",
       "source": "skills/legis/references/components.md"
     },
-    "14c58c3313627cb0ab777d6c86533b7b6c99c5b79884bd1c856459ed57d0de3d": {
+    "5b8e42030bc4f13ef142a61c8252e20763bfd7b0a343aca031f782f1009440b1": {
       "offset": 378210,
       "length": 2322,
-      "sha256": "14c58c3313627cb0ab777d6c86533b7b6c99c5b79884bd1c856459ed57d0de3d",
+      "sha256": "5b8e42030bc4f13ef142a61c8252e20763bfd7b0a343aca031f782f1009440b1",
       "module": "legis",
       "source": "skills/legis/scripts/index.json"
     },
@@ -756,5 +756,5 @@
       "source": "skills/ariadne/SKILL.md"
     }
   },
-  "compendium_sha256": "5362c5d6cba86130c7cf5f5bba213dc26b0d1f9d957988d580c662378e444725"
+  "compendium_sha256": "6f2fa561234f76b5450f95b189e20aca73af899ccffc5916fe98ce56af5a3659"
 }
