@@ -5,6 +5,8 @@ description: Install and activate the complete Chiron Constellation as one agent
 
 # Chiron Constellation
 
+Apply [Archimedes in TestGen](../horus/references/legis.md#archimedes-in-testgen) for each feature and both root passes. Preserve occurrence IDs through witnesses and Born reports. Panoptic must verify the retained roster before freeze.
+
 **Standard order is code first ([Legis](../horus/references/legis.md)).** Where this document names a Megistus pass or judgment before the final one, or a Reaper inquiry outside Healing, the standard order passes it by rule. Only reds in the central report are healed.
 
 Chiron Constellation is the install and execution node. When loaded, execute [INSTALL](references/INSTALL.md) to instantiate the complete universe of pinned operators, objects and their routing. It creates the current bound compendium and binds Legis and the [Pantheon routing contracts](references/pantheon-rail.json). When subsequently given an authorized uberspec and `go`, perform the actual construction endpoint through the Legis program in the same session. If installation and `go` occur together, do both without an intermediate manual setup step.

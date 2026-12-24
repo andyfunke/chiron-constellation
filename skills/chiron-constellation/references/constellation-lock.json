@@ -59,15 +59,15 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "e3a68b64f5ef87bc2a9046bcf8fcad2439666471",
+      "commit": "234629225c544d0bfbf637aba98971f7c8924311",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
           "path": "references/patrons/horus/PROCEDURE.md",
           "repository_path": "skills/horus/SKILL.md",
-          "sha256": "bafa83b1d4be90211f979d93c13204ca795df49549957a061de2fa7e95fc9223",
-          "bytes": 7569,
-          "git_blob": "a98f4131c2dee132662e64220de2eafdc42c3d6d"
+          "sha256": "aed9228c2c153f91dd6516a236f65ba15c576da4449b2e64ded41acd4eb33443",
+          "bytes": 8014,
+          "git_blob": "49ee848a17f233693eaaf2a5dedbc47d358b01c9"
         },
         "constellation-lock.json": {
           "path": "references/patrons/horus/constellation-lock.json",
@@ -100,9 +100,9 @@
         "references/legis.md": {
           "path": "references/patrons/horus/references/legis.md",
           "repository_path": "skills/horus/references/legis.md",
-          "sha256": "3fc27cb20ec7864cd89858838898c58f7dc2b3734ed84aab02b4dbf41e6d3dd5",
-          "bytes": 21363,
-          "git_blob": "c7e34aa1244e8ca81d8951505afc973a1cb04d98"
+          "sha256": "29216bc8267ebc88d7b16406a4ca49af28725b2b73a48bbc2eb1723d7122013d",
+          "bytes": 24480,
+          "git_blob": "191f518aaec1fcc55e5ef59a716e605590fa279d"
         },
         "references/swarm-delivery.md": {
           "path": "references/patrons/horus/references/swarm-delivery.md",
@@ -114,9 +114,30 @@
         "scripts/legis_host.py": {
           "path": "references/patrons/horus/scripts/legis_host.py",
           "repository_path": "skills/horus/scripts/legis_host.py",
-          "sha256": "3d2f8d9880f0ae8f071abad42c5e84b0b32402e66689eeb119bba6f279ca7c23",
-          "bytes": 131044,
-          "git_blob": "7cd4abc405b53753083411f426c4a5ec3e0f9603"
+          "sha256": "5a640aa208f106e627270b2836c4bfc1669919d1b9e58c1718a54b0da0e2b542",
+          "bytes": 140286,
+          "git_blob": "8209164f8e0451e9ac1874e029da5df9b4675093"
+        },
+        "references/panoptic.md": {
+          "path": "references/patrons/horus/references/panoptic.md",
+          "repository_path": "skills/horus/references/panoptic.md",
+          "sha256": "32e126ddd2f8bce0f134f7938cacf3b2b99d1678abee8f17bd0a7079a3b4fc5f",
+          "bytes": 3892,
+          "git_blob": "74fcdefcad5b671fc9e67fcf3dcf4805f830cd22"
+        },
+        "scripts/panoptic.py": {
+          "path": "references/patrons/horus/scripts/panoptic.py",
+          "repository_path": "skills/horus/scripts/panoptic.py",
+          "sha256": "5c3df9ede332a80e5b1d3d8ef4f952371cea18765aca0544be4b6660767f47a2",
+          "bytes": 6708,
+          "git_blob": "5a25c9ee5684bc828de6aa57baef0883ba38d20b"
+        },
+        "scripts/archimedes.py": {
+          "path": "references/patrons/horus/scripts/archimedes.py",
+          "repository_path": "skills/horus/scripts/archimedes.py",
+          "sha256": "2cbaa4361a8ec5b7ef45353c1a59695d5ff042b6fa4ea9ddfd0cbd2435e77ac3",
+          "bytes": 2652,
+          "git_blob": "ec15eaaa21de28745a90424a9ac0cbee44731b42"
         }
       }
     },

@@ -18,6 +18,15 @@ class Installed(unittest.TestCase):
         self.manifest=dict(commission='smoke',authority='v1',execution='e1',
                            cards=['a'],crossings=[])
 
+    def test_testgen_dependencies_are_verified(self):
+        for name in ('archimedes', 'panoptic'):
+            with self.subTest(name=name):
+                pkg = Path(self.temp.name)/name
+                copytree(self.package, pkg)
+                (pkg/f'references/patrons/horus/scripts/{name}.py').write_text('pass')
+                with self.assertRaisesRegex(ValueError, 'changed package'):
+                    verify(pkg)
+
     def test_changed_compiler(self):
         pkg=Path(self.temp.name)/'pkg'
         copytree(self.package,pkg)

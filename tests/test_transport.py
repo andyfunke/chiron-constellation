@@ -1,4 +1,5 @@
 """Drive the command-line transport with a stub host. No model is called."""
+from concurrent.futures import ThreadPoolExecutor
 import heapq
 import json
 import os
@@ -38,8 +39,10 @@ def born_files(f):
     (folder/'tests').mkdir(parents=True, exist_ok=True)
     name, klass = ('test_int', 'I') if 'root_integration' in f['operator'] else ('test_x', 'T')
     (folder/'tests'/(name + '.py')).write_text(GOOD.replace('class T', 'class ' + klass))
-    (folder/'tests'/(name + '.witness.json')).write_text(json.dumps(
-        json.loads(json.dumps(WITNESS).replace('test_x.T', f'{name}.{klass}'))))
+    witness = json.loads(json.dumps(WITNESS).replace('test_x.T', f'{name}.{klass}'))
+    case, = f['archimedes']['cases']
+    witness['tests'][f'{name}.{klass}.test_add']['case'] = case
+    (folder/'tests'/(name + '.witness.json')).write_text(json.dumps(witness))
     return folder, [str(folder/'tests'/(name + '.py')), str(folder/'tests'/(name + '.witness.json'))]
 
 
@@ -49,13 +52,13 @@ BORN_CACHE = {}
 def born_report(f, records):
     """The report is the same for every scope that wrote the same text: run born.py once each."""
     folder = Path(SCRATCH)/'born'/f['scope'].replace(':', '-')
-    kind = tuple(sorted(p.name for p in (folder/'tests').iterdir()))
+    kind = tuple(f['born']['cases']), tuple(sorted(p.name for p in (folder/'tests').iterdir()))
     if kind in BORN_CACHE:
         name = f'{f["ticket"]}-born'
         records[name] = BORN_CACHE[kind]
         return name
     (folder/'feature.json').write_text(json.dumps(dict(
-        name='stub', mode='new', tests='tests', source=['src'], modules=['pkg/calc.py'])))
+        name='stub', cases=f['born']['cases'], mode='new', tests='tests', source=['src'], modules=['pkg/calc.py'])))
     subprocess.run([sys.executable, '-B', str(PACKAGE/'references/patrons/legis/scripts/born.py'),
                     str(folder/'feature.json'), '--out', str(folder/'out')], capture_output=True)
     name = f'{f["ticket"]}-born'
@@ -125,7 +128,7 @@ def answer(actor, code, f, records):
 
 class Transport(unittest.TestCase):
     def drive(self, silent=lambda code, f: False, extra=(), report=True, stall=1.0, one=False):
-        with TemporaryDirectory() as temp:
+        with TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=4) as runners:
             session = Path(temp)/'session'
             manifest = Path(temp)/'manifest.json'
             manifest.write_text(json.dumps(dict(
@@ -139,7 +142,7 @@ class Transport(unittest.TestCase):
             Thread(target=lambda: [lines.put(x) for x in host.stdout] + [lines.put(None)],
                    daemon=True).start()
             seen = dict(open=0, peak=0, executed=[], end=None, refused=0)
-            due, n = [], 0
+            running, due, n = {}, [], 0
 
             def write(message):
                 host.stdin.write(json.dumps(message) + '\n')
@@ -148,6 +151,12 @@ class Transport(unittest.TestCase):
             limit = time.monotonic() + 120
             while seen['end'] is None:
                 self.assertLess(time.monotonic(), limit, 'transport did not finish')
+                # Real Born subprocesses must not block the host channel for sibling requests.
+                for ident, (future, store) in list(running.items()):
+                    if future.done():
+                        write(dict(id=ident, reply=future.result(), records=store))
+                        del running[ident]
+                        seen['open'] -= 1
                 while due and due[0][0] <= time.monotonic():
                     write(heapq.heappop(due)[2])
                     seen['open'] -= 1
@@ -175,9 +184,14 @@ class Transport(unittest.TestCase):
                             seen['executed'].pop()
                         write(dict(id=m['id'], busy=True))
                         continue
-                    reply = answer(m['actor'], m['code'], f, records)
                     seen['open'] += 1
                     seen['peak'] = max(seen['peak'], seen['open'])
+                    if m['code'] == 'horus.born' and f['phase'] == 'execute':
+                        write(dict(id=m['id'], activity='tool'))
+                        running[m['id']] = (runners.submit(answer, m['actor'], m['code'], f, records),
+                                            records)
+                        continue
+                    reply = answer(m['actor'], m['code'], f, records)
                     n += 1
                     heapq.heappush(due, (time.monotonic() + 0.01, n,
                                          dict(id=m['id'], reply=reply, records=records)))
@@ -186,6 +200,14 @@ class Transport(unittest.TestCase):
             host.stdout.close()
             host.stderr.close()
             seen['records'] = len(list((session/'records').glob('*'))) if (session/'records').exists() else 0
+            if host.returncode == 0:
+                state = json.loads((session/'CanaryBox.json').read_bytes())
+                self.assertEqual(set(state['born']), {'ROOT', 'card:a', 'card:b', 'card:c'})
+                for scope, row in state['born'].items():
+                    proof = json.loads((session/'refs'/row['archimedes']['sha256']).read_bytes())
+                    self.assertEqual(proof['inventory']['scope'], scope)
+                    self.assertTrue(proof['panoptic']['ascend'])
+                    self.assertEqual(sum(map(len, proof['tests'].values())), 2 if scope == 'ROOT' else 1)
             return seen, host.returncode
 
     def test_run_completes_with_records_stored_and_steps_in_parallel(self):

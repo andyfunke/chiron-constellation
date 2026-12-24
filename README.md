@@ -20,3 +20,7 @@ A real delivered artifact and independent acceptance evidence determine shipment
 
 ### Epochal swarm delivery
 Horus dispatches independent eligible epochs at host capacity, consumes qualified delivery envelopes, then runs a separate test-first integration epoch that wires actual producer and recipient ports. Canary observes runtime crossings and Megistus qualifies the wire matrix before root acceptance and Janus reduction.
+
+## TestGen with Archimedes and Panoptic
+
+The installed Horus bridge carries [Archimedes](https://github.com/andyfunke/archimedes) and [Panoptic](https://github.com/andyfunke/panoptic) as verified modules. For both feature and root tests, keep the [witness and runner contract](skills/horus/references/legis.md#archimedes-in-testgen) when updating host adapters. Existing installations need the new registered Horus files together.

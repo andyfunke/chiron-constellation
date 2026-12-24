@@ -38,3 +38,15 @@ From the repository root run the following against a materialized package.
 ```sh
 CHIRON_PACKAGE=/path/to/package python3 -B -m unittest discover -s tests -p test_legis_binding.py
 ```
+
+## TestGen transport
+
+Read [Archimedes in TestGen](../../horus/references/legis.md#archimedes-in-testgen). Each execute frame for either TestGen writer carries an `archimedes.cases` mapping. Use an exact key in each witness's `case` field. The integration writer covers the root roster again with separate tests. At `horus.born` copy `frame.born.cases` into the feature JSON, announce tool activity and keep servicing sibling requests while the runner works. Preserve ordinary report storage and independent verification.
+
+A successful local join has a proof reference at `born[scope].archimedes` in the session's CanaryBox.json. Resolve it in the session refs store and verify its digest. Inspect its occurrence bindings, cuts, writer roles, report digest and Panoptic decision. Only retained cases are in scope. An observer of this join cannot certify product behavior.
+
+The transport test exercises both parallel and single-worker hosts, including an independent negative control for silence.
+
+```sh
+CHIRON_PACKAGE=/path/to/package python3 -B -m unittest discover -s tests -p test_transport.py
+```
