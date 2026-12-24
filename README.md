@@ -28,3 +28,7 @@ The installed Horus bridge carries [Archimedes](https://github.com/andyfunke/arc
 ## Parallax
 
 [Bind independent evidence for Ada reviews](skills/chiron-constellation/references/host-binding.md#parallax-at-lovelace-review). Missing evidence withholds reinforcement.
+
+## Release gate
+
+[Stage false-battery](skills/chiron-constellation/references/host-binding.md#mandatory-false-battery-release-gate). Horus requires a fresh PASS and current TestGen evidence before sending an artifact. A held run keeps its continuation locally.

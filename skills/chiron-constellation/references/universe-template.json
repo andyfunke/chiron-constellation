@@ -5,9 +5,9 @@
   "workspace": null,
   "authority": null,
   "doctrine_sha256": "dac221a84f632f0c225ee39db75dcab7e00c5ea97457873b90ac3a5603d8c1f2",
-  "rail_sha256": "c6dda934d0ddf45fadde031096f7766a1977b276ffda2a41495fe8b6f7da3d7a",
-  "compendium_sha256": "958e7aad144199cbc4a2ef7eec1e8fcb9aa1b32b05499a9034f7629b2e378aa8",
-  "source_register_sha256": "0b73feea8e515d34138e381f0e1d8aa06efecb0edc5790496bc4106e0fafd486",
+  "rail_sha256": "a549f9ffd93b2bd2dc201a11b895438fd6c08a2fd1609fc2822c342f8303d2ec",
+  "compendium_sha256": "33ff0229a9b85689b108b7baa80479e364631f9c0e8ea6c98ca2711d8f4ddbe7",
+  "source_register_sha256": "01f81751e0707e99cbd2acb0b3cfb9734656423709790308a8423e543c59fa79",
   "bindings": {
     "canary": {
       "module": "canary",
@@ -35,9 +35,9 @@
       "module": "horus",
       "kind": "actor",
       "repo": "andyfunke/horus",
-      "commit": "440dcbb31590d9f2af247dcb61f5be7da37b6aab",
+      "commit": "e5fa1244494aaaf85abe7c79afa0f5c3729b21dd",
       "entry": "references/patrons/horus/PROCEDURE.md",
-      "entry_sha256": "aed9228c2c153f91dd6516a236f65ba15c576da4449b2e64ded41acd4eb33443",
+      "entry_sha256": "e0625be7a94fa63d1a050115ff4e8068a4a993922685228d8893fb6766e493e5",
       "host_binding": null,
       "status": "unbound",
       "receipt": null
@@ -112,9 +112,9 @@
       "module": "trismegistus",
       "kind": "actor",
       "repo": "andyfunke/trismegistus",
-      "commit": "25a93b38a432e6e759d9da13bc644e53f9c3a56e",
+      "commit": "61ce86bb7615652c2f017b273d209e9a63ff09a6",
       "entry": "references/patrons/trismegistus/PROCEDURE.md",
-      "entry_sha256": "70ddce0b62fd0053e8490e1c04012419ec98d098b21b79982607465cfb31c4c6",
+      "entry_sha256": "0f033b94f06c89e054beabeca3f9907738c752820b5a3a1b48f1d974c138fbb7",
       "host_binding": null,
       "status": "unbound",
       "receipt": null

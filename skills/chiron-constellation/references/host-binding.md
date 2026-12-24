@@ -69,3 +69,28 @@ to the saved evidence and checks. Protect the session store like the source data
 Dispatch and reward authority remain separate. Do not award credit automatically.
 
 For authorized finite reductions include the [oracle contract](../../horus/references/legis.md#finite-oracle-reduction-before-writing) in the manifest before binding the host. Both the line adapter and callable binding forward it to the verified Horus bridge. Megistus receives the same checked classes at direct and integration positions. Return the plan digest and concrete input IDs in each test witness. Keep the original Born roster and retain cuts.
+
+## Mandatory false-battery release gate
+
+The pinned Horus adapter runs before an artifact send. Receipt absence, fixture
+failure, timeout, missing witnesses and candidate drift withhold delivery.
+Recover the saved continuation locally. Sessions from before this gate carry
+a different identity and must be requalified.
+
+For a Linux host with Python 3.11+ and Git, stage the fixture under a trusted
+account outside the workers’ writable directories.
+
+```sh
+git clone https://github.com/andyfunke/false-battery.git
+git -C false-battery checkout --detach da313262488e5e705250fbc92c863cec6ae1c8e3
+export FALSE_BATTERY_HOME="$PWD/false-battery"
+python3 "$FALSE_BATTERY_HOME/battery.py"
+```
+
+Use that environment for dispatch. Otherwise the host fetches the frozen
+runner and its sources on demand. Allow time for a full regression suite per
+send. The fixture uses an earlier Chiron revision to avoid recursive release.
+The live checks separately replay this session's feature and root proofs and
+rehash registered files before and after the suite. The Python host may supply
+a snapshot callback for additional files. Keep the candidate immutable up to
+actual receipt. See [Horus release records](../../horus/references/legis.md#mandatory-release).

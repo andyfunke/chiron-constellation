@@ -127,7 +127,7 @@ def answer(actor, code, f, records):
 
 
 class Transport(unittest.TestCase):
-    def drive(self, silent=lambda code, f: False, extra=(), report=True, stall=1.0, one=False, spell=False):
+    def drive(self, silent=lambda code, f: False, extra=(), report=True, stall=1.0, one=False, spell=False, missing_battery=False):
         with TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=4) as runners:
             session = Path(temp)/'session'
             manifest = Path(temp)/'manifest.json'
@@ -136,11 +136,14 @@ class Transport(unittest.TestCase):
                 crossings=[{'id': 'a-b', 'from': 'a', 'to': 'b'}])))
             evidence_dir = Path(temp)/'trusted'
             evidence_dir.mkdir()
+            env = os.environ.copy()
+            if missing_battery:
+                env['FALSE_BATTERY_HOME'] = str(Path(temp)/'missing-battery')
             host = subprocess.Popen(
                 [sys.executable, '-B', str(ROOT/'skills/chiron-constellation/scripts/dispatch.py'),
                  str(PACKAGE), str(manifest), str(session), '--stall-seconds', str(stall)] +
                 (['--parallax-dir', str(evidence_dir)] if spell else []),
-                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+                env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             lines = Queue()
             Thread(target=lambda: [lines.put(x) for x in host.stdout] + [lines.put(None)],
                    daemon=True).start()
@@ -151,7 +154,7 @@ class Transport(unittest.TestCase):
                 host.stdin.write(json.dumps(message) + '\n')
                 host.stdin.flush()
 
-            limit = time.monotonic() + 120
+            limit = time.monotonic() + 1500
             while seen['end'] is None:
                 self.assertLess(time.monotonic(), limit, 'transport did not finish')
                 # Real Born subprocesses must not block the host channel for sibling requests.
@@ -179,6 +182,25 @@ class Transport(unittest.TestCase):
                     f, records = m['frame'], {}
                     if f['phase'] == 'execute':
                         seen['executed'].append((m['code'], f['scope']))
+                    if m['code']=='horus.deliver' and f['phase']=='execute':
+                        gate = seen['release'] = f['false_battery']
+                        self.assertEqual(gate['verdict'], 'PASS')
+                        def resolve(ref):
+                            import hashlib
+                            raw = (session/'refs'/ref['sha256']).read_bytes()
+                            self.assertEqual(hashlib.sha256(raw).hexdigest(), ref['sha256'])
+                            return json.loads(raw)
+                        evidence = resolve(gate['reference'])
+                        subject = resolve(evidence['subject'])
+                        self.assertEqual(evidence['subject'], gate['subject'])
+                        self.assertEqual(subject['ticket'], f['ticket'])
+                        self.assertEqual(subject['revision'], f['revision'])
+                        self.assertEqual(subject['inputs'], f['inputs'])
+                        self.assertEqual(set(subject['proofs']), {'ROOT','card:a','card:b','card:c'})
+                        self.assertEqual(evidence['report']['run'],gate['run'])
+                        self.assertEqual(evidence['report']['verdict'],'PASS')
+                        self.assertEqual(len(evidence['report']['rows']),47)
+                        self.assertEqual(len(evidence['report']['falsifiers']),15)
                     if silent(m['code'], f):
                         continue
                     if one and seen['open']:
@@ -237,6 +259,7 @@ class Transport(unittest.TestCase):
                 state = json.loads((session/'CanaryBox.json').read_bytes())
                 if spell:
                     self.assertIn(seen['advice'], [row.get('parallax') for row in state['ledger']])
+                self.assertIn(seen['release'],state['false_battery'].values())
                 self.assertEqual(set(state['born']), {'ROOT', 'card:a', 'card:b', 'card:c'})
                 for scope, row in state['born'].items():
                     proof = json.loads((session/'refs'/row['archimedes']['sha256']).read_bytes())
@@ -244,6 +267,13 @@ class Transport(unittest.TestCase):
                     self.assertTrue(proof['panoptic']['ascend'])
                     self.assertEqual(sum(map(len, proof['tests'].values())), 2 if scope == 'ROOT' else 1)
             return seen, host.returncode
+
+    def test_missing_battery_forbids_both_shipments(self):
+        seen, code = self.drive(missing_battery=True, stall=5)
+        self.assertEqual(code,1)
+        self.assertIn('false-battery',seen['end']['held'])
+        self.assertNotIn('release',seen)
+        self.assertFalse({'horus.partial','horus.deliver'} & {op for op,_ in seen['executed']})
 
     def test_parallax_reaches_ada_and_delivery(self):
         for verdict in ('FAIL','PASS','HOLD'):

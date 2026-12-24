@@ -133,7 +133,7 @@
         "defect",
         "convergence_frame"
       ],
-      "acceptance": "Consume any verified Archimedes oracle classes after enumeration, preserving all member inputs. Bind each Archimedes occurrence ID to its test witness and require Panoptic coverage of current Born marks. Produce executable discriminating tests and independent expectations from source, then freeze exact candidate revision before code exists.",
+      "acceptance": "Consume any verified Archimedes oracle classes after enumeration, preserving all member inputs. Bind each Archimedes occurrence ID to its test witness and require Panoptic coverage of current Born marks. Produce executable discriminating tests and independent expectations from source, then freeze exact candidate revision before code exists. Retain the exact case, input, writer and witness identities for false-battery reconstruction before release.",
       "failure": "reaper or defer"
     },
     {
@@ -444,8 +444,8 @@
         "report",
         "continuation"
       ],
-      "acceptance": "Deliver exact qualified artifact with source/test lineage and independent controls; return all partial work with open claims on terminal hold. Deliver the final qualified wire matrix, exact source/recipient effects and accepted child commit set for the product endpoint.",
-      "failure": "defer and deliver recoverable partial"
+      "acceptance": "Before any artifact send, Horus must obtain a fresh false-battery PASS bound to the current ticket, release subject and every TestGen proof, including ROOT integration. Deliver the unchanged qualified snapshot and preserve the independent recipient effect.",
+      "failure": "Hold release, save evidence and retain a local continuation. No partial shipment."
     },
     {
       "id": "horus.reproduce",
@@ -484,7 +484,7 @@
     {
       "id": "horus.partial",
       "actor": "horus",
-      "procedure": "Return recoverable partial artifact and terminal continuation",
+      "procedure": "Preserve recoverable partial work locally",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "inputs": [
         "settled_cut",
@@ -496,7 +496,7 @@
         "report",
         "continuation"
       ],
-      "acceptance": "Preserve exact current qualified work, raw failures, incomplete scope, owners, saved return and remaining allowance; do not grant root qualification.",
+      "acceptance": "Keep incomplete artifacts, raw failures, return positions and residuals local for resumption. Never bypass the release gate.",
       "failure": "record terminal unresolved or missing observation"
     },
     {
@@ -532,7 +532,7 @@
         "defect",
         "convergence_frame"
       ],
-      "acceptance": "Keep every input in the root reduction plan. Recheck the Archimedes root roster through Panoptic with the integration witnesses before freeze. Freeze executable, independently discriminating root integration tests for required source edges, wrong/missing/stale/duplicate receivers and lawful controls before generating integration wiring. Other eligible source epochs continue.",
+      "acceptance": "Keep every input in the root reduction plan. Recheck the Archimedes root roster through Panoptic with the integration witnesses before freeze. Freeze executable, independently discriminating root integration tests for required source edges, wrong/missing/stale/duplicate receivers and lawful controls before generating integration wiring. Other eligible source epochs continue. Retain the exact case, input, writer and witness identities for false-battery reconstruction before release.",
       "failure": "reaper or defer"
     },
     {

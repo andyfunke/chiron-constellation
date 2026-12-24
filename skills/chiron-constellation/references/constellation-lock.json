@@ -59,15 +59,15 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "440dcbb31590d9f2af247dcb61f5be7da37b6aab",
+      "commit": "e5fa1244494aaaf85abe7c79afa0f5c3729b21dd",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
           "path": "references/patrons/horus/PROCEDURE.md",
           "repository_path": "skills/horus/SKILL.md",
-          "sha256": "aed9228c2c153f91dd6516a236f65ba15c576da4449b2e64ded41acd4eb33443",
-          "bytes": 8014,
-          "git_blob": "49ee848a17f233693eaaf2a5dedbc47d358b01c9"
+          "sha256": "e0625be7a94fa63d1a050115ff4e8068a4a993922685228d8893fb6766e493e5",
+          "bytes": 8201,
+          "git_blob": "f09183b7355a6b26fd39c72df75c80e225d04db0"
         },
         "constellation-lock.json": {
           "path": "references/patrons/horus/constellation-lock.json",
@@ -79,9 +79,9 @@
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "062eee3d98d1d46bd2a026a8666c019318c01396b9cf4590bf7fc7338df3b650",
+          "sha256": "72373ebcab7c40713f3b154e075fe0433bd45bf6d0a91db8e12bd38fa719245a",
           "bytes": 28553,
-          "git_blob": "55ca769185969eceb2a8cfb44d94d58c49b3c025"
+          "git_blob": "6ddbc426670e306a252957ed826ffb2ac06cb966"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
@@ -100,9 +100,9 @@
         "references/legis.md": {
           "path": "references/patrons/horus/references/legis.md",
           "repository_path": "skills/horus/references/legis.md",
-          "sha256": "5e65e8aa4fe665b5657951b3f32807986d11bf89541ec649bca55279c59f5731",
-          "bytes": 26908,
-          "git_blob": "c336d6ec7bbc29b9603cae2691fd19524d488720"
+          "sha256": "de767503d7d1491ebe324ede234b277ccf1a186032980336f00190d5a4dd3694",
+          "bytes": 28150,
+          "git_blob": "05aa41ee36de0f57899b2597512f78815c38390f"
         },
         "references/swarm-delivery.md": {
           "path": "references/patrons/horus/references/swarm-delivery.md",
@@ -114,9 +114,9 @@
         "scripts/legis_host.py": {
           "path": "references/patrons/horus/scripts/legis_host.py",
           "repository_path": "skills/horus/scripts/legis_host.py",
-          "sha256": "68b80bb3e9a450cdfcfecfa130eeb35106d1f0c4a6e2d86a8b6d7c36306210c4",
-          "bytes": 147261,
-          "git_blob": "04bec783023f8fc4e2b532133f4130d1e09d7a98"
+          "sha256": "2ca7eb08d86b17c930f1298d641ed7f721d36737884091578bab25e294065a44",
+          "bytes": 150593,
+          "git_blob": "0292e2d840d32a045201a75a979ffc6731d22551"
         },
         "references/panoptic.md": {
           "path": "references/patrons/horus/references/panoptic.md",
@@ -138,6 +138,13 @@
           "sha256": "2cbaa4361a8ec5b7ef45353c1a59695d5ff042b6fa4ea9ddfd0cbd2435e77ac3",
           "bytes": 2652,
           "git_blob": "ec15eaaa21de28745a90424a9ac0cbee44731b42"
+        },
+        "scripts/false_battery.py": {
+          "path": "references/patrons/horus/scripts/false_battery.py",
+          "repository_path": "skills/horus/scripts/false_battery.py",
+          "bytes": 4736,
+          "sha256": "eb7f01dd13c8ca3b73f890e83311ba786084a9254086ccfb844add86262805dd",
+          "git_blob": "5105b2bd929d84f801c2e733f5e7d3d19390ca68"
         }
       }
     },
@@ -418,15 +425,15 @@
     },
     "trismegistus": {
       "repo": "andyfunke/trismegistus",
-      "commit": "25a93b38a432e6e759d9da13bc644e53f9c3a56e",
+      "commit": "61ce86bb7615652c2f017b273d209e9a63ff09a6",
       "entry": "references/patrons/trismegistus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
           "path": "references/patrons/trismegistus/PROCEDURE.md",
           "repository_path": "skills/trismegistus/SKILL.md",
-          "sha256": "70ddce0b62fd0053e8490e1c04012419ec98d098b21b79982607465cfb31c4c6",
-          "bytes": 4284,
-          "git_blob": "3115a7a823d661dc3656d956fd909f04123c8fb8"
+          "sha256": "0f033b94f06c89e054beabeca3f9907738c752820b5a3a1b48f1d974c138fbb7",
+          "bytes": 4691,
+          "git_blob": "5c226d81eaca0f6990807ff9a8cf57b1116ee742"
         },
         "references/doctrine.md": {
           "path": "references/patrons/trismegistus/references/doctrine.md",
