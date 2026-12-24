@@ -27,6 +27,13 @@ class Installed(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'changed package'):
                     verify(pkg)
 
+    def test_parallax_pin(self):
+        pkg = Path(self.temp.name)/'tampered'
+        copytree(self.package, pkg)
+        (pkg/'references/patrons/lovelace/scripts/parallax.py').write_text('pass')
+        with self.assertRaisesRegex(ValueError,'changed package'):
+            verify(pkg)
+
     def test_changed_compiler(self):
         pkg=Path(self.temp.name)/'pkg'
         copytree(self.package,pkg)
@@ -55,6 +62,9 @@ class Installed(unittest.TestCase):
                 self.assertEqual(frame['read_instruction']()['ticket'],frame['ticket'])
                 pending[frame['ticket']]=op
             if frame['phase']=='review':
+                self.assertEqual(frame['parallax']['verdict'], 'HOLD')
+                self.assertEqual(frame['read_reference'](frame['parallax']['reference'])
+                                 ['result']['reason'], 'missing evidence')
                 self.assertEqual(pending.pop(frame['ticket']),frame['result']['value'])
                 self.assertEqual(frame['result']['ticket'],frame['ticket'])
                 self.assertTrue(frame['observation'].startswith('canary:'))

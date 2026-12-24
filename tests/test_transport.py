@@ -127,16 +127,19 @@ def answer(actor, code, f, records):
 
 
 class Transport(unittest.TestCase):
-    def drive(self, silent=lambda code, f: False, extra=(), report=True, stall=1.0, one=False):
+    def drive(self, silent=lambda code, f: False, extra=(), report=True, stall=1.0, one=False, spell=False):
         with TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=4) as runners:
             session = Path(temp)/'session'
             manifest = Path(temp)/'manifest.json'
             manifest.write_text(json.dumps(dict(
                 commission='smoke', authority='v1', execution='e1', cards=['a', 'b', 'c'],
                 crossings=[{'id': 'a-b', 'from': 'a', 'to': 'b'}])))
+            evidence_dir = Path(temp)/'trusted'
+            evidence_dir.mkdir()
             host = subprocess.Popen(
                 [sys.executable, '-B', str(ROOT/'skills/chiron-constellation/scripts/dispatch.py'),
-                 str(PACKAGE), str(manifest), str(session), '--stall-seconds', str(stall)],
+                 str(PACKAGE), str(manifest), str(session), '--stall-seconds', str(stall)] +
+                (['--parallax-dir', str(evidence_dir)] if spell else []),
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             lines = Queue()
             Thread(target=lambda: [lines.put(x) for x in host.stdout] + [lines.put(None)],
@@ -192,6 +195,36 @@ class Transport(unittest.TestCase):
                                             records)
                         continue
                     reply = answer(m['actor'], m['code'], f, records)
+                    if spell and m['code']=='chiron.install' and f['phase']=='execute':
+                        reply['counterexample'] = True  # trigger an actual review
+                        t, rev = f['ticket'], f['revision']
+                        plan = dict(children=[], recipient='reader', selected='big',
+                                    alternatives=['big','small'], bounds={'big':[40,40],'small':[70,70]},
+                                    probability=[900,900], floor=800, tolerance=0, model=True)
+                        receipt = dict(node='root',revision=rev,recipient='reader',action='big',
+                                       children=[],hit=True,join=True,verified=True)
+                        data = dict(ticket=t,revision=rev,root='root',plan={'root':plan},
+                                    receipts=[receipt],history=[[True,True,True]]*2)
+                        if spell == 'PASS':
+                            plan['bounds']['big'] = [70,70]
+                        if spell == 'HOLD':
+                            data['revision'] = 'old'
+                        (evidence_dir/(t+'.json')).write_text(json.dumps(data))
+                        seen['ticket'] = t
+                    if spell and f['phase']=='review' and f['ticket']==seen.get('ticket'):
+                        self.assertEqual((m['actor'],m['code']), ('lovelace','ada.checkpoint'))
+                        self.assertIn('Parallax',Path(f['procedure']).read_text())
+                        advice = seen['advice'] = f['parallax']
+                        self.assertEqual(advice['verdict'],spell)
+                        self.assertEqual(advice['trajectory'],'OBSERVE' if spell=='HOLD' else 'FLOW')
+                        trace = json.loads((session/'refs'/advice['reference']['sha256']).read_bytes())
+                        self.assertEqual(trace['ticket'],f['ticket'])
+                        if spell=='HOLD':
+                            self.assertEqual(trace['result']['reason'],'stale evidence')
+                        else:
+                            self.assertEqual(trace['result']['trace']['root']['regret'],spell)
+                            self.assertEqual(trace['result']['trace']['root']['hit'],'PASS')
+                        reply['evidence'] = advice['reference']['sha256']
                     n += 1
                     heapq.heappush(due, (time.monotonic() + 0.01, n,
                                          dict(id=m['id'], reply=reply, records=records)))
@@ -202,6 +235,8 @@ class Transport(unittest.TestCase):
             seen['records'] = len(list((session/'records').glob('*'))) if (session/'records').exists() else 0
             if host.returncode == 0:
                 state = json.loads((session/'CanaryBox.json').read_bytes())
+                if spell:
+                    self.assertIn(seen['advice'], [row.get('parallax') for row in state['ledger']])
                 self.assertEqual(set(state['born']), {'ROOT', 'card:a', 'card:b', 'card:c'})
                 for scope, row in state['born'].items():
                     proof = json.loads((session/'refs'/row['archimedes']['sha256']).read_bytes())
@@ -209,6 +244,14 @@ class Transport(unittest.TestCase):
                     self.assertTrue(proof['panoptic']['ascend'])
                     self.assertEqual(sum(map(len, proof['tests'].values())), 2 if scope == 'ROOT' else 1)
             return seen, host.returncode
+
+    def test_parallax_reaches_ada_and_delivery(self):
+        for verdict in ('FAIL','PASS','HOLD'):
+            with self.subTest(verdict=verdict):
+                seen, code = self.drive(spell=verdict, stall=5)
+                self.assertEqual(code, 0, seen['end'])
+                self.assertIn('admissions', seen['end'])
+                self.assertIn('advice', seen)
 
     def test_run_completes_with_records_stored_and_steps_in_parallel(self):
         seen, code = self.drive()

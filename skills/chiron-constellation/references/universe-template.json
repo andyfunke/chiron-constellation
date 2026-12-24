@@ -6,8 +6,8 @@
   "authority": null,
   "doctrine_sha256": "dac221a84f632f0c225ee39db75dcab7e00c5ea97457873b90ac3a5603d8c1f2",
   "rail_sha256": "84082179b94e9a23f4e6f87d23fa304dfa27be42aa39f439b4c6ad4d7e5d7ede",
-  "compendium_sha256": "81e5a936a2daccb27f5b4b59867bf005fde8b5c3c6a956675d20ba27829adb6d",
-  "source_register_sha256": "e2b36adcf93087135906de2c45e6ed101838a4c59579501995d1b33180e066b5",
+  "compendium_sha256": "15adcfcd7475a10483fe810f3890b43ae0d603c8ffe60e2d8b121c74b8e66950",
+  "source_register_sha256": "08fc0939404874f98b361567966470523e6a6b6aaf51596b68bbeea71137bb26",
   "bindings": {
     "canary": {
       "module": "canary",
@@ -35,7 +35,7 @@
       "module": "horus",
       "kind": "actor",
       "repo": "andyfunke/horus",
-      "commit": "234629225c544d0bfbf637aba98971f7c8924311",
+      "commit": "44a1a07c7c6c7803c7aec8e90b8419bd6f304caf",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "entry_sha256": "aed9228c2c153f91dd6516a236f65ba15c576da4449b2e64ded41acd4eb33443",
       "host_binding": null,
@@ -68,9 +68,9 @@
       "module": "lovelace",
       "kind": "actor",
       "repo": "andyfunke/lovelace",
-      "commit": "ad7087a0d798df2377b91a88f94d2e4b2e24ad63",
+      "commit": "1196d82a4ea38eb61076860b92c596cc71c6a500",
       "entry": "references/patrons/lovelace/PROCEDURE.md",
-      "entry_sha256": "175db559d45e1d32522347bab79c962857d58ff4ad4b011d26d14a7cc233551a",
+      "entry_sha256": "25ba99109ddb7ce4cb1b4c239c1fd8f518513c35ab601c131400f24a39fcaee6",
       "host_binding": null,
       "status": "unbound",
       "receipt": null

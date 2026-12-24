@@ -226,6 +226,8 @@ def main(argv=None):
                         help='longest tool or test run in a step that has a shell')
     parser.add_argument('--slices', type=Path,
                         help='keyed specification pieces written by Legis slices.py admit')
+    parser.add_argument('--parallax-dir', type=Path,
+                        help='trusted, host-only directory of ticket.json evidence snapshots')
     args = parser.parse_args(argv)
     names = set(verify(args.package)) | {'chiron-constellation', 'bound reader',
                                          'independent examiner', 'bound runner'}
@@ -234,6 +236,23 @@ def main(argv=None):
     run = line.run = bind(args.package, json.loads(args.manifest.read_bytes()), args.workspace,
                           actors, record=line.record, tools=line.tools, slices=args.slices,
                           settings=dict(stall_seconds=args.stall_seconds))
+    if args.parallax_dir is not None:
+        evidence_dir = args.parallax_dir.resolve(strict=True)
+        if not evidence_dir.is_dir():
+            parser.error('--parallax-dir must be a directory')
+
+        def evidence(ticket, revision):
+            if not re.fullmatch(r'[a-f0-9]{32}', ticket):
+                raise ValueError('bad evidence ticket')
+            path = evidence_dir / (ticket + '.json')
+            if path.is_symlink():
+                raise ValueError('symlink evidence')
+            try:
+                return json.loads(path.read_bytes())
+            except FileNotFoundError:
+                return None
+
+        run.binding.setdefault('ada.checkpoint', {})['parallax'] = evidence
     for op in run.settings['shell_operators']:
         run.binding.setdefault(op, {})['deadline'] = args.tool_deadline
     try:

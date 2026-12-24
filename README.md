@@ -24,3 +24,7 @@ Horus dispatches independent eligible epochs at host capacity, consumes qualifie
 ## TestGen with Archimedes and Panoptic
 
 The installed Horus bridge carries [Archimedes](https://github.com/andyfunke/archimedes) and [Panoptic](https://github.com/andyfunke/panoptic) as verified modules. For both feature and root tests, keep the [witness and runner contract](skills/horus/references/legis.md#archimedes-in-testgen) when updating host adapters. Existing installations need the new registered Horus files together.
+
+## Parallax
+
+[Bind independent evidence for Ada reviews](skills/chiron-constellation/references/host-binding.md#parallax-at-lovelace-review). Missing evidence withholds reinforcement.

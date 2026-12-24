@@ -50,3 +50,20 @@ The transport test exercises both parallel and single-worker hosts, including an
 ```sh
 CHIRON_PACKAGE=/path/to/package python3 -B -m unittest discover -s tests -p test_transport.py
 ```
+
+## Parallax at Lovelace review
+
+Horus runs Ada’s pinned spell on each actual review. Automatic clean transitions
+do not commission a review. The Python host supplies a trusted read-only callable
+at `binding["ada.checkpoint"]["parallax"]` taking ticket and revision. The CLI
+accepts `--parallax-dir DIR` with one atomic `<ticket>.json` snapshot per review.
+Restrict write access to the independent observer. Keep this directory outside
+worker control. Supply current inputs before returning the execute reply.
+
+Use [Ada’s schema and units](https://github.com/andyfunke/lovelace/blob/1196d82a4ea38eb61076860b92c596cc71c6a500/skills/lovelace/PARALLAX.md).
+Bind the ticket and revision to the frozen plan and its verified receipt set.
+The reader authenticates the actual events. Never accept a worker's self-rating.
+Missing or stale snapshots give HOLD on reinforcement. A broken reader can halt
+the host. The review frame and ledger carry verdict, trajectory and a reference
+to the saved evidence and checks. Protect the session store like the source data.
+Dispatch and reward authority remain separate. Do not award credit automatically.
