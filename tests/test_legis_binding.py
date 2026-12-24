@@ -34,6 +34,25 @@ class Installed(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'changed package'):
             verify(pkg)
 
+    def test_reduced_plan_is_bound_to_tree_before_generation(self):
+        import hashlib
+        tree = dict(title='duplicate answer', spec='L1')
+        raw = json.dumps(tree).encode()
+        source = hashlib.sha256(json.dumps(dict(tree=tree, leaves=1, truncated=False),
+                                           sort_keys=True).encode()).hexdigest()
+        case = hashlib.sha256(json.dumps(['ROOT', source, 'root']).encode()).hexdigest()
+        contract = dict(source=source, authority=self.manifest['authority'], rows=[
+            dict(case=case, input=x, signature='same', expected=False) for x in ('00', '01')])
+        run = bind(self.package, dict(self.manifest, testgen_reduction={'ROOT': contract}),
+                   self.temp.name, {}, record=lambda ref: dict(bytes=raw, sha256=hashlib.sha256(raw).hexdigest()))
+        run.cases(dict(scope='ROOT', address='Testgen/ROOT/01'), dict(value='tree'))
+        plan = run.inventory('ROOT')['reduction']
+        self.assertEqual((plan['before'], plan['after']), (2, 1))
+        self.assertEqual(plan['classes'][0]['inputs'], ['00', '01'])
+        (run.store/plan['sha256']).write_bytes(b'{}')
+        with self.assertRaisesRegex(RuntimeError, 'changed reference'):
+            run.inventory('ROOT')
+
     def test_changed_compiler(self):
         pkg=Path(self.temp.name)/'pkg'
         copytree(self.package,pkg)

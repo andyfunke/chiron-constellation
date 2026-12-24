@@ -67,3 +67,5 @@ Missing or stale snapshots give HOLD on reinforcement. A broken reader can halt
 the host. The review frame and ledger carry verdict, trajectory and a reference
 to the saved evidence and checks. Protect the session store like the source data.
 Dispatch and reward authority remain separate. Do not award credit automatically.
+
+For authorized finite reductions include the [oracle contract](../../horus/references/legis.md#finite-oracle-reduction-before-writing) in the manifest before binding the host. Both the line adapter and callable binding forward it to the verified Horus bridge. Megistus receives the same checked classes at direct and integration positions. Return the plan digest and concrete input IDs in each test witness. Keep the original Born roster and retain cuts.
