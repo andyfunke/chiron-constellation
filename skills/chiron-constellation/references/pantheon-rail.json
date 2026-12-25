@@ -105,7 +105,7 @@
     {
       "id": "hecate.enumerate",
       "actor": "triple-hecate",
-      "procedure": "Enumerate the test cases once, as a capped tree",
+      "procedure": "Write the test suite once, as plain English sentences",
       "entry": "references/patrons/triple-hecate/PROCEDURE.md",
       "inputs": [
         "epoch",
@@ -115,13 +115,13 @@
         "case_list",
         "defect"
       ],
-      "acceptance": "Testgen only. From this entry's specification slice, one tree: the obligation, its branches and one case per leaf, each leaf naming its specification line; a cut branch is marked cut. No reduction, convergence, judgment or repeat.",
+      "acceptance": "Testgen only. From this entry's specification slice, one tree whose leaves are sentences: what is given, what happens and what is seen, each naming its specification line; a cut branch is marked cut. A sentence that was turned back is mended once. No reduction, convergence, judgment or repeat.",
       "failure": "reaper or defer"
     },
     {
       "id": "megistus.testgen",
       "actor": "trismegistus",
-      "procedure": "Testgen, upward and downward checking",
+      "procedure": "Lower each English sentence into one test",
       "entry": "references/patrons/trismegistus/PROCEDURE.md",
       "inputs": [
         "epoch",
@@ -133,26 +133,27 @@
         "defect",
         "convergence_frame"
       ],
-      "acceptance": "Consume any verified Archimedes oracle classes after enumeration, preserving all member inputs. Bind each Archimedes occurrence ID to its test witness and require Parallax coverage of current Born marks. Produce executable discriminating tests and independent expectations from source, then freeze exact candidate revision before code exists. Retain the exact case, input, writer and witness identities for false-battery reconstruction before release.",
+      "acceptance": "One executable test for each sentence, with the sentence's number in its name and its values written out, before code exists. No made-up answer and no second file. Mend once what the born filters turn back. Retain the exact sentence, test and writer identities for the release check.",
       "failure": "reaper or defer"
     },
     {
-      "id": "megistus.test_gate",
-      "actor": "trismegistus",
-      "procedure": "Six independent forward and backward judgments",
-      "entry": "references/patrons/trismegistus/PROCEDURE.md",
+      "id": "horus.born",
+      "actor": "horus",
+      "procedure": "Born red, born green: two booleans read off the text",
+      "entry": "references/patrons/horus/PROCEDURE.md",
       "inputs": [
         "epoch",
         "authority",
-        "test_candidate"
+        "case_list",
+        "test_candidate",
+        "integration_tests"
       ],
       "outputs": [
         "frozen_tests",
-        "defect",
-        "convergence_frame"
+        "defect"
       ],
-      "acceptance": "Independently qualify executable test inventory, G1-G6 and exhaustion on the exact revision; commit qualified Testgen; if open return the counterexample upward.",
-      "failure": "reaper; defer if unavailable"
+      "acceptance": "After the English suite and again after its lowering: admit what should fail while nothing is built and would not pass while nothing is built. Nothing is run and no feature is made up. Turn the rest back to its writer once, with the reason. Then freeze the suite and list what is still open by name; an open sentence holds the release, not its feature.",
+      "failure": "list as open; hold a scope with no admitted test"
     },
     {
       "id": "megistus.plan",
@@ -520,7 +521,7 @@
     {
       "id": "megistus.root_integration_testgen",
       "actor": "trismegistus",
-      "procedure": "One capped case enumeration and bidirectional Megistus root wiring Testgen",
+      "procedure": "Lower the root's English sentences into integration tests",
       "entry": "references/patrons/trismegistus/PROCEDURE.md",
       "inputs": [
         "authority",
@@ -532,7 +533,7 @@
         "defect",
         "convergence_frame"
       ],
-      "acceptance": "Keep every input in the root reduction plan. Recheck the Archimedes root roster through Parallax with the integration witnesses before freeze. Freeze executable, independently discriminating root integration tests for required source edges, wrong/missing/stale/duplicate receivers and lawful controls before generating integration wiring. Other eligible source epochs continue. Retain the exact case, input, writer and witness identities for false-battery reconstruction before release.",
+      "acceptance": "One executable test for each sentence of the root suite, for required source edges, wrong/missing/stale/duplicate receivers and lawful controls, before generating integration wiring. Other eligible source epochs continue. Retain the exact sentence, test and writer identities for the release check.",
       "failure": "reaper or defer"
     },
     {
@@ -671,13 +672,13 @@
     {
       "from": "megistus.testgen",
       "emit": "test_candidate",
-      "to": "megistus.test_gate",
+      "to": "horus.born",
       "consume": "test_candidate",
       "guard": "candidate_returned",
       "scope": "same_epoch"
     },
     {
-      "from": "megistus.test_gate",
+      "from": "horus.born",
       "emit": "frozen_tests",
       "to": "megistus.plan",
       "consume": "frozen_tests",
@@ -685,7 +686,7 @@
       "scope": "same_epoch"
     },
     {
-      "from": "megistus.test_gate",
+      "from": "horus.born",
       "emit": "frozen_tests",
       "to": "megistus.code",
       "consume": "frozen_tests",
@@ -693,7 +694,7 @@
       "scope": "same_epoch"
     },
     {
-      "from": "megistus.test_gate",
+      "from": "horus.born",
       "emit": "frozen_tests",
       "to": "horus.epoch_join",
       "consume": "frozen_tests",
@@ -701,7 +702,7 @@
       "scope": "same_epoch"
     },
     {
-      "from": "megistus.test_gate",
+      "from": "horus.born",
       "emit": "frozen_tests",
       "to": "horus.epoch_qualify",
       "consume": "frozen_tests",
@@ -709,7 +710,7 @@
       "scope": "same_epoch"
     },
     {
-      "from": "megistus.test_gate",
+      "from": "horus.born",
       "emit": "frozen_tests",
       "to": "horus.root_join",
       "consume": "root_frozen_tests",
@@ -853,7 +854,7 @@
       "scope": "affected_cut"
     },
     {
-      "from": "megistus.test_gate",
+      "from": "horus.born",
       "emit": "defect",
       "to": "horus.settle",
       "consume": "defects",
@@ -1133,7 +1134,7 @@
       "scope": "root"
     },
     {
-      "from": "megistus.test_gate",
+      "from": "horus.born",
       "emit": "frozen_tests",
       "to": "horus.wire",
       "consume": "root_frozen_tests",
@@ -1301,30 +1302,6 @@
       "scope": "same_occurrence"
     },
     {
-      "from": "megistus.test_gate",
-      "emit": "convergence_frame",
-      "to": "ada.checkpoint",
-      "consume": "frame",
-      "guard": "convergence_stalled",
-      "scope": "same_occurrence"
-    },
-    {
-      "from": "megistus.test_gate",
-      "emit": "convergence_frame",
-      "to": "ada.checkpoint",
-      "consume": "current_observations",
-      "guard": "convergence_stalled",
-      "scope": "same_occurrence"
-    },
-    {
-      "from": "megistus.test_gate",
-      "emit": "convergence_frame",
-      "to": "horus.intervene",
-      "consume": "convergence_frame",
-      "guard": "convergence_stalled",
-      "scope": "same_occurrence"
-    },
-    {
       "from": "megistus.plan",
       "emit": "convergence_frame",
       "to": "ada.checkpoint",
@@ -1467,6 +1444,22 @@
       "consume": "defects",
       "guard": "defect_returned",
       "scope": "affected_cut"
+    },
+    {
+      "from": "hecate.enumerate",
+      "emit": "case_list",
+      "to": "horus.born",
+      "consume": "case_list",
+      "guard": "candidate_returned",
+      "scope": "same_epoch"
+    },
+    {
+      "from": "megistus.root_integration_testgen",
+      "emit": "integration_tests",
+      "to": "horus.born",
+      "consume": "integration_tests",
+      "guard": "candidate_returned",
+      "scope": "root"
     }
   ],
   "guards": {
@@ -1475,8 +1468,8 @@
     "epoch_eligible": "Current mandatory predecessor pins and branch ownership are admitted; no unresolved required approval or in-flight effect.",
     "scope_admitted": "Literal source and scope match current commission.",
     "candidate_returned": "Actual test files and independent expectations exist.",
-    "featuregen_required": "Current exact Testgen is qualified and endpoint includes implementation.",
-    "root_testgen": "The qualified tests belong to the root scope.",
+    "featuregen_required": "Current exact Testgen is frozen and endpoint includes implementation.",
+    "root_testgen": "The frozen tests belong to the root scope.",
     "qualified_crossing": "Current input and result were independently admitted in both directions.",
     "required_child": "A recursively admitted child is required by this parent's join.",
     "current_composition": "Current exact candidate bytes and qualified child/own tests compose.",
@@ -1502,7 +1495,7 @@
     "roster_registered": "Expected epoch slot, attempt, actor, branch, grants and return address are actually registered before dispatch.",
     "actual_epoch_delivery": "The exact qualified worker return envelope, source/test/branch revision, files, ports and local tests are present and accepted.",
     "all_required_deliveries": "The settled roster and source-derived expected epochs reconcile to all required current deliveries; missing/unknown/conflicting returns hold final integration without stopping siblings.",
-    "integration_tests_frozen": "Independent integration Testgen and six current judgments are frozen before actual root wiring.",
+    "integration_tests_frozen": "Root integration tests are frozen before actual root wiring.",
     "wire_candidate_returned": "The integration owner returned real composed artifact bytes, exact merge parents and a source-addressed wire matrix.",
     "all_required_wiring_qualified": "Independent current integration tests and actual recipient observations qualify every applicable required wire; missing or contested wiring remains open and prevents root acceptance.",
     "convergence_stalled": "Confirmed cycle or settled non-advancement. Preserve independent defects and suspend only this method.",
@@ -2090,8 +2083,8 @@
       "rule": "Stop at the independently qualified requested endpoint and return its evidence. Do not claim a product root; the product delivery rail applies if the commission requires a product."
     },
     {
-      "condition": "test gate has a material changed premise or counterexample",
-      "rule": "The responsible epoch returns through the correction path to megistus.testgen with its existing case list. The enumeration is not repeated. Do not release Featuregen until the exact new tests qualify."
+      "condition": "a sentence or a test is turned back by the born filters",
+      "rule": "It goes back once to the writer that made it, with the reason; everything admitted stays as it is. Then the epoch goes on, and what is still open is listed by name and holds the release."
     },
     {
       "condition": "same node admits dynamically recursive children",
@@ -2102,7 +2095,6 @@
     "event": "megistus.convergence_stalled",
     "origins": [
       "megistus.testgen",
-      "megistus.test_gate",
       "megistus.plan",
       "megistus.code",
       "megistus.root_integration_testgen",
@@ -2141,11 +2133,33 @@
   "parallax": {
     "owner": "lovelace",
     "checkpoint": "ada.checkpoint",
-    "runner_positions": ["horus.wire", "horus.run_suite"],
-    "binding": ["ticket", "revision", "operator"],
-    "execution": ["plan", "events"],
-    "events": ["send", "seal", "start", "finish", "ack", "invalidate"],
-    "review": ["verdict", "causal", "trajectory", "reference"],
+    "runner_positions": [
+      "horus.wire",
+      "horus.run_suite"
+    ],
+    "binding": [
+      "ticket",
+      "revision",
+      "operator"
+    ],
+    "execution": [
+      "plan",
+      "events"
+    ],
+    "events": [
+      "send",
+      "seal",
+      "start",
+      "finish",
+      "ack",
+      "invalidate"
+    ],
+    "review": [
+      "verdict",
+      "causal",
+      "trajectory",
+      "reference"
+    ],
     "receipt": "ada.receipt/v1",
     "ledger_reference": "ada_receipt",
     "dispatch": "horus"

@@ -34,24 +34,23 @@ class Installed(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'changed package'):
             verify(pkg)
 
-    def test_reduced_plan_is_bound_to_tree_before_generation(self):
+    def test_the_suite_is_kept_by_number_and_a_second_pass_keeps_what_was_admitted(self):
         import hashlib
-        tree = dict(title='duplicate answer', spec='L1')
-        raw = json.dumps(tree).encode()
-        source = hashlib.sha256(json.dumps(dict(tree=tree, leaves=1, truncated=False),
-                                           sort_keys=True).encode()).hexdigest()
-        case = hashlib.sha256(json.dumps(['ROOT', source, 'root']).encode()).hexdigest()
-        contract = dict(source=source, authority=self.manifest['authority'], rows=[
-            dict(case=case, input=x, signature='same', expected=False) for x in ('00', '01')])
-        run = bind(self.package, dict(self.manifest, testgen_reduction={'ROOT': contract}),
-                   self.temp.name, {}, record=lambda ref: dict(bytes=raw, sha256=hashlib.sha256(raw).hexdigest()))
-        run.cases(dict(scope='ROOT', address='Testgen/ROOT/01'), dict(value='tree'))
-        plan = run.inventory('ROOT')['reduction']
-        self.assertEqual((plan['before'], plan['after']), (2, 1))
-        self.assertEqual(plan['classes'][0]['inputs'], ['00', '01'])
-        (run.store/plan['sha256']).write_bytes(b'{}')
-        with self.assertRaisesRegex(RuntimeError, 'changed reference'):
-            run.inventory('ROOT')
+        good = dict(title='2 and 3 make 5', spec='L1', then='5 comes back')
+        trees = dict(one=dict(title='x', children=[good, dict(good, title='only forbids', then='')]),
+                     two=dict(title='x', children=[dict(good, title='mended', number='P02')]))
+        def record(ref):
+            raw = json.dumps(trees[ref]).encode()
+            return dict(bytes=raw, sha256=hashlib.sha256(raw).hexdigest())
+        run = bind(self.package, self.manifest, self.temp.name, {}, record=record)
+        node = dict(scope='ROOT', address='Testgen/ROOT/00')
+        run.cases(node, dict(value='one'))
+        words = run.testgen()['words'](run.english('ROOT'))
+        self.assertEqual([m['born_green'] for m in words.values()], [False, True])
+        run.state['turned_back'][node['address']] = {'P02': dict(why=['only forbids'])}
+        run.cases(node, dict(value='two'))
+        self.assertEqual([s['title'] for s in run.english('ROOT')['sentences'].values()],
+                         ['2 and 3 make 5', 'mended'])
 
     def test_changed_compiler(self):
         pkg=Path(self.temp.name)/'pkg'

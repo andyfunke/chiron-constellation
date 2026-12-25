@@ -1,9 +1,7 @@
 """Drive the command-line transport with a stub host. No model is called."""
-from concurrent.futures import ThreadPoolExecutor
 import heapq
 import json
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -23,47 +21,19 @@ SHELL = ('chiron.install', 'megistus.code', 'megistus.lower_code', 'megistus.tra
          'horus.flash', 'horus.deliver', 'horus.reproduce', 'examiner.independent')
 
 
-GOOD = ('import unittest\nfrom pkg.calc import add\n\n\nclass T(unittest.TestCase):\n'
-        '    def test_add(self):\n        self.assertEqual(add(2, 3), 5)\n')
-WITNESS = {'tests': {'test_x.T.test_add': {
-    'kind': 'new', 'right': {'pkg/calc.py': 'def add(a, b):\n    return a + b\n'},
-    'wrong': [{'why': 'subtracts', 'files': {'pkg/calc.py': 'def add(a, b):\n    return a - b\n'}}]}}}
+SENTENCE = dict(title='2 and 3 make 5', spec='L1', given='The numbers 2 and 3', when='They are added',
+                then='5 comes back', values=[2, 3, 5])
+TEST = ('import unittest\nfrom pkg.calc import add\n\n\nclass T(unittest.TestCase):\n'
+        '    def test_p01_add(self):\n        {}\n')
+GOOD, CORPSE = TEST.format('self.assertEqual(add(2, 3), 5)'), TEST.format('self.assertEqual(5, 5)')
 
 
-def born_files(f):
-    """A real test and its witness for the born step, one folder per scope; the root's second
-    writer gets its own file."""
-    folder = Path(SCRATCH)/'born'/f['scope'].replace(':', '-')
-    if 'root_integration' not in f['operator']:
-        shutil.rmtree(folder, ignore_errors=True)     # an earlier drive's files
-    (folder/'tests').mkdir(parents=True, exist_ok=True)
-    name, klass = ('test_int', 'I') if 'root_integration' in f['operator'] else ('test_x', 'T')
-    (folder/'tests'/(name + '.py')).write_text(GOOD.replace('class T', 'class ' + klass))
-    witness = json.loads(json.dumps(WITNESS).replace('test_x.T', f'{name}.{klass}'))
-    case, = f['archimedes']['cases']
-    witness['tests'][f'{name}.{klass}.test_add']['case'] = case
-    (folder/'tests'/(name + '.witness.json')).write_text(json.dumps(witness))
-    return folder, [str(folder/'tests'/(name + '.py')), str(folder/'tests'/(name + '.witness.json'))]
-
-
-BORN_CACHE = {}
-
-
-def born_report(f, records):
-    """The report is the same for every scope that wrote the same text: run born.py once each."""
-    folder = Path(SCRATCH)/'born'/f['scope'].replace(':', '-')
-    kind = tuple(f['born']['cases']), tuple(sorted(p.name for p in (folder/'tests').iterdir()))
-    if kind in BORN_CACHE:
-        name = f'{f["ticket"]}-born'
-        records[name] = BORN_CACHE[kind]
-        return name
-    (folder/'feature.json').write_text(json.dumps(dict(
-        name='stub', cases=f['born']['cases'], mode='new', tests='tests', source=['src'], modules=['pkg/calc.py'])))
-    subprocess.run([sys.executable, '-B', str(PACKAGE/'references/patrons/legis/scripts/born.py'),
-                    str(folder/'feature.json'), '--out', str(folder/'out')], capture_output=True)
-    name = f'{f["ticket"]}-born'
-    records[name] = BORN_CACHE[kind] = json.loads((folder/'out/born-stub.json').read_text())
-    return name
+def lowered(f, text=GOOD):
+    """One real test file for the scope, named by the sentence it lowers."""
+    folder = Path(SCRATCH)/f['ticket']
+    folder.mkdir()
+    (folder/'test_x.py').write_text(text)
+    return [str(folder/'test_x.py')]
 
 
 def answer(actor, code, f, records):
@@ -81,12 +51,12 @@ def answer(actor, code, f, records):
                              verdict='PASS', actor=who)
         return name
 
-    if f['phase'] == 'execute' and 'report_files' in f and 'horus.born' in BOOK['operators'] \
-            and code in ('megistus.testgen', 'megistus.root_integration_testgen'):
-        r['files'] = born_files(dict(f, operator=code))[1]
+    if f['phase'] == 'execute' and code in ('megistus.testgen', 'megistus.root_integration_testgen'):
+        assert [r['number'] for r in f['sentences']] == ['P01'], f['sentences']
+        r['files'] = lowered(f)
     elif f['phase'] == 'execute' and 'report_files' in f:
         # A real file for each position that writes one; the rails hash it.
-        writes = code.endswith(('testgen', 'lower_code'))
+        writes = code.endswith('lower_code')
         r['files'] = []
         if writes:
             handle, path = tempfile.mkstemp(dir=SCRATCH)
@@ -98,7 +68,7 @@ def answer(actor, code, f, records):
     if f['phase'] == 'execute':
         if code == 'hecate.enumerate':
             name = f'{f["ticket"]}-cases'
-            records[name] = dict(title=f['scope'], children=[dict(title='case', spec='L1')])
+            records[name] = dict(title=f['scope'], children=[SENTENCE])
             r['value'] = name
         if f.get('gate'):
             r['records'] = {g: record('gate', g) for g in guards['megistus']}
@@ -106,8 +76,6 @@ def answer(actor, code, f, records):
             r['independent_witness'] = record('witness', who='examiner')
         if code == 'horus.deliver':
             r['recipient_effect'] = record('effect', who='recipient')
-    if code == 'horus.born' and f['phase'] == 'execute':
-        r['value'] = born_report(f, records)
     if code == 'canary.actual':
         r.update(reader=f['scope'][7:], receipt='fixture')
     if code == 'canary.settle':
@@ -128,7 +96,7 @@ def answer(actor, code, f, records):
 
 class Transport(unittest.TestCase):
     def drive(self, silent=lambda code, f: False, extra=(), report=True, stall=1.0, one=False, spell=False, missing_battery=False):
-        with TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=4) as runners:
+        with TemporaryDirectory() as temp:
             session = Path(temp)/'session'
             manifest = Path(temp)/'manifest.json'
             manifest.write_text(json.dumps(dict(
@@ -148,7 +116,7 @@ class Transport(unittest.TestCase):
             Thread(target=lambda: [lines.put(x) for x in host.stdout] + [lines.put(None)],
                    daemon=True).start()
             seen = dict(open=0, peak=0, executed=[], end=None, refused=0)
-            running, due, n = {}, [], 0
+            due, n = [], 0
 
             def write(message):
                 host.stdin.write(json.dumps(message) + '\n')
@@ -157,12 +125,6 @@ class Transport(unittest.TestCase):
             limit = time.monotonic() + 1500
             while seen['end'] is None:
                 self.assertLess(time.monotonic(), limit, 'transport did not finish')
-                # Real Born subprocesses must not block the host channel for sibling requests.
-                for ident, (future, store) in list(running.items()):
-                    if future.done():
-                        write(dict(id=ident, reply=future.result(), records=store))
-                        del running[ident]
-                        seen['open'] -= 1
                 while due and due[0][0] <= time.monotonic():
                     write(heapq.heappop(due)[2])
                     seen['open'] -= 1
@@ -211,11 +173,6 @@ class Transport(unittest.TestCase):
                         continue
                     seen['open'] += 1
                     seen['peak'] = max(seen['peak'], seen['open'])
-                    if m['code'] == 'horus.born' and f['phase'] == 'execute':
-                        write(dict(id=m['id'], activity='tool'))
-                        running[m['id']] = (runners.submit(answer, m['actor'], m['code'], f, records),
-                                            records)
-                        continue
                     reply = answer(m['actor'], m['code'], f, records)
                     if spell and m['code']=='chiron.install' and f['phase']=='execute':
                         reply['counterexample'] = True  # trigger an actual review
@@ -278,7 +235,12 @@ class Transport(unittest.TestCase):
                     proof = json.loads((session/'refs'/row['archimedes']['sha256']).read_bytes())
                     self.assertEqual(proof['inventory']['scope'], scope)
                     self.assertTrue(proof['panoptic']['ascend'])
-                    self.assertEqual(sum(map(len, proof['tests'].values())), 2 if scope == 'ROOT' else 1)
+                    self.assertEqual(sum(map(len, proof['tests'].values())), 1)
+                    self.assertEqual(set(proof['writers'].values()), {
+                        'megistus.root_integration_testgen' if scope == 'ROOT' else 'megistus.testgen'})
+                    self.assertEqual(row['open'], [])
+                self.assertFalse([op for op, _ in seen['executed'] if op == 'horus.born'],
+                                 'Horus reads the two booleans itself')
             return seen, host.returncode
 
     def test_missing_battery_forbids_both_shipments(self):

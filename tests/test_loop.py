@@ -5,7 +5,7 @@ from collections import Counter
 root=Path(sys.argv.pop(1))
 sys.path.insert(0,str(root/'scripts'))
 rail=json.loads((root/'references/pantheon-rail.json').read_bytes())
-nodes=['megistus.'+n for n in 'testgen test_gate plan code root_integration_testgen wire_gate'.split()]
+nodes=['megistus.'+n for n in 'testgen plan code root_integration_testgen wire_gate'.split()]
 fields='run epoch node caller occurrence attempt authority_revision evidence_revision'.split()
 def frame(node):
     return dict.fromkeys(fields,'A') | dict(node=node,history=['inplace'],promise='sort copy',ancestors=[])

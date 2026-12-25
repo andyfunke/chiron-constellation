@@ -19,7 +19,7 @@ Large JSON files under `references/` (`pantheon-rail.json`, `constellation-lock.
 
 Load the skill in a host that can read the pinned repositories. Supply an authorized specification and the command `go`.
 
-Horus admits the exact specification bytes, runs Testgen once per node (Triple Hecate enumerates cases; tests are written once before Featuregen), dispatches concurrent epochs at host capacity, composes and settles the result, and requires a fresh false-battery PASS before any shipment. Partial work and continuation remain local until release criteria are met.
+Horus admits the exact specification bytes, runs Testgen once per node (Triple Hecate writes the suite as plain English sentences; each is lowered into one test before Featuregen), dispatches concurrent epochs at host capacity, composes and settles the result, and requires a fresh false-battery PASS before any shipment. Partial work and continuation remain local until release criteria are met.
 
 See [INSTALL](skills/chiron-constellation/references/INSTALL.md) for binding details and [Horus](skills/horus/SKILL.md) for the supervisor procedure.
 

@@ -39,11 +39,11 @@ From the repository root run the following against a materialized package.
 CHIRON_PACKAGE=/path/to/package python3 -B -m unittest discover -s tests -p test_legis_binding.py
 ```
 
-## TestGen transport
+## Testgen transport
 
-Read [Archimedes in TestGen](../../horus/references/legis.md#archimedes-in-testgen). Each execute frame for either TestGen writer carries an `archimedes.cases` mapping. Use an exact key in each witness's `case` field. The integration writer covers the root roster again with separate tests. At `horus.born` copy `frame.born.cases` into the feature JSON, announce tool activity and keep servicing sibling requests while the runner works. Preserve ordinary report storage and independent verification.
+Read [Testgen](../../horus/references/legis.md#testgen). The execute frame of the English suite's writer carries `spec_lines`, the names a sentence may cite. The frame of either test writer carries `sentences`; put each sentence's number in the name of its test. On a second pass both carry `turned_back`: hand it to the worker whole. Horus reads born red and born green itself, so no request goes out for `horus.born`.
 
-A successful local join has a proof reference at `born[scope].archimedes` in the session's CanaryBox.json. Resolve it in the session refs store and verify its digest. Inspect its occurrence bindings, cuts, writer roles, report digest and Parallax decision. Only retained cases are in scope. An observer of this join cannot certify product behavior.
+The gate record's path is `born[scope].path` in the session's CanaryBox.json, and `frame.born` lists them by feature at the central report. The proof is at `born[scope].archimedes`. Inspect its sentences, cuts, writer, record digest and Parallax decision. An observer of this join cannot certify product behavior.
 
 The transport test exercises both parallel and single-worker hosts, including an independent negative control for silence.
 
@@ -78,12 +78,10 @@ the host. The review frame and ledger carry verdict, trajectory and a reference
 to the saved evidence and checks. Protect the session store like the source data.
 Dispatch and reward authority remain separate. Do not award credit automatically.
 
-For authorized finite reductions include the [oracle contract](../../horus/references/legis.md#finite-oracle-reduction-before-writing) in the manifest before binding the host. Both the line adapter and callable binding forward it to the verified Horus bridge. Megistus receives the same checked classes at direct and integration positions. Return the plan digest and concrete input IDs in each test witness. Keep the original Born roster and retain cuts.
-
 ## Mandatory false-battery release gate
 
 The pinned Horus adapter runs before an artifact send. Receipt absence, fixture
-failure, timeout, missing witnesses and candidate drift withhold delivery.
+failure, timeout, open sentences and candidate drift withhold delivery.
 Recover the saved continuation locally. Sessions from before this gate carry
 a different identity and must be requalified.
 
@@ -92,7 +90,7 @@ account outside the workers’ writable directories.
 
 ```sh
 git clone https://github.com/andyfunke/false-battery.git
-git -C false-battery checkout --detach da313262488e5e705250fbc92c863cec6ae1c8e3
+git -C false-battery checkout --detach 8cc5fd658b846d405cf5f9bccc9fd2023c3d49d2
 export FALSE_BATTERY_HOME="$PWD/false-battery"
 python3 "$FALSE_BATTERY_HOME/battery.py"
 ```

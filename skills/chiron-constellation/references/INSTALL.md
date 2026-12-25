@@ -36,7 +36,7 @@ Instantiate [the universe template](universe-template.json) into the working env
 | Chiron Constellation | Installation/execution node | chiron.install | Acting host agent installs the universe and opens the rail |
 | Horus | Actor / supervisor | horus.admit | Current responsible agent or authorized supervisory agent |
 | Legis | Actor/operator | legis.compile | Verify the instruction book and bind the compiler to Horus |
-| Hecate | Actor/operator | triple-hecate | Testgen only: one capped case enumeration |
+| Hecate | Actor/operator | triple-hecate | Testgen only: one capped suite of English sentences |
 | Jacquard | Actor/operator | jacquard | Agent applies the pinned authorized rubric procedure |
 | Ada Lovelace | Actor/operator | lovelace | Agent performs Bind, Order, Select at actual boundaries |
 | Megistus | Actor/operator | trismegistus | Agent applies Testgen, bidirectional lowering and six judgments |
