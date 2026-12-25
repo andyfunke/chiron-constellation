@@ -6,8 +6,8 @@
   "authority": null,
   "doctrine_sha256": "967e17242da645b92a32a20bb9780b24042ab4c3fb5219094c217f62777cfd3b",
   "rail_sha256": "ac9f43cbba34c05b99678b57f456003c8912ae2275c15d3a46c63cacdfb4545f",
-  "compendium_sha256": "a4ab3143d50f1eae630e2c751738432e7cbe6472f0e9857d5358a71ba3e7438f",
-  "source_register_sha256": "953e6509d0169aef82afbdd3c85060e2a027dd1dfa19ddb49f32cb0de0f957f2",
+  "compendium_sha256": "f0c2e84f37a051fbb69e72c76f950b8a7230688f35bed8c668eee22b894a0a1d",
+  "source_register_sha256": "eb3224bc809938f660bcebc8ae32c1e60047eec4d5dffb0d3e5da1a5f1a5ea66",
   "bindings": {
     "canary": {
       "module": "canary",
@@ -24,7 +24,7 @@
       "module": "chiron-ledgers",
       "kind": "object",
       "repo": "andyfunke/horus",
-      "commit": "df8dbc858d0327d1b7253b35475182a87af12bc3",
+      "commit": "4fb54e6c9296cc28ba70cd6a9770017acd941581",
       "entry": "references/patrons/chiron-ledgers/PROCEDURE.md",
       "entry_sha256": "e946db74d80d803a556425db8ebb1353f889abadf0476c10b17de96fd7cbb19a",
       "host_binding": null,
@@ -35,9 +35,9 @@
       "module": "horus",
       "kind": "actor",
       "repo": "andyfunke/horus",
-      "commit": "df8dbc858d0327d1b7253b35475182a87af12bc3",
+      "commit": "4fb54e6c9296cc28ba70cd6a9770017acd941581",
       "entry": "references/patrons/horus/PROCEDURE.md",
-      "entry_sha256": "4613d25e21cc31729ced010dbb57ce9150f043efb59c1a674ed85b0ad2a6822d",
+      "entry_sha256": "77ec68cd261d6d301ad1ff01effbf65726dc815c9f868222a7d7398a804e4b4a",
       "host_binding": null,
       "status": "unbound",
       "receipt": null

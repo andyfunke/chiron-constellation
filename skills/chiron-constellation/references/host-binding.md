@@ -33,9 +33,9 @@ A tool set that is not reported, or holds anything beyond shell and files, holds
 
 The transport reads the instruction before emitting an execute frame. That placement witnesses adapter intake only. Observe actual worker reads and product effects independently. The command ends with `{admissions}` or `{held}`. Treat channel loss as uncertain execution and inspect the session before resuming. Resume and reconciliation need the callable binding, dispatch.execute. The file protocol cannot force a stopped cloud agent to wake.
 
-## One agent, one epoch
+## One agent, one epoch, one tier
 
-A frame with `agent` belongs to an epoch's own agent. When `agent.id` is null, start a new agent for that step. Otherwise continue the agent it names, so it keeps what it has already read. Answer with `agent`, its name, in the reply. A step done by anyone else is held; if the agent is lost, start another and give the reason in `agent_lost`.
+A frame with `agent` belongs to the agent that owns that epoch in that `tier`: testgen, featuregen or wiring. No agent works in two of them. When `agent.id` is null, start a new agent for that step. Otherwise continue the agent it names, so it keeps what it has already read. Answer with `agent`, its name, in the reply. A step done by anyone else is held; if the agent is lost, start another and give the reason in `agent_lost`.
 
 In Claude Code, start the agent with the Agent tool and continue it with SendMessage. From a script, start it with `claude -p --session-id UUID` and continue it with `claude -p --resume UUID`, from the same folder, and leave out `--no-session-persistence`. The UUID is then the agent's name.
 

@@ -189,18 +189,20 @@ class Lane(unittest.TestCase):
     def owned(self, run):
         return [r for r in run.state['ledger'] if r.get('epoch')]
 
-    def test_one_agent_owns_one_epoch_from_its_sentences_to_its_code(self):
+    def test_a_different_agent_takes_the_epoch_over_when_its_tests_are_frozen(self):
         run = self.run_it()
         self.assertTrue(run.complete, self.end)
         steps = {}
         for r in self.owned(run):
-            steps.setdefault(r['epoch'], []).append(r['operator'])
-        made = ['hecate.enumerate', 'megistus.testgen', 'megistus.lower_plan', 'megistus.lower_code']
-        self.assertEqual(steps, {'card:a': made, 'card:b': made,
-                                 'ROOT': ['hecate.enumerate', 'megistus.root_integration_testgen']})
-        self.assertEqual({e: a['id'] for e, a in run.state['agents'].items()},
-                         {e: 'agent of ' + e for e in steps})
-        self.assertEqual({r['agent'] for r in self.owned(run)}, {'agent of ' + e for e in steps})
+            steps.setdefault((r['tier'], r['epoch']), []).append(r['operator'])
+        tests, code = ['hecate.enumerate', 'megistus.testgen'], ['megistus.lower_plan', 'megistus.lower_code']
+        self.assertEqual(steps, {
+            ('testgen', 'card:a'): tests, ('testgen', 'card:b'): tests,
+            ('testgen', 'ROOT'): ['hecate.enumerate', 'megistus.root_integration_testgen'],
+            ('featuregen', 'card:a'): code, ('featuregen', 'card:b'): code,
+            ('wiring', 'edge:a-b'): ['horus.wire']})
+        self.assertEqual({k: a['id'] for k, a in run.state['agents'].items()},
+                         {f'{tier}/{epoch}': f'{tier} agent of {epoch}' for tier, epoch in steps})
 
     def test_the_agents_work_at_the_same_time_and_none_waits_for_another_epoch(self):
         self.manifest.update(cards=[f'c{n}' for n in range(40)], crossings=[])
@@ -222,7 +224,8 @@ class Lane(unittest.TestCase):
                 raise RuntimeError('far enough')
         run = self.run_it(change)
         self.assertEqual(built[-1], 'card:c0')
-        self.assertEqual(run.state['swarm'], dict(epochs=41, agents=41, replaced=0, at_once=41))
+        self.assertEqual(run.state['swarm'], dict(
+            epochs=dict(testgen=41, featuregen=40), agents=81, replaced=0, at_once=41))
 
     def genesis(self):
         sys.path.insert(0, PACKAGE + '/references/patrons/legis/scripts')
@@ -306,12 +309,22 @@ class Lane(unittest.TestCase):
             return swap
         run = self.run_it(change({}))
         self.assertFalse(run.complete)
-        self.assertIn('a second agent on card:a', str(self.end))
+        self.assertIn('a second agent on featuregen/card:a', str(self.end))
         self.space += '/again'
         run = self.run_it(change(dict(agent_lost='its context was full')))
         self.assertTrue(run.complete, self.end)
-        self.assertEqual(run.state['agents']['card:a']['lost'],
-                         [dict(id='agent of card:a', why='its context was full')])
+        self.assertEqual(run.state['agents']['featuregen/card:a']['lost'],
+                         [dict(id='featuregen agent of card:a', why='its context was full')])
+
+    def test_the_agent_that_wrote_the_tests_may_not_write_the_code_nor_the_wire(self):
+        for taken, by in ('featuregen', 'testgen'), ('wiring', 'featuregen'):
+            def change(code, f, reply, records, taken=taken, by=by):
+                if f.get('agent', {}).get('tier') == taken and 'b' in f['agent']['epoch'][5:]:
+                    reply['agent'] = by + ' agent of card:b'
+            run = self.run_it(change)
+            self.assertFalse(run.complete)
+            self.assertRegex(str(self.end), f'one agent on two epochs: {by} agent of card:b owns {by}/card:b, not {taken}/')
+            self.space += '/again'
 
     def test_one_agent_on_two_epochs_or_an_unnamed_one_is_refused(self):
         for name, said in ('the same one', 'one agent on two epochs'), (None, 'did not say which agent'):

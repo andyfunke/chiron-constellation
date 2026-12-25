@@ -22,7 +22,7 @@
     },
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "df8dbc858d0327d1b7253b35475182a87af12bc3",
+      "commit": "4fb54e6c9296cc28ba70cd6a9770017acd941581",
       "entry": "references/patrons/chiron-ledgers/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -51,12 +51,12 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "df8dbc858d0327d1b7253b35475182a87af12bc3",
+      "commit": "4fb54e6c9296cc28ba70cd6a9770017acd941581",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
           "path": "references/patrons/horus/PROCEDURE.md",
-          "block": "4613d25e21cc31729ced010dbb57ce9150f043efb59c1a674ed85b0ad2a6822d",
+          "block": "77ec68cd261d6d301ad1ff01effbf65726dc815c9f868222a7d7398a804e4b4a",
           "source": "skills/horus/SKILL.md"
         },
         "constellation-lock.json": {
@@ -81,12 +81,12 @@
         },
         "references/legis.md": {
           "path": "references/patrons/horus/references/legis.md",
-          "block": "ea30938b98d5d43e5481db8147a33d1654e2c9b8dfc6b25bc6f53bfebdaecf92",
+          "block": "86945c9f39611910b23079f1386f290b728aeb72ad1a6eb54c8238167c5f82cd",
           "source": "skills/horus/references/legis.md"
         },
         "references/swarm-delivery.md": {
           "path": "references/patrons/horus/references/swarm-delivery.md",
-          "block": "41b0b70bfdf491e30fd7b65af68e7a87e2df46c65ce5799e604c32fb51b82c34",
+          "block": "493cbaff372bb060c1ff92506e180115072e8a782e0503953cc4464a82b1e222",
           "source": "skills/horus/references/swarm-delivery.md"
         },
         "references/panoptic.md": {
@@ -97,7 +97,7 @@
       },
       "objects": {
         "scripts/legis_host.py": {
-          "sha256": "0c8decba77a6aaac11c1284e0fd5d03692ae1f6d43109f1abb4a07a6ba37f0f3",
+          "sha256": "e8abfe94c35968a35d0c408de9077683e10b0a1601fa551ce684a520cf972d6d",
           "path": "references/patrons/horus/scripts/legis_host.py",
           "source": "skills/horus/scripts/legis_host.py"
         },
@@ -588,223 +588,223 @@
       "module": "chiron-ledgers",
       "source": "utilities/chiron-ledgers/references/schema.md"
     },
-    "4613d25e21cc31729ced010dbb57ce9150f043efb59c1a674ed85b0ad2a6822d": {
+    "77ec68cd261d6d301ad1ff01effbf65726dc815c9f868222a7d7398a804e4b4a": {
       "offset": 11915,
-      "length": 8273,
-      "sha256": "4613d25e21cc31729ced010dbb57ce9150f043efb59c1a674ed85b0ad2a6822d",
+      "length": 8301,
+      "sha256": "77ec68cd261d6d301ad1ff01effbf65726dc815c9f868222a7d7398a804e4b4a",
       "module": "horus",
       "source": "skills/horus/SKILL.md"
     },
     "3b7a4289f5131be026b1f896a57d81fd0fe3b114b7e78f243b0bdcae77d0f652": {
-      "offset": 20423,
+      "offset": 20451,
       "length": 1224,
       "sha256": "3b7a4289f5131be026b1f896a57d81fd0fe3b114b7e78f243b0bdcae77d0f652",
       "module": "horus",
       "source": "skills/horus/constellation-lock.json"
     },
     "e67d4fc514bb2bca696b696f746a5f550d7a0ebd7a6a316ac03d32ef15fdb54e": {
-      "offset": 21862,
+      "offset": 21890,
       "length": 28952,
       "sha256": "e67d4fc514bb2bca696b696f746a5f550d7a0ebd7a6a316ac03d32ef15fdb54e",
       "module": "horus",
       "source": "skills/horus/pin-lock.json"
     },
     "f58c7eaebe7bd13e0b46d7686b257ef0fe25c9b3d80aca6b51b6a3e643b58b28": {
-      "offset": 51061,
+      "offset": 51089,
       "length": 11575,
       "sha256": "f58c7eaebe7bd13e0b46d7686b257ef0fe25c9b3d80aca6b51b6a3e643b58b28",
       "module": "horus",
       "source": "skills/horus/references/agent-execution.md"
     },
     "db8d7d8cb325c7d9cc1517513b820ab7bb632cad228f4dc10760c1cf701eb6e9": {
-      "offset": 62879,
+      "offset": 62907,
       "length": 8675,
       "sha256": "db8d7d8cb325c7d9cc1517513b820ab7bb632cad228f4dc10760c1cf701eb6e9",
       "module": "horus",
       "source": "skills/horus/references/genesis-round.md"
     },
-    "ea30938b98d5d43e5481db8147a33d1654e2c9b8dfc6b25bc6f53bfebdaecf92": {
-      "offset": 71781,
-      "length": 26623,
-      "sha256": "ea30938b98d5d43e5481db8147a33d1654e2c9b8dfc6b25bc6f53bfebdaecf92",
+    "86945c9f39611910b23079f1386f290b728aeb72ad1a6eb54c8238167c5f82cd": {
+      "offset": 71809,
+      "length": 26978,
+      "sha256": "86945c9f39611910b23079f1386f290b728aeb72ad1a6eb54c8238167c5f82cd",
       "module": "horus",
       "source": "skills/horus/references/legis.md"
     },
-    "41b0b70bfdf491e30fd7b65af68e7a87e2df46c65ce5799e604c32fb51b82c34": {
-      "offset": 98649,
-      "length": 5388,
-      "sha256": "41b0b70bfdf491e30fd7b65af68e7a87e2df46c65ce5799e604c32fb51b82c34",
+    "493cbaff372bb060c1ff92506e180115072e8a782e0503953cc4464a82b1e222": {
+      "offset": 99032,
+      "length": 5516,
+      "sha256": "493cbaff372bb060c1ff92506e180115072e8a782e0503953cc4464a82b1e222",
       "module": "horus",
       "source": "skills/horus/references/swarm-delivery.md"
     },
     "977620b978198a52f97e9c0787b0990274603ff245d3f40d584b863b15f2d677": {
-      "offset": 104270,
+      "offset": 104781,
       "length": 4884,
       "sha256": "977620b978198a52f97e9c0787b0990274603ff245d3f40d584b863b15f2d677",
       "module": "horus",
       "source": "skills/horus/references/panoptic.md"
     },
     "3ec40a6eda252beed9461a3ae04ac444e75d704cf412da83d56fc9bbc17a8ef8": {
-      "offset": 109372,
+      "offset": 109883,
       "length": 6132,
       "sha256": "3ec40a6eda252beed9461a3ae04ac444e75d704cf412da83d56fc9bbc17a8ef8",
       "module": "jacquard",
       "source": "skills/jacquard/SKILL.md"
     },
     "69b87997669fd0969314d94634a6b0136d3334e9debcae0d1fe854b0810e9cbc": {
-      "offset": 115715,
+      "offset": 116226,
       "length": 8397,
       "sha256": "69b87997669fd0969314d94634a6b0136d3334e9debcae0d1fe854b0810e9cbc",
       "module": "janus",
       "source": "skills/janus/CONTRACT.md"
     },
     "fef1877d4df93f30503ad1190abd4dc541b312bf2c123a39aff4b1c333fb62c3": {
-      "offset": 124321,
+      "offset": 124832,
       "length": 5611,
       "sha256": "fef1877d4df93f30503ad1190abd4dc541b312bf2c123a39aff4b1c333fb62c3",
       "module": "janus",
       "source": "skills/janus/SKILL.md"
     },
     "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004": {
-      "offset": 130150,
+      "offset": 130661,
       "length": 14104,
       "sha256": "c808d5eb4f09602cd467b3ec901cf32a03d6835b987bf6bce9e33e47d8164004",
       "module": "lovelace",
       "source": "skills/lovelace/SKILL.md"
     },
     "1fffd52a6cc676c0987a8ab6877a1ff456dd920086906f3723e4b740198f6e7c": {
-      "offset": 144466,
+      "offset": 144977,
       "length": 4187,
       "sha256": "1fffd52a6cc676c0987a8ab6877a1ff456dd920086906f3723e4b740198f6e7c",
       "module": "reaper",
       "source": "skills/reaper/SKILL.md"
     },
     "c223bd3afc5d020289c970274848f08c3c11f9595eec74fc2d270378fd248875": {
-      "offset": 148871,
+      "offset": 149382,
       "length": 3363,
       "sha256": "c223bd3afc5d020289c970274848f08c3c11f9595eec74fc2d270378fd248875",
       "module": "supergit",
       "source": "skills/supergit/SKILL.md"
     },
     "0fe30e303094100358e88984aa284363e2f7ea041062ad9c5cde6175fb46f36b": {
-      "offset": 152476,
+      "offset": 152987,
       "length": 23505,
       "sha256": "0fe30e303094100358e88984aa284363e2f7ea041062ad9c5cde6175fb46f36b",
       "module": "supergit",
       "source": "skills/supergit/references/doctrine.md"
     },
     "a6ae920b26ba2d6ffb1e340fad9abc36eaf32d970c96d7679a162dbe1c8e9771": {
-      "offset": 176244,
+      "offset": 176755,
       "length": 33417,
       "sha256": "a6ae920b26ba2d6ffb1e340fad9abc36eaf32d970c96d7679a162dbe1c8e9771",
       "module": "triple-hecate",
       "source": "skills/triple-hecate/assets/cell-catalogue.tsv"
     },
     "b0c53063adada6c06f0bad8237eca75ffab9657922e72290f38f2dc78a59325a": {
-      "offset": 209894,
+      "offset": 210405,
       "length": 16847,
       "sha256": "b0c53063adada6c06f0bad8237eca75ffab9657922e72290f38f2dc78a59325a",
       "module": "triple-hecate",
       "source": "skills/triple-hecate/SKILL.md"
     },
     "7573689e9616e7122e20b7c42400bd8b8089679b778ae30610c0e0b61044e4ac": {
-      "offset": 227014,
+      "offset": 227525,
       "length": 42876,
       "sha256": "7573689e9616e7122e20b7c42400bd8b8089679b778ae30610c0e0b61044e4ac",
       "module": "triple-hecate",
       "source": "skills/triple-hecate/references/legacy/ecta-spec.md"
     },
     "97194d0030b4f6979a9ab232dd199f7ed40931f3dd27d8272481484324215b03": {
-      "offset": 270183,
+      "offset": 270694,
       "length": 14407,
       "sha256": "97194d0030b4f6979a9ab232dd199f7ed40931f3dd27d8272481484324215b03",
       "module": "triple-hecate",
       "source": "skills/triple-hecate/references/legacy/three-tier-doctrine.md"
     },
     "a1a15e4362e44ed2d4ced31c433cfc481c3013c71931a4128b2bb245f9a1c227": {
-      "offset": 284857,
+      "offset": 285368,
       "length": 37336,
       "sha256": "a1a15e4362e44ed2d4ced31c433cfc481c3013c71931a4128b2bb245f9a1c227",
       "module": "triple-hecate",
       "source": "skills/triple-hecate/references/triple_hecate.md"
     },
     "5b2e3b8f5475be08f383a00a5c4d66accadf80287f4ee62561b145346c8cc1fd": {
-      "offset": 322432,
+      "offset": 322943,
       "length": 48,
       "sha256": "5b2e3b8f5475be08f383a00a5c4d66accadf80287f4ee62561b145346c8cc1fd",
       "module": "triple-hecate",
       "source": "skills/triple-hecate/supergit.json"
     },
     "f1626f919d92ce33504ca435a11a0a35c9f2878b30a86d97ac162466eb63759a": {
-      "offset": 322710,
+      "offset": 323221,
       "length": 4646,
       "sha256": "f1626f919d92ce33504ca435a11a0a35c9f2878b30a86d97ac162466eb63759a",
       "module": "trismegistus",
       "source": "skills/trismegistus/SKILL.md"
     },
     "21a6dff026fb79574746d38706ee8e4e018fc96c7f77755fb5f1df4d2dc3890b": {
-      "offset": 327618,
+      "offset": 328129,
       "length": 24476,
       "sha256": "21a6dff026fb79574746d38706ee8e4e018fc96c7f77755fb5f1df4d2dc3890b",
       "module": "trismegistus",
       "source": "skills/trismegistus/references/trismegistus.md"
     },
     "cb4b892339723bed16caab4adac4009117e8d3b2ec00710afad2b97b5d48d31d": {
-      "offset": 352303,
+      "offset": 352814,
       "length": 2445,
       "sha256": "cb4b892339723bed16caab4adac4009117e8d3b2ec00710afad2b97b5d48d31d",
       "module": "legis",
       "source": "skills/legis/SKILL.md"
     },
     "55595fcd881746294f63a8c54744d612477e63ef3c096fe542cfa0a5b531dd7b": {
-      "offset": 354979,
+      "offset": 355490,
       "length": 10028,
       "sha256": "55595fcd881746294f63a8c54744d612477e63ef3c096fe542cfa0a5b531dd7b",
       "module": "legis",
       "source": "skills/legis/references/Legis.json"
     },
     "e9332ea77ff214df96414c85e2880a9c111eb08b964d9bdd25d6abccc7ed9441": {
-      "offset": 365242,
+      "offset": 365753,
       "length": 6472,
       "sha256": "e9332ea77ff214df96414c85e2880a9c111eb08b964d9bdd25d6abccc7ed9441",
       "module": "legis",
       "source": "skills/legis/references/PROCEDURE.md"
     },
     "6aca0363bcfd7b8756fcb57d567206b817a43906ab9b9ddb154987763ca0792a": {
-      "offset": 371951,
+      "offset": 372462,
       "length": 2778,
       "sha256": "6aca0363bcfd7b8756fcb57d567206b817a43906ab9b9ddb154987763ca0792a",
       "module": "legis",
       "source": "skills/legis/references/components.md"
     },
     "d13aa5c7a909852af40b2e49b0c79cbdd4b9fcafec38cbca69bc8167afd8f3f7": {
-      "offset": 374954,
+      "offset": 375465,
       "length": 2325,
       "sha256": "d13aa5c7a909852af40b2e49b0c79cbdd4b9fcafec38cbca69bc8167afd8f3f7",
       "module": "legis",
       "source": "skills/legis/scripts/index.json"
     },
     "409c720e39e7b7b8928e747d67592bfb25359c911082d30255fb32adc94643a4": {
-      "offset": 377502,
+      "offset": 378013,
       "length": 4677,
       "sha256": "409c720e39e7b7b8928e747d67592bfb25359c911082d30255fb32adc94643a4",
       "module": "legis",
       "source": "skills/legis/scripts/README.md"
     },
     "d7ba326e216d671f794936e89a263d3c5503c71dbd2a0c32704cf049d4b69b28": {
-      "offset": 382418,
+      "offset": 382929,
       "length": 36637,
       "sha256": "d7ba326e216d671f794936e89a263d3c5503c71dbd2a0c32704cf049d4b69b28",
       "module": "legis",
       "source": "skills/legis/references/contracts.json"
     },
     "5751b44c7b6ba8d51bd374ce0efa727ecc30dcca0e7ec39ca0fa2a6a186263d9": {
-      "offset": 419270,
+      "offset": 419781,
       "length": 7064,
       "sha256": "5751b44c7b6ba8d51bd374ce0efa727ecc30dcca0e7ec39ca0fa2a6a186263d9",
       "module": "ariadne",
       "source": "skills/ariadne/SKILL.md"
     }
   },
-  "compendium_sha256": "a4ab3143d50f1eae630e2c751738432e7cbe6472f0e9857d5358a71ba3e7438f"
+  "compendium_sha256": "f0c2e84f37a051fbb69e72c76f950b8a7230688f35bed8c668eee22b894a0a1d"
 }
