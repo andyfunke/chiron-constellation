@@ -7,11 +7,11 @@
   "skills": {
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "b229713c8bfe980805759a89860d6cf55f9768ed"
+      "commit": "532addb90bcdbd74068056eafb0724af872561ab"
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "b229713c8bfe980805759a89860d6cf55f9768ed"
+      "commit": "532addb90bcdbd74068056eafb0724af872561ab"
     },
     "jacquard": {
       "repo": "andyfunke/jacquard",
@@ -39,7 +39,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "f44b4b96ab72982d8728658238ff2440463b18ea"
+      "commit": "5d6c3bf47670440eedd56fdbbe1dc4bb512a6c03"
     },
     "ariadne": {
       "repo": "andyfunke/ariadne",

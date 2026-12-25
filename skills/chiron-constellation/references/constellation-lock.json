@@ -3,7 +3,7 @@
   "skills": {
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "b229713c8bfe980805759a89860d6cf55f9768ed",
+      "commit": "532addb90bcdbd74068056eafb0724af872561ab",
       "entry": "references/patrons/chiron-ledgers/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -38,7 +38,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "b229713c8bfe980805759a89860d6cf55f9768ed",
+      "commit": "532addb90bcdbd74068056eafb0724af872561ab",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -51,9 +51,9 @@
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "c39543d54262b37451f74477ef8d6c9e4e21367e1cb02099f5ba4b899a2f2eba",
+          "sha256": "490fa69238d433e05416ba196c28d91a2592bc022e4b9524803c9889fb0c8615",
           "bytes": 27827,
-          "git_blob": "2a7cca539fb7318f123a477a19496d6cac6cd116"
+          "git_blob": "c8b97f87f790a280c429a95d4a4d433d45f6ef8e"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
@@ -490,7 +490,7 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "f44b4b96ab72982d8728658238ff2440463b18ea",
+      "commit": "5d6c3bf47670440eedd56fdbbe1dc4bb512a6c03",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -587,9 +587,9 @@
         "scripts/index.json": {
           "path": "references/patrons/legis/scripts/index.json",
           "repository_path": "skills/legis/scripts/index.json",
-          "sha256": "171e8b522315ba8b6544aeab9fea68697c2cd0e26026881f4d1955ee5d991926",
+          "sha256": "aaedae7e78ab88d40813ca448a6108745c32bfbe5a571b2f47cab5cce9f752c7",
           "bytes": 1994,
-          "git_blob": "1c60a5cb58a6b00a27fe5267b6044f122fa52c4b"
+          "git_blob": "5494eb671add0743a82d48b6c5bcad9ef3a52620"
         },
         "scripts/README.md": {
           "path": "references/patrons/legis/scripts/README.md",
@@ -643,9 +643,9 @@
         "scripts/relock.py": {
           "path": "references/patrons/legis/scripts/relock.py",
           "repository_path": "skills/legis/scripts/relock.py",
-          "sha256": "4272558d03ec03c948d9c0de0801ee7846300020e34115db7ccb29d57379a821",
-          "bytes": 10130,
-          "git_blob": "6c47f737edd8679a8fc6412b05f7708ccd0e9498"
+          "sha256": "c03d83c4c94e095fdeb311d7b38833a9fd9895d6b06546b45ecfb7d6a3d51ffa",
+          "bytes": 10350,
+          "git_blob": "ce231f36a193fd2715c9721227ecba0070c4797d"
         },
         "scripts/tombstone.py": {
           "path": "references/patrons/legis/scripts/tombstone.py",
