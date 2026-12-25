@@ -165,6 +165,69 @@ class Lane(unittest.TestCase):
         back, = [t for c, s, p, t in self.calls if c == 'megistus.testgen' and s == 'card:a' and p == 'execute']
         self.assertTrue(back, 'the second pass still knows what was turned back')
 
+    def owned(self, run):
+        return [r for r in run.state['ledger'] if r.get('epoch')]
+
+    def test_one_agent_owns_one_epoch_from_its_sentences_to_its_code(self):
+        run = self.run_it()
+        self.assertTrue(run.complete, self.end)
+        steps = {}
+        for r in self.owned(run):
+            steps.setdefault(r['epoch'], []).append(r['operator'])
+        made = ['hecate.enumerate', 'megistus.testgen', 'megistus.lower_plan', 'megistus.lower_code']
+        self.assertEqual(steps, {'card:a': made, 'card:b': made,
+                                 'ROOT': ['hecate.enumerate', 'megistus.root_integration_testgen']})
+        self.assertEqual({e: a['id'] for e, a in run.state['agents'].items()},
+                         {e: 'agent of ' + e for e in steps})
+        self.assertEqual({r['agent'] for r in self.owned(run)}, {'agent of ' + e for e in steps})
+
+    def test_the_agents_work_at_the_same_time_and_none_waits_for_another_epoch(self):
+        self.manifest.update(cards=[f'c{n}' for n in range(40)], crossings=[])
+        everyone, slow, built = threading.Barrier(41), threading.Event(), []
+
+        def change(code, f, reply, records):
+            if f['phase'] != 'execute':
+                return
+            if code == 'hecate.enumerate':
+                everyone.wait(20)                      # passes only if all 41 are at work at once
+            if code == 'megistus.testgen' and f['scope'] == 'card:c0':
+                self.assertTrue(slow.wait(60), 'the other epochs waited for c0')
+            if code == 'megistus.lower_code':
+                with self.lock:
+                    built.append(f['scope'])
+                    if len(built) == 39:               # everyone else has code; c0 has no tests yet
+                        slow.set()
+            if code == 'horus.wire' or f.get('job') == 'Wiring':
+                raise RuntimeError('far enough')
+        run = self.run_it(change)
+        self.assertEqual(built[-1], 'card:c0')
+        self.assertEqual(run.state['swarm'], dict(epochs=41, agents=41, replaced=0, at_once=41))
+
+    def test_a_second_agent_on_an_epoch_is_refused_unless_the_first_is_lost(self):
+        def change(why):
+            def swap(code, f, reply, records):
+                if (code, f['scope'], f['phase']) == ('megistus.lower_code', 'card:a', 'execute'):
+                    reply.update(agent='someone new', **why)
+            return swap
+        run = self.run_it(change({}))
+        self.assertFalse(run.complete)
+        self.assertIn('a second agent on card:a', str(self.end))
+        self.space += '/again'
+        run = self.run_it(change(dict(agent_lost='its context was full')))
+        self.assertTrue(run.complete, self.end)
+        self.assertEqual(run.state['agents']['card:a']['lost'],
+                         [dict(id='agent of card:a', why='its context was full')])
+
+    def test_one_agent_on_two_epochs_or_an_unnamed_one_is_refused(self):
+        for name, said in ('the same one', 'one agent on two epochs'), (None, 'did not say which agent'):
+            def change(code, f, reply, records, name=name):
+                if f.get('agent'):
+                    reply['agent'] = name
+            run = self.run_it(change)
+            self.assertFalse(run.complete)
+            self.assertIn(said, str(self.end))
+            self.space += '/again'
+
 
 if __name__ == '__main__':
     unittest.main()

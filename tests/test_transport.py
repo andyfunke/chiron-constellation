@@ -63,6 +63,8 @@ def answer(actor, code, f, records):
             os.write(handle, f['address'].encode())
             os.close(handle)
             r['files'] = [path]
+    if f.get('agent'):           # a host continues the agent it was given, or starts the epoch's own
+        r['agent'] = f['agent']['id'] or 'agent of ' + f['agent']['epoch']
     if f['phase'] == 'select':
         r['decision'] = 'dispatch'
     if f['phase'] == 'execute':

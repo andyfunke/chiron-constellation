@@ -16,7 +16,7 @@ A host with a bidirectional process channel can invoke the following command fro
 python3 -B scripts/dispatch.py PACKAGE MANIFEST.json FRESH_SESSION --stall-seconds 30 --tool-deadline 600
 ```
 
-Every line in both directions is one JSON object with an id. Several requests are open at once, so answer each as it finishes, in any order, repeating its id. The standard is 4, scaling up toward 28 while steps wait; pass `--capacity N` only to state the most your host can run. A host that can take only one request at a time passes `--capacity 1`, or answers a second with `{"id": n, "busy": true}` without starting it; the run settles to one worker and carries on. See Horus's Swarm width rule.
+Every line in both directions is one JSON object with an id. Several requests are open at once, so answer each as it finishes, in any order, repeating its id. Every epoch has a request open from the start; pass `--capacity N` only to state the most your host can run. A host that can take only one request at a time passes `--capacity 1`, or answers a second with `{"id": n, "busy": true}` without starting it; the run settles to one worker and carries on. See Horus's Swarm width rule.
 
 | Chiron writes | You answer |
 |---|---|
@@ -30,6 +30,12 @@ The reply follows the [Horus contract](../../horus/references/legis.md), includi
 A tool set that is not reported, or holds anything beyond shell and files, holds the step. For Claude Code use the worker types in the repository's `.claude/agents/`: `rails-worker` for operators that run something and `rails-worker-files` for the rest.
 
 The transport reads the instruction before emitting an execute frame. That placement witnesses adapter intake only. Observe actual worker reads and product effects independently. The command ends with `{admissions}` or `{held}`. Treat channel loss as uncertain execution and inspect the session before resuming. Resume and reconciliation need the callable binding, dispatch.execute. The file protocol cannot force a stopped cloud agent to wake.
+
+## One agent, one epoch
+
+A frame with `agent` belongs to an epoch's own agent. When `agent.id` is null, start a new agent for that step. Otherwise continue the agent it names, so it keeps what it has already read. Answer with `agent`, its name, in the reply. A step done by anyone else is held; if the agent is lost, start another and give the reason in `agent_lost`.
+
+In Claude Code, start the agent with the Agent tool and continue it with SendMessage. From a script, start it with `claude -p --session-id UUID` and continue it with `claude -p --resume UUID`, from the same folder, and leave out `--no-session-persistence`. The UUID is then the agent's name.
 
 ## Verification
 
