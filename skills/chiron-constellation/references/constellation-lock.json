@@ -3,7 +3,7 @@
   "skills": {
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "f2b639b3a3e7c48a8286f906bef9d6323c298ad5",
+      "commit": "b229713c8bfe980805759a89860d6cf55f9768ed",
       "entry": "references/patrons/chiron-ledgers/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -38,7 +38,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "f2b639b3a3e7c48a8286f906bef9d6323c298ad5",
+      "commit": "b229713c8bfe980805759a89860d6cf55f9768ed",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -86,9 +86,9 @@
         "scripts/legis_host.py": {
           "path": "references/patrons/horus/scripts/legis_host.py",
           "repository_path": "skills/horus/scripts/legis_host.py",
-          "sha256": "e22a92ca7002066fce9bc48c399b47c82ede2c59fc440ced5c48e44d588e0926",
-          "bytes": 164227,
-          "git_blob": "5b924d069a02ed8ba4847246ddc830a63b233f00"
+          "sha256": "494df97c81eba79052e2207f64bac3f910bd8304e1dcfecaa3a40e402f3c3cb4",
+          "bytes": 164260,
+          "git_blob": "49262023423c45cb4ce4c1320ac7cf91e5fa57e2"
         },
         "references/panoptic.md": {
           "path": "references/patrons/horus/references/panoptic.md",

@@ -3,7 +3,7 @@
   "modules": {
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "f2b639b3a3e7c48a8286f906bef9d6323c298ad5",
+      "commit": "b229713c8bfe980805759a89860d6cf55f9768ed",
       "entry": "references/patrons/chiron-ledgers/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -32,7 +32,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "f2b639b3a3e7c48a8286f906bef9d6323c298ad5",
+      "commit": "b229713c8bfe980805759a89860d6cf55f9768ed",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "documents": {
         "PROCEDURE.md": {
@@ -73,7 +73,7 @@
       },
       "objects": {
         "scripts/legis_host.py": {
-          "sha256": "e22a92ca7002066fce9bc48c399b47c82ede2c59fc440ced5c48e44d588e0926",
+          "sha256": "494df97c81eba79052e2207f64bac3f910bd8304e1dcfecaa3a40e402f3c3cb4",
           "path": "references/patrons/horus/scripts/legis_host.py",
           "source": "skills/horus/scripts/legis_host.py"
         },
@@ -727,5 +727,5 @@
       "source": "skills/ariadne/SKILL.md"
     }
   },
-  "compendium_sha256": "504d3d5af54c2336724cb63b692c1303653551c2813e7cd2e49163116cedfdb4"
+  "compendium_sha256": "72fc2965ee998706c9582ccd4ac1866782f2f547dc5c33a509159d6f816d9a64"
 }
