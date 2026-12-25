@@ -5,10 +5,6 @@
   "supervisor": "horus",
   "note": "The source register is authoritative.",
   "skills": {
-    "canary": {
-      "repo": "andyfunke/canary",
-      "commit": "a501d98dadf9655c76909452344c0fb2324b8d5f"
-    },
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
       "commit": "4fb54e6c9296cc28ba70cd6a9770017acd941581"
@@ -28,10 +24,6 @@
     "lovelace": {
       "repo": "andyfunke/lovelace",
       "commit": "d4969169c5fc6113706b7add98289396d0b42083"
-    },
-    "reaper": {
-      "repo": "andyfunke/reaper",
-      "commit": "95832e208f9462b1a0853a1596c98b04684850a7"
     },
     "supergit": {
       "repo": "andyfunke/supergit",

@@ -33,9 +33,7 @@
     "epoch",
     "root",
     "frame",
-    "actual_read",
     "settled_cut",
-    "read_receipts",
     "current_evidence",
     "rivals",
     "repair_grant",
@@ -116,7 +114,7 @@
         "defect"
       ],
       "acceptance": "Testgen only. From this entry's specification slice, one tree whose leaves are sentences: what is given, what happens and what is seen, each naming its specification line; a cut branch is marked cut. A sentence that was turned back is mended once. No reduction, convergence, judgment or repeat.",
-      "failure": "reaper or defer"
+      "failure": "ariadne or defer"
     },
     {
       "id": "megistus.testgen",
@@ -134,7 +132,7 @@
         "convergence_frame"
       ],
       "acceptance": "One executable test for each sentence, with the sentence's number in its name and its values written out, before code exists. No made-up answer and no second file. Mend once what the born filters turn back. Retain the exact sentence, test and writer identities for the release check.",
-      "failure": "reaper or defer"
+      "failure": "ariadne or defer"
     },
     {
       "id": "horus.born",
@@ -171,7 +169,7 @@
         "convergence_frame"
       ],
       "acceptance": "Consume actual source and frozen tests; qualify the plan crossing in both directions.",
-      "failure": "reaper or defer"
+      "failure": "ariadne or defer"
     },
     {
       "id": "megistus.code",
@@ -190,7 +188,7 @@
         "convergence_frame"
       ],
       "acceptance": "Consume exact source, tests and plan and generate actual source artifact; qualify the crossing.",
-      "failure": "reaper or defer"
+      "failure": "ariadne or defer"
     },
     {
       "id": "horus.epoch_join",
@@ -210,7 +208,7 @@
         "rivals"
       ],
       "acceptance": "Join accepted local files and any required current child revisions, preserve tests and exact paths; detect conflicts.",
-      "failure": "janus or reaper or defer"
+      "failure": "janus or ariadne or defer"
     },
     {
       "id": "horus.epoch_qualify",
@@ -229,53 +227,7 @@
         "epoch_delivery"
       ],
       "acceptance": "Execute actual applicable compiler, frozen behavioral tests and independent recipient checks, then commit exact qualified epoch artifact. Return integration-ready epoch delivery envelope with exact artifact manifest, tests, branch commit/tree, provides/requires ports, concrete symbols, required bindings, controls, invocation receipts and disposition.",
-      "failure": "reaper or defer"
-    },
-    {
-      "id": "canary.expected",
-      "actor": "canary",
-      "procedure": "Interpolate expected placements before dispatch",
-      "entry": "references/patrons/canary/PROCEDURE.md",
-      "inputs": [
-        "authority",
-        "frame"
-      ],
-      "outputs": [
-        "placement_roster"
-      ],
-      "acceptance": "Derive expected graph and actual node-consumption placements independently; register current revision, guard, reader and multiplicity.",
-      "failure": "reaper or defer affected placement"
-    },
-    {
-      "id": "canary.actual",
-      "actor": "canary",
-      "procedure": "Observe actual consumption boundary",
-      "entry": "references/patrons/canary/PROCEDURE.md",
-      "inputs": [
-        "placement_roster",
-        "actual_read"
-      ],
-      "outputs": [
-        "read_receipt"
-      ],
-      "acceptance": "Capture exact value/effect, actor, recipient, site, attempt, ordinal, fence and raw receipt; preserve missing or transport-only observations.",
-      "failure": "reaper if discrepant"
-    },
-    {
-      "id": "canary.settle",
-      "actor": "canary",
-      "procedure": "Reconcile complete expected and observed cut",
-      "entry": "references/patrons/canary/PROCEDURE.md",
-      "inputs": [
-        "placement_roster",
-        "settled_cut",
-        "read_receipts"
-      ],
-      "outputs": [
-        "matrix"
-      ],
-      "acceptance": "Preserve actual recipient qualifications, discrepancies, unknowns, omissions, stale reads, passing controls and denominators.",
-      "failure": "reaper"
+      "failure": "ariadne or defer"
     },
     {
       "id": "ada.checkpoint",
@@ -290,7 +242,7 @@
         "continuation_decision"
       ],
       "acceptance": "Cast Parallax and issue an Ada receipt for the disposition. Apply pinned imminent and epochal predictions, preserve live leases, choose one eligible return or substantiated silent disposition.",
-      "failure": "defer or reaper"
+      "failure": "defer or ariadne"
     },
     {
       "id": "janus.compare",
@@ -310,13 +262,12 @@
       "failure": "defer if unresolved"
     },
     {
-      "id": "reaper.inquire",
-      "actor": "reaper",
-      "procedure": "Register, instrument, qualify, accumulate, reconcile, localize, transpose, contrast, explain, separate and recur",
-      "entry": "references/patrons/reaper/PROCEDURE.md",
+      "id": "ariadne.audit",
+      "actor": "ariadne",
+      "procedure": "Rule from the receipts on what broke first and which epoch owns it",
+      "entry": "references/patrons/ariadne/PROCEDURE.md",
       "inputs": [
         "authority",
-        "matrix",
         "settled_cut",
         "current_evidence"
       ],
@@ -325,7 +276,7 @@
         "unresolved",
         "rivals"
       ],
-      "acceptance": "Consume entire reached defect and contrary-success population; derive bounded causal hypothesis, actual distinguishing test and responsible source node; no self-granted repair.",
+      "acceptance": "Consume the entire reached defect and contrary-success population; name the earliest supported divergence, its cause and the responsible source node. She reads and repairs nothing; Horus grants the repair.",
       "failure": "defer if finding not independently supported"
     },
     {
@@ -344,7 +295,7 @@
         "defect"
       ],
       "acceptance": "Apply pinned relevant God procedures, preserve source promise and original branch; commit independently qualified correction to responsible epoch exactly.",
-      "failure": "defer or reaper on materially changed evidence"
+      "failure": "defer or ariadne on materially changed evidence"
     },
     {
       "id": "horus.reopen",
@@ -412,7 +363,7 @@
         "defect"
       ],
       "acceptance": "Consume the exact qualified wired artifact, complete actual wire matrix, accepted epoch commits and frozen root tests. Independently verify the assembled root's actual required product and recipient behavior and accepted literal. Do not accept a root merely from locally qualified branches.",
-      "failure": "reaper or defer"
+      "failure": "ariadne or defer"
     },
     {
       "id": "horus.reduce",
@@ -516,7 +467,7 @@
         "rivals"
       ],
       "acceptance": "Independently derive every required producer, recipient, actual port schema, guards, multiplicity, lifecycle and return binding from the literal spec; freeze common contracts before dependent construction.",
-      "failure": "reaper, janus or defer"
+      "failure": "ariadne, janus or defer"
     },
     {
       "id": "megistus.root_integration_testgen",
@@ -534,7 +485,7 @@
         "convergence_frame"
       ],
       "acceptance": "One executable test for each sentence of the root suite, for required source edges, wrong/missing/stale/duplicate receivers and lawful controls, before generating integration wiring. Other eligible source epochs continue. Retain the exact sentence, test and writer identities for the release check.",
-      "failure": "reaper or defer"
+      "failure": "ariadne or defer"
     },
     {
       "id": "horus.swarm_dispatch",
@@ -571,7 +522,7 @@
         "rivals"
       ],
       "acceptance": "Receive exact current qualified artifact/test/branch commitments and concrete provided/required ports for every independently required epoch; preserve missing and blocked slots. Final delivery set qualifies only when the required coverage is satisfied.",
-      "failure": "reaper, janus or defer affected joins"
+      "failure": "ariadne, janus or defer affected joins"
     },
     {
       "id": "horus.wire",
@@ -594,7 +545,7 @@
         "rivals"
       ],
       "acceptance": "Compose exact current accepted branch commits in integration-owned scope; connect actual producer exports to recipient implementations, imports, entrypoints, registrations, event subscriptions, lifecycle, callbacks and return routes. Record each expected binding and actual concrete symbols/source spans/commit pins. Detect collisions and return defective constituent interfaces to their owners.",
-      "failure": "janus for ownership/rivals, reaper for defective edges, defer if a required delivery is missing"
+      "failure": "janus for ownership/rivals, ariadne for defective edges, defer if a required delivery is missing"
     },
     {
       "id": "megistus.wire_gate",
@@ -616,8 +567,8 @@
         "defect",
         "convergence_frame"
       ],
-      "acceptance": "Execute frozen integration controls on the actual composed artifact, compiler/native and lawful/adverse recipient checks. Canary observes actual producer-to-recipient effects, and qualify all required wiring edges with current G1-G6 and exact accepted commit lineage. Retain observed matrix and open residuals.",
-      "failure": "reaper or defer"
+      "acceptance": "Execute frozen integration controls on the actual composed artifact, compiler/native and lawful/adverse recipient checks. Keep receipts of actual producer-to-recipient effects, and qualify all required wiring edges with current G1-G6 and exact accepted commit lineage. Retain observed matrix and open residuals.",
+      "failure": "ariadne or defer"
     },
     {
       "id": "horus.intervene",
@@ -759,39 +710,7 @@
       "scope": "parent_root"
     },
     {
-      "from": "canary.expected",
-      "emit": "placement_roster",
-      "to": "canary.actual",
-      "consume": "placement_roster",
-      "guard": "actual_read",
-      "scope": "same_occurrence"
-    },
-    {
-      "from": "canary.expected",
-      "emit": "placement_roster",
-      "to": "canary.settle",
-      "consume": "placement_roster",
-      "guard": "settled_cut",
-      "scope": "same_cut"
-    },
-    {
-      "from": "canary.actual",
-      "emit": "read_receipt",
-      "to": "canary.settle",
-      "consume": "read_receipts",
-      "guard": "settled_cut",
-      "scope": "same_cut"
-    },
-    {
-      "from": "canary.settle",
-      "emit": "matrix",
-      "to": "reaper.inquire",
-      "consume": "matrix",
-      "guard": "material_defect_or_gap",
-      "scope": "same_cut"
-    },
-    {
-      "from": "reaper.inquire",
+      "from": "ariadne.audit",
       "emit": "finding",
       "to": "horus.flash",
       "consume": "finding",
@@ -921,15 +840,7 @@
     {
       "from": "horus.settle",
       "emit": "settled_cut",
-      "to": "canary.settle",
-      "consume": "settled_cut",
-      "guard": "settled_cut",
-      "scope": "same_cut"
-    },
-    {
-      "from": "horus.settle",
-      "emit": "settled_cut",
-      "to": "reaper.inquire",
+      "to": "ariadne.audit",
       "consume": "settled_cut",
       "guard": "material_defect_or_gap",
       "scope": "same_cut"
@@ -937,7 +848,7 @@
     {
       "from": "horus.settle",
       "emit": "current_evidence",
-      "to": "reaper.inquire",
+      "to": "ariadne.audit",
       "consume": "current_evidence",
       "guard": "material_defect_or_gap",
       "scope": "same_cut"
@@ -975,7 +886,7 @@
       "scope": "affected_occurrence"
     },
     {
-      "from": "reaper.inquire",
+      "from": "ariadne.audit",
       "emit": "rivals",
       "to": "janus.compare",
       "consume": "rivals",
@@ -993,7 +904,7 @@
     {
       "from": "janus.compare",
       "emit": "rival_ruling",
-      "to": "reaper.inquire",
+      "to": "ariadne.audit",
       "consume": "current_evidence",
       "guard": "changed_diagnostic_evidence",
       "scope": "same_cut"
@@ -1483,9 +1394,8 @@
     "required_child": "A recursively admitted child is required by this parent's join.",
     "current_composition": "Current exact candidate bytes and qualified child/own tests compose.",
     "all_required_children": "Every applicable child qualified, exact accepted commits and no material join conflict.",
-    "actual_read": "A real consumer reads a registered expected or unexpected site.",
     "settled_cut": "Reached operations have settled or an evidenced hold, with no eligible uncollected work at that cut.",
-    "material_defect_or_gap": "The matrix or independently inspected suite contains discrepancy, unknown, or contrary success requiring causal diagnosis.",
+    "material_defect_or_gap": "The receipts or independently inspected suite contain a discrepancy, a missing read, an unknown, or a contrary success requiring causal diagnosis.",
     "qualified_cause_and_repair_grant": "Independent distinguishing evidence supports a responsible node and correction is granted.",
     "qualified_changed_premise": "Exact correction qualified; source authority unchanged unless separately amended.",
     "matched_return": "Current authorized saved caller and changed evidence reconcile.",
@@ -1525,34 +1435,26 @@
       "event": "before every actual operation",
       "nodes": [
         "supergit.capture",
-        "canary.expected",
         "ada.checkpoint",
         "chiron-ledgers.record"
       ],
-      "effect": "Persist exact current frame and expected independent observations; Ada binds/chooses the next eligible lawful move. Hooks do not recur on their own internal operations; their externally consumed returns remain observable.",
+      "effect": "Persist exact current frame and expected readers; Ada binds/chooses the next eligible lawful move. Hooks do not recur on their own internal operations; their externally consumed returns remain observable.",
       "excludes": [
         "supergit.capture",
         "chiron-ledgers.record",
-        "canary.expected",
-        "canary.actual",
-        "canary.settle",
         "ada.checkpoint"
       ]
     },
     {
       "event": "actual_read",
       "nodes": [
-        "canary.actual",
         "supergit.capture",
         "chiron-ledgers.record"
       ],
       "effect": "Observe actual receipt; preserve raw evidence; never promote transport alone.",
       "excludes": [
         "supergit.capture",
-        "chiron-ledgers.record",
-        "canary.actual",
-        "canary.expected",
-        "canary.settle"
+        "chiron-ledgers.record"
       ]
     },
     {
@@ -1572,10 +1474,9 @@
     {
       "event": "settled_cut",
       "nodes": [
-        "canary.settle",
-        "reaper.inquire"
+        "ariadne.audit"
       ],
-      "guard": "Reaper fires if material_defect_or_gap; record exclusion witness when no applicable investigation is due.",
+      "guard": "Ariadne rules if material_defect_or_gap; record exclusion witness when no applicable investigation is due.",
       "effect": "Diagnose accumulated population, not only the most recent defect."
     },
     {
@@ -1611,7 +1512,6 @@
       "event": "actual swarm epoch delivery",
       "nodes": [
         "horus.swarm_collect",
-        "canary.actual",
         "supergit.capture"
       ],
       "effect": "Reconcile delivery envelope and exact current qualified commits; actual receipt consumption."
@@ -1619,8 +1519,6 @@
     {
       "event": "actual wiring edge at integration",
       "nodes": [
-        "canary.expected",
-        "canary.actual",
         "supergit.capture"
       ],
       "effect": "Independently enumerate expected edges before wiring and observe real runtime recipient crossing."
@@ -1650,7 +1548,7 @@
     "on": "every admitted unsettled occurrence",
     "select": "ordered ready work with qualified inputs, valid guard and available authority; scope to each epoch",
     "consume": "exact receipt by revision and named reader, once per occurrence",
-    "defect_route": "settled_cut -> canary.settle -> reaper.inquire -> qualified and granted flash -> horus.reopen -> horus.resume -> smallest affected node",
+    "defect_route": "settled_cut -> ariadne.audit -> qualified and granted flash -> horus.reopen -> horus.resume -> smallest affected node",
     "stop": "qualified requested endpoint, or evidenced bounded terminal hold with recoverable outputs",
     "authority": "No script, auto trigger, or separate interpreter required. The acting Horus agent executes actual invocation and records each transition."
   },
@@ -1839,33 +1737,8 @@
       "scope": "occurrence",
       "cardinality": "one"
     },
-    "placement_roster": {
-      "type": "ExpectedObservationRoster",
-      "scope": "cut",
-      "cardinality": "one"
-    },
-    "actual_read": {
-      "type": "ActualConsumption",
-      "scope": "occurrence",
-      "cardinality": "one"
-    },
-    "read_receipt": {
-      "type": "CanaryReceipt",
-      "scope": "occurrence",
-      "cardinality": "one"
-    },
-    "read_receipts": {
-      "type": "CanaryReceipt",
-      "scope": "cut",
-      "cardinality": "collection"
-    },
     "settled_cut": {
       "type": "SettledPopulation",
-      "scope": "cut",
-      "cardinality": "one"
-    },
-    "matrix": {
-      "type": "CanaryMatrix",
       "scope": "cut",
       "cardinality": "one"
     },
@@ -2135,7 +2008,7 @@
       "observe",
       "jacquard",
       "janus",
-      "reaper",
+      "ariadne",
       "repair"
     ],
     "receipt": "recovery_effect"

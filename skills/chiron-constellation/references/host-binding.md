@@ -51,7 +51,7 @@ CHIRON_PACKAGE=/path/to/package python3 -B -m unittest discover -s tests -p test
 
 Read [Testgen](../../horus/references/legis.md#testgen). The execute frame of the English suite's writer carries `spec_lines`, the names a sentence may cite. The frame of either test writer carries `sentences`; put each sentence's number in the name of its test. On a second pass both carry `turned_back`: hand it to the worker whole. Horus reads born red and born green itself, so no request goes out for `horus.born`.
 
-The gate record's path is `born[scope].path` in the session's CanaryBox.json, and `frame.born` lists them by feature at the central report. The proof is at `born[scope].archimedes`. Inspect its sentences, cuts, writer, record digest and Parallax decision. An observer of this join cannot certify product behavior.
+The gate record's path is `born[scope].path` in the session's run.json, and `frame.born` lists them by feature at the central report. The proof is at `born[scope].archimedes`. Inspect its sentences, cuts, writer, record digest and Parallax decision. An observer of this join cannot certify product behavior.
 
 The transport test exercises both parallel and single-worker hosts, including an independent negative control for silence.
 

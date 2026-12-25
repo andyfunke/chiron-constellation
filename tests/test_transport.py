@@ -78,11 +78,9 @@ def answer(actor, code, f, records):
             r['independent_witness'] = record('witness', who='examiner')
         if code == 'horus.deliver':
             r['recipient_effect'] = record('effect', who='recipient')
-    if code == 'canary.actual':
+    if code == 'reader.execute':
         r.update(reader=f['scope'][7:], receipt='fixture')
-    if code == 'canary.settle':
-        r.update(matrix='fixture', clear=True)
-    if code == 'reaper.inquire':
+    if code == 'ariadne.audit':
         r.update(findings=[], no_material_defect=True)
     if code == 'horus.run_suite':
         r.update(suite=f['suite']['sha256'], actor='runner',
@@ -220,7 +218,7 @@ class Transport(unittest.TestCase):
             host.stderr.close()
             seen['records'] = len(list((session/'records').glob('*'))) if (session/'records').exists() else 0
             if host.returncode == 0:
-                state = json.loads((session/'CanaryBox.json').read_bytes())
+                state = json.loads((session/'run.json').read_bytes())
                 if spell:
                     self.assertIn(seen['advice'], [row.get('parallax') for row in state['ledger']])
                     receipts = [json.loads((session/'refs'/row['ada_receipt']['sha256']).read_bytes())

@@ -100,8 +100,9 @@ class Installed(unittest.TestCase):
             run.run()
         self.assertFalse(pending)
         self.assertEqual(calls[:2],[('chiron.install','execute'),('ada.checkpoint','review')])
-        # Unread: horus.admit, and the settle position that now closes each of the six jobs.
-        self.assertEqual(sorted(row['matched_count'] for row in run.canary.matrix()),[0]*7+[1])
+        # Only the installation was read: horus.admit has no recipient, and nothing follows it.
+        self.assertEqual([(r['operator'],r['phase']) for r in run.state['ledger']],
+                         [('chiron.install','execute'),('ada.checkpoint','review')])
         self.assertFalse(run.complete)
 
     def test_mirror(self):

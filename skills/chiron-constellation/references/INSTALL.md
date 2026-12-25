@@ -29,7 +29,7 @@ Index the starting byte position and length of each document block, exact source
 
 ## 2. Instantiate distinct bindings
 
-Instantiate [the universe template](universe-template.json) into the working environment. Its twelve separate bindings start unbound; fill their actual host actor or object bindings, readiness and installation receipts after checking the selected source revision and entry. The template is a schema and initial state, not evidence that installation has occurred.
+Instantiate [the universe template](universe-template.json) into the working environment. Its ten separate bindings start unbound; fill their actual host actor or object bindings, readiness and installation receipts after checking the selected source revision and entry. The template is a schema and initial state, not evidence that installation has occurred.
 
 | Component | Kind | Entry identity | Actual binding |
 |---|---|---|---|
@@ -41,15 +41,13 @@ Instantiate [the universe template](universe-template.json) into the working env
 | Ada Lovelace | Actor/operator | lovelace | Agent performs Bind, Order, Select at actual boundaries |
 | Megistus | Actor/operator | trismegistus | Agent applies Testgen, bidirectional lowering and six judgments |
 | Janus | Actor/operator | janus | Agent compares genuinely material alternatives |
-| Canary | Actor/observer | canary | Actual expected-placement and recipient-read observations |
-| Reaper | Actor/investigator | reaper | Agent consumes the full settled cut and returns causal findings |
-| Ariadne | Actor/auditor | ariadne | Called on a stop, not in the compiled order: rules from witnesses, repairs nothing |
+| Ariadne | Actor/auditor | ariadne | Names the owner of a fault at every cut, in Healing and on a stop: rules from witnesses, repairs nothing |
 | Supergit | Object | supergit | Host-backed identity, revision, raw evidence and correspondence operations |
 | Chiron ledgers | Object utility | chiron-ledgers | Host-backed event, telemetry and metatelemetry records |
 
 An actor may execute within the current agent, an isolated delegated agent or another authorized intelligence, according to the required independence and actual host capabilities. Record the selected actor and callable procedure at each occurrence. A binding establishes a role and available procedure; distinct agents and concurrency receive credit when they actually occur.
 
-Initialize durable storage in the current authorized workspace, defaulting to `.chiron/` when accessible. Save the active universe, compendium/index, exact source manifest, bindings and Pantheon rail alongside the Supergit registry, Canary matrix and tracking ledgers. Record installation provenance, selected procedures, scope and any availability gaps. If a backend exposes no filesystem, use an authorized durable file or artifact facility and record actual persistence and replay limits.
+Initialize durable storage in the current authorized workspace, defaulting to `.chiron/` when accessible. Save the active universe, compendium/index, exact source manifest, bindings and Pantheon rail alongside the Supergit registry, receipts and tracking ledgers. Record installation provenance, selected procedures, scope and any availability gaps. If a backend exposes no filesystem, use an authorized durable file or artifact facility and record actual persistence and replay limits.
 
 ## 3. Bind instruction order and routing contracts
 
