@@ -14,7 +14,7 @@ import test_testgen_lane as lane
 from test_testgen_lane import PACKAGE, SENTENCE, SPEC, Lane
 
 SCRIPTS = PACKAGE + '/references/patrons/legis/scripts'
-sys.path.insert(0, SCRIPTS)
+sys.path[:0] = [SCRIPTS, PACKAGE + '/references/patrons/testgen']
 import mechanical
 import report
 import slices
@@ -187,7 +187,7 @@ class Rows(Lane):
         lane.bind, lane.answer = bound, lambda who, code, f, records: said(
             who, code, dict(f, sentences=[dict(number='P01')]) if f.get('tool') else f, records)
         try:
-            run = self.run_it(self.change, **more)
+            run = self.run_it(self.change, **{'engines': [], **more})        # the engines have tests of their own
             self.end = f"{self.end}\n{json.dumps(run.state.get('notes'), indent=1)}"
             return run
         finally:

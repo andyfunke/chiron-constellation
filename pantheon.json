@@ -11,7 +11,7 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "b798b1dd52df74d329104b1d1e6c0beb5b0b1abb"
+      "commit": "2f8755ab23eb9632dd9a9547d660079e737012cc"
     },
     "jacquard": {
       "repo": "andyfunke/jacquard",
@@ -39,11 +39,27 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "f20f84f4aa2c5a1b0bf3b772d72da51813bbc6e9"
+      "commit": "521293b8323907ac6a57470984561ccf6411cf9c"
     },
     "ariadne": {
       "repo": "andyfunke/ariadne",
       "commit": "ad40d38b42b8ae39a46184f4de95683c71ef2762"
+    },
+    "archimedes": {
+      "repo": "andyfunke/archimedes",
+      "commit": "678a90a7b8774a9c56cc4d1f026b7c4f69f78919"
+    },
+    "testgen": {
+      "repo": "andyfunke/testgen",
+      "commit": "4fc3dd4974e0292bd7d015bd44fdc545569ab418"
+    },
+    "codegen": {
+      "repo": "andyfunke/codegen",
+      "commit": "0781f54c02a9a1fa36d65cc1327aea4e6db229a5"
+    },
+    "oraclecompiler": {
+      "repo": "andyfunke/oracle-compiler",
+      "commit": "3052c17a93e015ebda8159e620239a1fdfa383f6"
     }
   }
 }

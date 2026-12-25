@@ -38,6 +38,8 @@ R02 • Count • all epochs. Count from one.
 '''
 ACTORS = {op['recipient'] for op in BOOK['operators'].values()} | {'lovelace'}
 
+BATTERY = []             # what the false battery said, once for the whole file
+
 
 class Lane(unittest.TestCase):
     def setUp(self):
@@ -69,8 +71,10 @@ class Lane(unittest.TestCase):
         run = bind(PACKAGE, self.manifest, self.space, dict.fromkeys(ACTORS, receive), record=record,
                    tools=lambda actor, op: ['Read', 'Write', 'Edit'] + (['Bash'] if op in SHELL else []),
                    reconcile=lambda ticket, row: True, **(dict(resume=True) if resume else {}),
-                   settings=settings)
+                   settings={'engines': [], **settings})
         self.run = run
+        battery = run.qualify_release.__globals__['FALSE_BATTERY']
+        real, battery.run = battery.run, lambda: BATTERY[0] if BATTERY else BATTERY.append(real()) or BATTERY[0]
         try:
             self.end = run.resume() if resume else run.run()
         except Exception as error:
