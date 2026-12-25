@@ -13,19 +13,19 @@ Follow the [Horus contract](../../horus/references/legis.md). For each select an
 A host with a bidirectional process channel can invoke the following command from the Chiron skill directory.
 
 ```sh
-python3 -B scripts/dispatch.py PACKAGE MANIFEST.json FRESH_SESSION --stall-seconds 30 --tool-deadline 600
+python3 -B scripts/dispatch.py PACKAGE MANIFEST.json FRESH_SESSION
 ```
 
 Before that command, fill the run's AST from the specification, once, with Legis: `python3 -B references/patrons/legis/scripts/slices.py admit SPEC.md FRESH_SESSION/ast NAMESPACE`, with `SUPERGIT` naming Supergit's `hashing.py`. It calls no model. Every epoch and handoff then has its node and key before any worker starts, and each frame's `slice` names its own.
 
-Every line in both directions is one JSON object with an id. Several requests are open at once, so answer each as it finishes, in any order, repeating its id. Every epoch has a request open from the start; pass `--capacity N` only to state the most your host can run. A host that can take only one request at a time passes `--capacity 1`, or answers a second with `{"id": n, "busy": true}` without starting it; the run settles to one worker and carries on. See Horus's Swarm width rule.
+Every line in both directions is one JSON object with an id. Several requests are open at once, so answer each as it finishes, in any order, repeating its id. The queue opens as many jobs as the swarm has agents; pass `--capacity N` only to state the most your host can hold. A host that can take only one request at a time passes `--capacity 1`, or answers a second with `{"id": n, "busy": true}` without starting it; the run settles to one worker and carries on.
 
 | Chiron writes | You answer |
 |---|---|
 | `{id, tools_for, code}` | `{id, tools: [names]}` for the worker you will start for this actor and code |
 | `{id, actor, code, frame}` | `{id, reply: {...}, records: {name: body}}` |
 
-While a worker generates, write `{id, activity: "token"}`; while it runs a tool or test, `{id, activity: "tool"}`. Silence for stall-seconds marks a stall and holds that lane; a late answer is ignored. On a provider limit answer `{id, limit: {retry_after: seconds, sent: false}}`, with sent false only if nothing was sent.
+While a worker generates, write `{id, activity: "token"}`; while it runs a tool or test, `{id, activity: "tool"}`. A host that sees its worker end says so with `agent_lost` in the reply. A host that cannot see it starts the line with --stall-seconds N: that much silence then means the worker is gone and holds the lane; a late answer is ignored. Unset, nothing is timed. On a provider limit answer `{id, limit: {retry_after: seconds, sent: false}}`, with sent false only if nothing was sent.
 
 The reply follows the [Horus contract](../../horus/references/legis.md), including "Configure a host", which covers the tool allow-list, record bodies and the suite runner. Send each record body under `records` with the reply that names it. Chiron stores it once in FRESH_SESSION/records. A frame's references are the files in frame.reference_store, named by sha256. Keep workers from writing anywhere under the session folder; this transport cannot enforce that.
 
@@ -33,11 +33,15 @@ A tool set that is not reported, or holds anything beyond shell and files, holds
 
 The transport reads the instruction before emitting an execute frame. That placement witnesses adapter intake only. Observe actual worker reads and product effects independently. The command ends with `{admissions}` or `{held}`. Treat channel loss as uncertain execution and inspect the session before resuming. Resume and reconciliation need the callable binding, dispatch.execute. The file protocol cannot force a stopped cloud agent to wake.
 
-## One agent, one epoch, one tier
+## The queue and its agents
 
-A frame with `agent` belongs to the agent that owns that epoch in that `tier`: testgen, featuregen or wiring. No agent works in two of them. When `agent.id` is null, start a new agent for that step. Otherwise continue the agent it names, so it keeps what it has already read. Answer with `agent`, its name, in the reply. A step done by anyone else is held; if the agent is lost, start another and give the reason in `agent_lost`.
+A frame with `agent` belongs to an agent of the fleet: `{id, tier, epoch, job, turn, fresh, effort}`. Horus names the agents and says which one takes which job; no agent gets a job that touches an epoch it worked on before, so nobody checks their own work. Answer with that name as `agent` in the reply; a step done by anyone else is held. When `fresh` is true the job is new to this agent, so its context must hold nothing of the last one. When it is false, the agent goes on with the job it has. If the agent was lost, start another, let it take the step over and give the reason in `agent_lost`.
 
-In Claude Code, start the agent with the Agent tool and continue it with SendMessage. From a script, start it with `claude -p --session-id UUID` and continue it with `claude -p --resume UUID`, from the same folder, and leave out `--no-session-persistence`. The UUID is then the agent's name.
+A process of `claude -p --input-format stream-json --output-format stream-json` can do this: `/clear` empties its context, `/effort LEVEL` sets the effort, and an opening shared by all agents stays in the provider's cache when tools, folder and system prompt are the same. In Claude Code, start a new agent for each fresh job and continue it with SendMessage.
+
+## Cutoff
+
+No job has a limit of its own. A Python host gets `frame["overflow"]`: call it with the tokens written since the last finished piece (a test, a function), and stop the agent when it returns true. It does that only when the job has written more in one stretch than any finished job of its tier in this run. Reply with `overflow: true`, the files as they are, and `pieces`, how many finished pieces are on disk. They stay; what is missing goes back into the queue.
 
 ## Verification
 

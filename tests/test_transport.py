@@ -17,7 +17,7 @@ SCRATCH = tempfile.mkdtemp()
 PACKAGE = Path(os.environ['CHIRON_PACKAGE'])
 BOOK = json.loads((PACKAGE/'references/patrons/legis/references/Legis.json').read_bytes())
 SHELL = ('chiron.install', 'megistus.code', 'megistus.lower_code', 'megistus.trace_wire',
-         'horus.run_suite', 'reader.execute', 'horus.epoch_qualify', 'horus.wire', 'horus.root_join',
+         'horus.run_suite', 'horus.epoch_qualify', 'horus.wire', 'horus.root_join',
          'horus.flash', 'horus.deliver', 'horus.reproduce', 'examiner.independent')
 
 
@@ -63,8 +63,8 @@ def answer(actor, code, f, records):
             os.write(handle, f['address'].encode())
             os.close(handle)
             r['files'] = [path]
-    if f.get('agent'):           # a host continues the agent it was given, or starts the epoch's own
-        r['agent'] = f['agent']['id'] or '{tier} agent of {epoch}'.format(**f['agent'])
+    if f.get('agent'):           # the host runs the step with the agent the queue gave
+        r['agent'] = f['agent']['id']
     if f['phase'] == 'select':
         r['decision'] = 'dispatch'
     if f['phase'] == 'execute':
@@ -78,8 +78,6 @@ def answer(actor, code, f, records):
             r['independent_witness'] = record('witness', who='examiner')
         if code == 'horus.deliver':
             r['recipient_effect'] = record('effect', who='recipient')
-    if code == 'reader.execute':
-        r.update(reader=f['scope'][7:], receipt='fixture')
     if code == 'ariadne.audit':
         r.update(findings=[], no_material_defect=True)
     if code == 'horus.run_suite':

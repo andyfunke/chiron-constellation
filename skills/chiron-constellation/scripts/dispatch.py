@@ -121,7 +121,7 @@ class Line:
     out  {id, tools_for, code}           in  {id, tools}
     """
 
-    def __init__(self, session, patience=30, source=None, sink=None):
+    def __init__(self, session, patience=None, source=None, sink=None):
         self.session = Path(session).resolve()
         self.patience = patience
         self.source, self.sink = source or sys.stdin, sink or sys.stdout
@@ -218,12 +218,11 @@ def main(argv=None):
     parser.add_argument('manifest', type=Path)
     parser.add_argument('workspace', type=Path)
     parser.add_argument('--capacity', type=int,
-                        help='the most steps the host can run at once; unstated, the swarm '
-                             'starts at 4 and scales up')
-    parser.add_argument('--stall-seconds', type=float, default=30,
-                        help='silence that marks a worker stalled')
-    parser.add_argument('--tool-deadline', type=float, default=600,
-                        help='longest tool or test run in a step that has a shell')
+                        help='the most steps the host can hold at once; unstated, the queue sets the swarm size')
+    parser.add_argument('--stall-seconds', type=float,
+                        help='silence that means a worker is gone; only for a host that cannot see that itself')
+    parser.add_argument('--tool-deadline', type=float,
+                        help='longest tool or test run in a step that has a shell; only with --stall-seconds')
     parser.add_argument('--parallax-dir', type=Path,
                         help='trusted, host-only directory of ticket.json evidence snapshots')
     args = parser.parse_args(argv)
@@ -251,7 +250,7 @@ def main(argv=None):
                 return None
 
         run.binding.setdefault('ada.checkpoint', {})['parallax'] = evidence
-    for op in run.settings['shell_operators']:
+    for op in run.settings['shell_operators'] if args.tool_deadline else ():
         run.binding.setdefault(op, {})['deadline'] = args.tool_deadline
     try:
         result = run.run(args.capacity)
