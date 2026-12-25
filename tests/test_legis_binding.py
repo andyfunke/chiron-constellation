@@ -101,8 +101,7 @@ class Installed(unittest.TestCase):
         self.assertFalse(pending)
         self.assertEqual(calls[:2],[('chiron.install','execute'),('ada.checkpoint','review')])
         # Only the installation was read: horus.admit has no recipient, and nothing follows it.
-        self.assertEqual([(r['operator'],r['phase']) for r in run.state['ledger']],
-                         [('chiron.install','execute'),('ada.checkpoint','review')])
+        self.assertEqual(len(run.state['accepted']),1)
         self.assertFalse(run.complete)
 
     def test_mirror(self):

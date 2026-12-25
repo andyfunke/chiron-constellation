@@ -7,11 +7,11 @@
   "skills": {
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "4fb54e6c9296cc28ba70cd6a9770017acd941581"
+      "commit": "f2b639b3a3e7c48a8286f906bef9d6323c298ad5"
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "4fb54e6c9296cc28ba70cd6a9770017acd941581"
+      "commit": "f2b639b3a3e7c48a8286f906bef9d6323c298ad5"
     },
     "jacquard": {
       "repo": "andyfunke/jacquard",
@@ -27,7 +27,7 @@
     },
     "supergit": {
       "repo": "andyfunke/supergit",
-      "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
+      "commit": "f4a0eb60d84d8003649020e88de0073d0a4c5711"
     },
     "triple-hecate": {
       "repo": "andyfunke/triple-hecate",
@@ -39,11 +39,11 @@
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "95a957002b75c9b280992ec6aa5fc36ba1f4848c"
+      "commit": "f44b4b96ab72982d8728658238ff2440463b18ea"
     },
     "ariadne": {
       "repo": "andyfunke/ariadne",
-      "commit": "6931d30e2ee9bbb0a3a8f1b9b464536b2ce87f4a"
+      "commit": "b536cc2a0c7f65bc1ee9505b11e59930e745740b"
     }
   }
 }
