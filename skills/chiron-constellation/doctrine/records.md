@@ -1,6 +1,6 @@
 # Records and hash keys
 
-A reference is `key@revision`. The key names an item and stays the same while the item changes. The revision is the hash of its content. Supergit computes both.
+A reference is `key@revision`. The key says where an item sits in the one tree of the run: its kind, its number, its parent and where its children go, all read from the key by Supergit's `hashing.py position`. It stays the same while the item changes. The revision is the hash of its content.
 
 Use references for anything reused, sent separately, joined with other text or consumed by a different actor: specification and rule slices, scripts, operators with their inputs and outputs, and every value one step hands to the next.
 

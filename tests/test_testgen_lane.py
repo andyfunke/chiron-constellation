@@ -15,6 +15,27 @@ from dispatch import bind
 from test_transport import BOOK, CORPSE, GOOD, SENTENCE, SHELL, answer, lowered
 
 PACKAGE = os.environ['CHIRON_PACKAGE']
+SPEC = '''# Toy
+
+R01 • Root • a. Build the toy.
+R02 • Count • all epochs. Count from one.
+
+### Epoch table
+
+| Epoch | Contract |
+|---|---|
+| a | none ~ Item ~ make ~ Maker |
+| b | a ~ Item ~ paint ~ Painter |
+| c | none ~ Item ~ pack ~ Packer |
+
+### Typed ports
+
+| Port | Producer | Operations |
+|---|---|---|
+| Maker | a | `make(): number` |
+| Painter | b | `paint(id: number): void` |
+| Packer | c | `pack(): void` |
+'''
 ACTORS = {op['recipient'] for op in BOOK['operators'].values()} | {'lovelace'}
 
 
@@ -202,6 +223,80 @@ class Lane(unittest.TestCase):
         run = self.run_it(change)
         self.assertEqual(built[-1], 'card:c0')
         self.assertEqual(run.state['swarm'], dict(epochs=41, agents=41, replaced=0, at_once=41))
+
+    def genesis(self):
+        sys.path.insert(0, PACKAGE + '/references/patrons/legis/scripts')
+        import slices
+        self.manifest.update(slices.manifest(SPEC, 'lane'))
+        slices.admit(SPEC, Path(self.space)/'ast', 'toy')
+        return slices
+
+    def test_a_handoff_is_wired_while_another_epoch_is_still_being_built(self):
+        self.genesis()
+        wired, order = threading.Event(), []
+
+        def change(code, f, reply, records):
+            if f['phase'] != 'execute':
+                return
+            with self.lock:
+                order.append((code, f['scope']))
+            if code == 'hecate.enumerate':
+                records[reply['value']]['children'] = [dict(SENTENCE, spec=f['spec_lines'][0])]
+            if code == 'horus.wire':
+                wired.set()
+            if (code, f['scope']) == ('megistus.lower_code', 'card:c'):
+                self.assertTrue(wired.wait(30), 'the handoff waited for c')
+        run = self.run_it(change)
+        wire = next(i for i, (code, _) in enumerate(order) if code == 'horus.wire')
+        for card in 'ab':
+            self.assertLess(order.index(('megistus.lower_code', 'card:' + card)), wire)
+        self.assertLess(wire, next(i for i, (c, s) in enumerate(order)
+                                   if s == 'card:c' and c == 'horus.epoch_qualify'))
+        self.assertLess(wire, next(i for i, (c, _) in enumerate(order) if c == 'horus.swarm_collect'))
+        self.assertTrue(run.complete, self.end)
+
+    def test_a_changed_row_runs_only_its_own_epoch_again(self):
+        slices = self.genesis()
+
+        def change(code, f, reply, records):
+            if f['phase'] == 'execute' and code == 'hecate.enumerate':
+                records[reply['value']]['children'] = [dict(SENTENCE, spec=f['spec_lines'][0])]
+        run = self.run_it(change)
+        self.assertTrue(run.complete, self.end)
+        before = dict(run.state['slices'])
+        self.calls.clear()
+        slices.admit(SPEC.replace('pack(): void', 'pack(): number'), Path(self.space)/'ast', 'toy')
+        run = self.run_it(change, resume=True)
+        self.assertTrue(run.complete, self.end)
+        self.assertEqual({n for n, r in run.state['slices'].items() if r != before[n]}, {'c', 'ROOT'})
+        self.assertEqual({r.split('@')[0] for r in run.state['slices'].values()},
+                         {r.split('@')[0] for r in before.values()}, 'no key changes')
+        self.assertEqual({s for c, s, p, _ in self.calls if p == 'execute' and s.startswith(('card:', 'edge:'))},
+                         {'card:c'})
+
+    def test_every_node_of_a_run_hangs_under_the_ast_the_specification_filled(self):
+        slices, given = self.genesis(), {}
+
+        def change(code, f, reply, records):
+            if f['phase'] == 'execute' and code == 'hecate.enumerate':
+                records[reply['value']]['children'] = [dict(SENTENCE, spec=f['spec_lines'][0])]
+                given[f['scope']] = f['slice']['key']
+        run = self.run_it(change)
+        self.assertTrue(run.complete, self.end)
+        store = run.nodes
+        top = json.loads(store.get(run.genesis))
+        self.assertEqual(slices.joined(json.loads(store.get(r)) for r in top['out']), SPEC)
+        self.assertEqual(given, {('card:' + n if n != 'ROOT' else n): r for n, r in top['slices'].items()
+                                 if ':' not in n})
+        epoch = given['card:a'].split('@')[0]
+        stem = store.hashing.position(epoch)['stem']
+        self.assertTrue([k for k in run.state['ast'].values() if k.startswith(stem)])
+        for reference in run.state['ast'].values():
+            at = store.hashing.position(reference)
+            self.assertEqual(at['namespace'], 'toy')
+            while at['parent']:                          # every parent is a named place, up to the top
+                self.assertTrue(at['key'] in {k for k, _ in store.names.rows()}, at)
+                at = store.hashing.position(at['parent'])
 
     def test_a_second_agent_on_an_epoch_is_refused_unless_the_first_is_lost(self):
         def change(why):

@@ -3,7 +3,7 @@
   "skills": {
     "canary": {
       "repo": "andyfunke/canary",
-      "commit": "7a5ff87f51640497187f454780b13442ece34bd4",
+      "commit": "a501d98dadf9655c76909452344c0fb2324b8d5f",
       "entry": "references/patrons/canary/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -16,15 +16,15 @@
         "scripts/canary.py": {
           "path": "references/patrons/canary/scripts/canary.py",
           "repository_path": "skills/canary/scripts/canary.py",
-          "sha256": "bc3f1631d73497f2a56358642ddb6519d63a3aaebb0a6d0596e8b988c017080e",
-          "bytes": 34745,
-          "git_blob": "c22f3af6eefe61373bbe02c378864c24ab70cf6e"
+          "sha256": "0c8b153cc37014c98d400577d9e96f6fd05a2b6cd05ba167dd7a0bfcc91c7727",
+          "bytes": 34299,
+          "git_blob": "a933bece3926b0539a638262d6be2ef960ee6d9f"
         }
       }
     },
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "1456ee6d4e4a9af1f08a0d3380387058657a897d",
+      "commit": "df8dbc858d0327d1b7253b35475182a87af12bc3",
       "entry": "references/patrons/chiron-ledgers/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -44,9 +44,9 @@
         "scripts/chiron_ledgers.py": {
           "path": "references/patrons/chiron-ledgers/scripts/chiron_ledgers.py",
           "repository_path": "utilities/chiron-ledgers/scripts/chiron_ledgers.py",
-          "sha256": "1bc236e4081b7ff3eaa0e14b4228e72434fbd0d819d8fcf7ff32ff79e466f636",
-          "bytes": 23538,
-          "git_blob": "974d5b113fc505017715d973567b288b5b673c2f"
+          "sha256": "b0d7a1b1f1d272f0255f2b5bea7af4fa85950a299023f1c40ad78b1737f43baa",
+          "bytes": 23204,
+          "git_blob": "39448ec29cac538490ff27a322365fc649e7f278"
         },
         "tests/test_chiron_ledgers.py": {
           "path": "references/patrons/chiron-ledgers/tests/test_chiron_ledgers.py",
@@ -59,36 +59,36 @@
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "228a0e0b0ff8bc3b927f46bacfafc2bc5e380965",
+      "commit": "df8dbc858d0327d1b7253b35475182a87af12bc3",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
           "path": "references/patrons/horus/PROCEDURE.md",
           "repository_path": "skills/horus/SKILL.md",
-          "sha256": "539a8c0c7bd41fae35bd2ffc318ae9b57c6cdba80867d944dbe55fd0a7715fcb",
-          "bytes": 8279,
-          "git_blob": "e5e79aae4f7985e78886fcb8243514a9ba046d3e"
+          "sha256": "4613d25e21cc31729ced010dbb57ce9150f043efb59c1a674ed85b0ad2a6822d",
+          "bytes": 8273,
+          "git_blob": "a1ce5872a88f3c04708b60d119a9db7375c1e8be"
         },
         "constellation-lock.json": {
           "path": "references/patrons/horus/constellation-lock.json",
           "repository_path": "skills/horus/constellation-lock.json",
-          "sha256": "21eaa560421fcbd8b32337ae01d6fb95cdef0fbe6a30c75b17f997c71aa84965",
+          "sha256": "3b7a4289f5131be026b1f896a57d81fd0fe3b114b7e78f243b0bdcae77d0f652",
           "bytes": 1224,
-          "git_blob": "e24c2f138e1ceaaa2c446d5e0ecc204424a8b181"
+          "git_blob": "9716f850dc0fe372f31ce2819f21cbea6c53eefe"
         },
         "pin-lock.json": {
           "path": "references/patrons/horus/pin-lock.json",
           "repository_path": "skills/horus/pin-lock.json",
-          "sha256": "39a89abaa39db312e4515e11cc7efe503b0cc2b018d1108f0a5457111ec95e80",
-          "bytes": 28951,
-          "git_blob": "79b664ffd1f3a34a6fa2a9b68fa8f34f9a990604"
+          "sha256": "e67d4fc514bb2bca696b696f746a5f550d7a0ebd7a6a316ac03d32ef15fdb54e",
+          "bytes": 28952,
+          "git_blob": "d73802df6e7d42f6baaf71fa466e10112e6c431d"
         },
         "references/agent-execution.md": {
           "path": "references/patrons/horus/references/agent-execution.md",
           "repository_path": "skills/horus/references/agent-execution.md",
-          "sha256": "ba1035ca67e29725324883f36fded92fa16299b336361ce97e58dec77823e8fd",
-          "bytes": 11581,
-          "git_blob": "6b1a7677cb0c30023c32407fffa6ddb14d0974c9"
+          "sha256": "f58c7eaebe7bd13e0b46d7686b257ef0fe25c9b3d80aca6b51b6a3e643b58b28",
+          "bytes": 11575,
+          "git_blob": "7838698c5f5e08ebec347526602f297fbf274a63"
         },
         "references/genesis-round.md": {
           "path": "references/patrons/horus/references/genesis-round.md",
@@ -100,23 +100,23 @@
         "references/legis.md": {
           "path": "references/patrons/horus/references/legis.md",
           "repository_path": "skills/horus/references/legis.md",
-          "sha256": "1e73121597e3bc8065a5e0f64935b1b8db316abcec79a41eca5fb2c163bff596",
-          "bytes": 26067,
-          "git_blob": "617bfd3c44048e114281c6862f6daba735a81a7f"
+          "sha256": "ea30938b98d5d43e5481db8147a33d1654e2c9b8dfc6b25bc6f53bfebdaecf92",
+          "bytes": 26623,
+          "git_blob": "ccce39c73781e7162a8ea153764a42dc279f9e94"
         },
         "references/swarm-delivery.md": {
           "path": "references/patrons/horus/references/swarm-delivery.md",
           "repository_path": "skills/horus/references/swarm-delivery.md",
-          "sha256": "5bc42d4a924de5c737a432df6c10cddcfcec4d925766044e8f43d5e8979e7e3c",
-          "bytes": 5218,
-          "git_blob": "90012ef8df73de6d642e79a6b62007465520d13a"
+          "sha256": "41b0b70bfdf491e30fd7b65af68e7a87e2df46c65ce5799e604c32fb51b82c34",
+          "bytes": 5388,
+          "git_blob": "e14c8fe4415ec9d8a6850bd6a2ca0ce9abd0c01b"
         },
         "scripts/legis_host.py": {
           "path": "references/patrons/horus/scripts/legis_host.py",
           "repository_path": "skills/horus/scripts/legis_host.py",
-          "sha256": "586ffc18a1be7241fcc5c8deccbee64b5d57ea50956bb91d8f2c40d92b8c1cb9",
-          "bytes": 165377,
-          "git_blob": "711c47a26d6fb9609902bec8e48e7e4fac5a5265"
+          "sha256": "0c8decba77a6aaac11c1284e0fd5d03692ae1f6d43109f1abb4a07a6ba37f0f3",
+          "bytes": 168354,
+          "git_blob": "8318d8d5d12d4d54f730bb9ebb9f0d76d1073da9"
         },
         "references/panoptic.md": {
           "path": "references/patrons/horus/references/panoptic.md",
@@ -135,9 +135,9 @@
         "scripts/false_battery.py": {
           "path": "references/patrons/horus/scripts/false_battery.py",
           "repository_path": "skills/horus/scripts/false_battery.py",
-          "bytes": 4716,
-          "sha256": "3663a0ea31156c0fd0796b62b98dfcec11f0dbcea77170022909d8b19d0d5549",
-          "git_blob": "1796a9a25c124114a7f9e0ee5b356b49fa571abb"
+          "bytes": 4727,
+          "sha256": "ea0064d3bb0160bd5e53efcdfbde2d394b80b37872a77111af9a1e4f560a7236",
+          "git_blob": "53ccad666c501fc3f924d0ad416ba92f03c66d84"
         },
         "scripts/parallax.py": {
           "path": "references/patrons/horus/scripts/parallax.py",
@@ -149,9 +149,9 @@
         "scripts/receipts.py": {
           "path": "references/patrons/horus/scripts/receipts.py",
           "repository_path": "skills/horus/scripts/receipts.py",
-          "sha256": "7dc028075d614a3c3f4446c3ef068dfe66199a9e8ff91322c47b6417116af649",
-          "bytes": 21557,
-          "git_blob": "42cc3b0c2312e1be5fe31024f462bf1c7c5d0d46"
+          "sha256": "ead1511ba19faeec58637a12fa62960626ac1ab0efd9ce45e5398b1c14b94a6b",
+          "bytes": 21743,
+          "git_blob": "844432d1613933db1d9cb8aad0e69aa513122b1d"
         }
       }
     },
@@ -234,22 +234,22 @@
     },
     "supergit": {
       "repo": "andyfunke/supergit",
-      "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f",
+      "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849",
       "entry": "references/patrons/supergit/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
           "path": "references/patrons/supergit/PROCEDURE.md",
           "repository_path": "skills/supergit/SKILL.md",
-          "sha256": "d4473cef2cd97b61e584202cbe9ba955ffde5d87a42d9116653787bd6b64f6e5",
-          "bytes": 3340,
-          "git_blob": "e45e1a008b27f3ed5196d5031ce385e981ad7d6d"
+          "sha256": "c223bd3afc5d020289c970274848f08c3c11f9595eec74fc2d270378fd248875",
+          "bytes": 3363,
+          "git_blob": "3c4d0ea0ac271f1ce1252c65b5feb1e96098a288"
         },
         "references/doctrine.md": {
           "path": "references/patrons/supergit/references/doctrine.md",
           "repository_path": "skills/supergit/references/doctrine.md",
-          "sha256": "37c74794b9f4bd445ca11e4f03055365385e39f16a42f08a4f8c9abe482308f3",
-          "bytes": 22370,
-          "git_blob": "0e4a3096273d53d34f0540a1f99b362bbfb1be26"
+          "sha256": "0fe30e303094100358e88984aa284363e2f7ea041062ad9c5cde6175fb46f36b",
+          "bytes": 23505,
+          "git_blob": "242fba3dfcf6276262077f08c9d520ec5e6a4540"
         },
         "scripts/index.py": {
           "path": "references/patrons/supergit/scripts/index.py",
@@ -261,9 +261,9 @@
         "scripts/supergit/__init__.py": {
           "path": "references/patrons/supergit/scripts/supergit/__init__.py",
           "repository_path": "skills/supergit/scripts/supergit/__init__.py",
-          "sha256": "deaca0bd31c899d1f5aa70a193185bf8f8fd9344bfa6c0985573e2b20513ea1d",
-          "bytes": 7593,
-          "git_blob": "fb1432224ff03f70c644797af456f13da8ef6236"
+          "sha256": "c77717d1b677385dc554513be8333247922a54785e82ceaffad303a5ef12979c",
+          "bytes": 7436,
+          "git_blob": "d23ec5ecdc210d062295a09793a3ba99e2b54e09"
         },
         "scripts/supergit/__main__.py": {
           "path": "references/patrons/supergit/scripts/supergit/__main__.py",
@@ -275,16 +275,16 @@
         "scripts/supergit/hashing.py": {
           "path": "references/patrons/supergit/scripts/supergit/hashing.py",
           "repository_path": "skills/supergit/scripts/supergit/hashing.py",
-          "sha256": "8c6052c91b058508454c2697d11bfc5ea0846afb481e698a273054e1c608333f",
-          "bytes": 2781,
-          "git_blob": "6461878a2a5b20db1b26b6b699562f00f28c1f80"
+          "sha256": "ecc7532f2559765810f0b2983a37a259c2144f693a71748800a2c7cd714f793e",
+          "bytes": 6213,
+          "git_blob": "3dfaeb3a145e7fe40f54b6e755cf58aaa7163b5a"
         },
         "scripts/supergit/patch.py": {
           "path": "references/patrons/supergit/scripts/supergit/patch.py",
           "repository_path": "skills/supergit/scripts/supergit/patch.py",
-          "sha256": "e9e08305c8e1bdec9d12eb28ac1b4d74904e3b8f82b93fedb821ae006754fd5b",
-          "bytes": 12877,
-          "git_blob": "5638b6919e839284ed7392ddd61ebc9496e33deb"
+          "sha256": "2863bed37e4b8fef0c10fb92280a9baf46f91e9bb3bcb5781ee338b0e0052f6b",
+          "bytes": 12843,
+          "git_blob": "7da33e346aecbfa8fc3ccdd1b73b3b630da527c1"
         },
         "scripts/supergit/replay.py": {
           "path": "references/patrons/supergit/scripts/supergit/replay.py",
@@ -297,15 +297,15 @@
     },
     "triple-hecate": {
       "repo": "andyfunke/triple-hecate",
-      "commit": "e3e8ad786ef28187a4db7a78c5d70cdd1669ddfa",
+      "commit": "ffdc8174b7d5a24ec068bae6a7647d9c308a1390",
       "entry": "references/patrons/triple-hecate/PROCEDURE.md",
       "files": {
         "assets/cell-catalogue.tsv": {
           "path": "references/patrons/triple-hecate/assets/cell-catalogue.tsv",
           "repository_path": "skills/triple-hecate/assets/cell-catalogue.tsv",
-          "sha256": "9aa67bae3a90f9f31d7ea87b843ff1d94ec42bbd68ce716f9fd054df132549be",
-          "bytes": 52933,
-          "git_blob": "8b05b2b9d3a819964ac7cb78529011c643e5c259"
+          "sha256": "a6ae920b26ba2d6ffb1e340fad9abc36eaf32d970c96d7679a162dbe1c8e9771",
+          "bytes": 33417,
+          "git_blob": "eb33d365c6093fe3156248b83b5d6a8449155026"
         },
         "PROCEDURE.md": {
           "path": "references/patrons/triple-hecate/PROCEDURE.md",
@@ -317,11 +317,11 @@
         "references/doctrine.md": {
           "path": "references/patrons/triple-hecate/references/doctrine.md",
           "repository_path": "skills/supergit/references/doctrine.md",
-          "sha256": "37c74794b9f4bd445ca11e4f03055365385e39f16a42f08a4f8c9abe482308f3",
-          "bytes": 22370,
-          "git_blob": "0e4a3096273d53d34f0540a1f99b362bbfb1be26",
+          "sha256": "0fe30e303094100358e88984aa284363e2f7ea041062ad9c5cde6175fb46f36b",
+          "bytes": 23505,
+          "git_blob": "242fba3dfcf6276262077f08c9d520ec5e6a4540",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "references/legacy/ecta-spec.md": {
           "path": "references/patrons/triple-hecate/references/legacy/ecta-spec.md",
@@ -340,16 +340,16 @@
         "references/triple_hecate.md": {
           "path": "references/patrons/triple-hecate/references/triple_hecate.md",
           "repository_path": "skills/triple-hecate/references/triple_hecate.md",
-          "sha256": "a8714643eb6bfd6dc94466801129f799fa871924f4a10697c2f03affdf533566",
-          "bytes": 37289,
-          "git_blob": "13b8f0c84bff25ed0a370b646cdd3dd05c52bdb4"
+          "sha256": "a1a15e4362e44ed2d4ced31c433cfc481c3013c71931a4128b2bb245f9a1c227",
+          "bytes": 37336,
+          "git_blob": "af33f8dd47b29498fb732322cd67e0a4161323b0"
         },
         "scripts/build_cell_catalogue.py": {
           "path": "references/patrons/triple-hecate/scripts/build_cell_catalogue.py",
           "repository_path": "skills/triple-hecate/scripts/build_cell_catalogue.py",
-          "sha256": "bf1f23252fc56a0195307835f9ebc51beed4f31e2842039a933f25d528dedad9",
-          "bytes": 1674,
-          "git_blob": "aa74f5c4d95b7d0256047e3ebb9dbeaf9973ee41"
+          "sha256": "9d7889ff492d7800a5fd01e01139711398b09373e037f7e0b0ab29ff3fc617f6",
+          "bytes": 1597,
+          "git_blob": "42f01de2f0d6360515ebc48f4af2c83828152a19"
         },
         "scripts/hecate_hash.py": {
           "path": "references/patrons/triple-hecate/scripts/hecate_hash.py",
@@ -365,16 +365,16 @@
           "bytes": 156,
           "git_blob": "65da98cb88563db54361d98a9994b500dfb1fee7",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/__init__.py": {
           "path": "references/patrons/triple-hecate/scripts/supergit/__init__.py",
           "repository_path": "skills/supergit/scripts/supergit/__init__.py",
-          "sha256": "deaca0bd31c899d1f5aa70a193185bf8f8fd9344bfa6c0985573e2b20513ea1d",
-          "bytes": 7593,
-          "git_blob": "fb1432224ff03f70c644797af456f13da8ef6236",
+          "sha256": "c77717d1b677385dc554513be8333247922a54785e82ceaffad303a5ef12979c",
+          "bytes": 7436,
+          "git_blob": "d23ec5ecdc210d062295a09793a3ba99e2b54e09",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/__main__.py": {
           "path": "references/patrons/triple-hecate/scripts/supergit/__main__.py",
@@ -383,25 +383,25 @@
           "bytes": 4063,
           "git_blob": "b9be0e8822fae38be0e29c3cc6fc5a328a2743a0",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/hashing.py": {
           "path": "references/patrons/triple-hecate/scripts/supergit/hashing.py",
           "repository_path": "skills/supergit/scripts/supergit/hashing.py",
-          "sha256": "8c6052c91b058508454c2697d11bfc5ea0846afb481e698a273054e1c608333f",
-          "bytes": 2781,
-          "git_blob": "6461878a2a5b20db1b26b6b699562f00f28c1f80",
+          "sha256": "ecc7532f2559765810f0b2983a37a259c2144f693a71748800a2c7cd714f793e",
+          "bytes": 6213,
+          "git_blob": "3dfaeb3a145e7fe40f54b6e755cf58aaa7163b5a",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/patch.py": {
           "path": "references/patrons/triple-hecate/scripts/supergit/patch.py",
           "repository_path": "skills/supergit/scripts/supergit/patch.py",
-          "sha256": "e9e08305c8e1bdec9d12eb28ac1b4d74904e3b8f82b93fedb821ae006754fd5b",
-          "bytes": 12877,
-          "git_blob": "5638b6919e839284ed7392ddd61ebc9496e33deb",
+          "sha256": "2863bed37e4b8fef0c10fb92280a9baf46f91e9bb3bcb5781ee338b0e0052f6b",
+          "bytes": 12843,
+          "git_blob": "7da33e346aecbfa8fc3ccdd1b73b3b630da527c1",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/replay.py": {
           "path": "references/patrons/triple-hecate/scripts/supergit/replay.py",
@@ -410,7 +410,7 @@
           "bytes": 7178,
           "git_blob": "9f1bd73e02a0ce32edaed05c877e9af513351df0",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "supergit.json": {
           "path": "references/patrons/triple-hecate/supergit.json",
@@ -422,17 +422,17 @@
         "SUPERGIT.md": {
           "path": "references/patrons/triple-hecate/SUPERGIT.md",
           "repository_path": "skills/supergit/SKILL.md",
-          "sha256": "d4473cef2cd97b61e584202cbe9ba955ffde5d87a42d9116653787bd6b64f6e5",
-          "bytes": 3340,
-          "git_blob": "e45e1a008b27f3ed5196d5031ce385e981ad7d6d",
+          "sha256": "c223bd3afc5d020289c970274848f08c3c11f9595eec74fc2d270378fd248875",
+          "bytes": 3363,
+          "git_blob": "3c4d0ea0ac271f1ce1252c65b5feb1e96098a288",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         }
       }
     },
     "trismegistus": {
       "repo": "andyfunke/trismegistus",
-      "commit": "009409415caf2bfa0742192ad9849d369457f46b",
+      "commit": "1edc943df33cb28ff9147183e79ea727198ddf48",
       "entry": "references/patrons/trismegistus/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -445,18 +445,18 @@
         "references/doctrine.md": {
           "path": "references/patrons/trismegistus/references/doctrine.md",
           "repository_path": "skills/supergit/references/doctrine.md",
-          "sha256": "37c74794b9f4bd445ca11e4f03055365385e39f16a42f08a4f8c9abe482308f3",
-          "bytes": 22370,
-          "git_blob": "0e4a3096273d53d34f0540a1f99b362bbfb1be26",
+          "sha256": "0fe30e303094100358e88984aa284363e2f7ea041062ad9c5cde6175fb46f36b",
+          "bytes": 23505,
+          "git_blob": "242fba3dfcf6276262077f08c9d520ec5e6a4540",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "references/trismegistus.md": {
           "path": "references/patrons/trismegistus/references/trismegistus.md",
           "repository_path": "skills/trismegistus/references/trismegistus.md",
-          "sha256": "bb11f0a5a13be10a2eebc59803b1e1de94769390ddfde9e8e06354a26050888b",
-          "bytes": 24429,
-          "git_blob": "aa9d5d29445867576967558ccff6abb01311c995"
+          "sha256": "21a6dff026fb79574746d38706ee8e4e018fc96c7f77755fb5f1df4d2dc3890b",
+          "bytes": 24476,
+          "git_blob": "6e9be89e7ce04bfd4dfeab5146e7b5f931819641"
         },
         "scripts/index.py": {
           "path": "references/patrons/trismegistus/scripts/index.py",
@@ -465,16 +465,16 @@
           "bytes": 156,
           "git_blob": "65da98cb88563db54361d98a9994b500dfb1fee7",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/__init__.py": {
           "path": "references/patrons/trismegistus/scripts/supergit/__init__.py",
           "repository_path": "skills/supergit/scripts/supergit/__init__.py",
-          "sha256": "deaca0bd31c899d1f5aa70a193185bf8f8fd9344bfa6c0985573e2b20513ea1d",
-          "bytes": 7593,
-          "git_blob": "fb1432224ff03f70c644797af456f13da8ef6236",
+          "sha256": "c77717d1b677385dc554513be8333247922a54785e82ceaffad303a5ef12979c",
+          "bytes": 7436,
+          "git_blob": "d23ec5ecdc210d062295a09793a3ba99e2b54e09",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/__main__.py": {
           "path": "references/patrons/trismegistus/scripts/supergit/__main__.py",
@@ -483,25 +483,25 @@
           "bytes": 4063,
           "git_blob": "b9be0e8822fae38be0e29c3cc6fc5a328a2743a0",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/hashing.py": {
           "path": "references/patrons/trismegistus/scripts/supergit/hashing.py",
           "repository_path": "skills/supergit/scripts/supergit/hashing.py",
-          "sha256": "8c6052c91b058508454c2697d11bfc5ea0846afb481e698a273054e1c608333f",
-          "bytes": 2781,
-          "git_blob": "6461878a2a5b20db1b26b6b699562f00f28c1f80",
+          "sha256": "ecc7532f2559765810f0b2983a37a259c2144f693a71748800a2c7cd714f793e",
+          "bytes": 6213,
+          "git_blob": "3dfaeb3a145e7fe40f54b6e755cf58aaa7163b5a",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/patch.py": {
           "path": "references/patrons/trismegistus/scripts/supergit/patch.py",
           "repository_path": "skills/supergit/scripts/supergit/patch.py",
-          "sha256": "e9e08305c8e1bdec9d12eb28ac1b4d74904e3b8f82b93fedb821ae006754fd5b",
-          "bytes": 12877,
-          "git_blob": "5638b6919e839284ed7392ddd61ebc9496e33deb",
+          "sha256": "2863bed37e4b8fef0c10fb92280a9baf46f91e9bb3bcb5781ee338b0e0052f6b",
+          "bytes": 12843,
+          "git_blob": "7da33e346aecbfa8fc3ccdd1b73b3b630da527c1",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/supergit/replay.py": {
           "path": "references/patrons/trismegistus/scripts/supergit/replay.py",
@@ -510,7 +510,7 @@
           "bytes": 7178,
           "git_blob": "9f1bd73e02a0ce32edaed05c877e9af513351df0",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         },
         "scripts/trismegistus_hash.py": {
           "path": "references/patrons/trismegistus/scripts/trismegistus_hash.py",
@@ -529,17 +529,17 @@
         "SUPERGIT.md": {
           "path": "references/patrons/trismegistus/SUPERGIT.md",
           "repository_path": "skills/supergit/SKILL.md",
-          "sha256": "d4473cef2cd97b61e584202cbe9ba955ffde5d87a42d9116653787bd6b64f6e5",
-          "bytes": 3340,
-          "git_blob": "e45e1a008b27f3ed5196d5031ce385e981ad7d6d",
+          "sha256": "c223bd3afc5d020289c970274848f08c3c11f9595eec74fc2d270378fd248875",
+          "bytes": 3363,
+          "git_blob": "3c4d0ea0ac271f1ce1252c65b5feb1e96098a288",
           "repo": "andyfunke/supergit",
-          "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+          "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
         }
       }
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "4fef850b93f1c7086953da94b1596bc5f3c4ef28",
+      "commit": "95a957002b75c9b280992ec6aa5fc36ba1f4848c",
       "entry": "references/patrons/legis/PROCEDURE.md",
       "files": {
         "PROCEDURE.md": {
@@ -552,9 +552,9 @@
         "references/Legis.json": {
           "path": "references/patrons/legis/references/Legis.json",
           "repository_path": "skills/legis/references/Legis.json",
-          "sha256": "bbff6b8d2403b83859417333b4cb0283242697c3634b721e080a1a0bf0c75d26",
-          "bytes": 10002,
-          "git_blob": "97aa027de92e23b5bb3422f929a0cd562d1f8604"
+          "sha256": "55595fcd881746294f63a8c54744d612477e63ef3c096fe542cfa0a5b531dd7b",
+          "bytes": 10028,
+          "git_blob": "a9846737c864a028e4a3212de0aed6e506370235"
         },
         "references/PROCEDURE.md": {
           "path": "references/patrons/legis/references/PROCEDURE.md",
@@ -566,30 +566,30 @@
         "references/components.md": {
           "path": "references/patrons/legis/references/components.md",
           "repository_path": "skills/legis/references/components.md",
-          "sha256": "f1dab759028eb1d358242fd024d09e828fe8b8334d8262ad278a958b8615d3db",
-          "bytes": 2715,
-          "git_blob": "33e5f9c9f531cd893da4b37885efa1418eb876fe"
+          "sha256": "6aca0363bcfd7b8756fcb57d567206b817a43906ab9b9ddb154987763ca0792a",
+          "bytes": 2778,
+          "git_blob": "d2235aedeea8c536ed47608744fe5589e4e8ecb7"
         },
         "scripts/legis.py": {
           "path": "references/patrons/legis/scripts/legis.py",
           "repository_path": "skills/legis/scripts/legis.py",
-          "sha256": "bcb42f937d4f7db61c6af54524decd5d4504e71e3dc9cbd227da38035ea5f9f1",
-          "bytes": 4881,
-          "git_blob": "207a3f54f2e8b0e9954a9046decc9419830ada8a"
+          "sha256": "00d506a89d5862ad3fec8a36eed8f767a053362cc4f029653bf291e8997ae333",
+          "bytes": 5157,
+          "git_blob": "234ef592c3a71a6022c1f523298e10bd170c14a9"
         },
         "scripts/keys.py": {
           "path": "references/patrons/legis/scripts/keys.py",
           "repository_path": "skills/legis/scripts/keys.py",
-          "sha256": "d062df3e0ae177dbd44cd1539ce1221e8b3b32b14a88a831bfa01838ffc27f6b",
-          "bytes": 4186,
-          "git_blob": "b67288167df1102ed7c3f2bfda31669535f8f694"
+          "sha256": "bbefdff2903d61f42c984695cb7ba3a0fb09a519bf464b5fcceb83e927ab8ee4",
+          "bytes": 5791,
+          "git_blob": "f20b34fb003276d22e05edb38e4c76877a8a5461"
         },
         "scripts/slices.py": {
           "path": "references/patrons/legis/scripts/slices.py",
           "repository_path": "skills/legis/scripts/slices.py",
-          "sha256": "fa514cb7ddda9e655deac22b284d5fef5e4e23a0aa35ed7c5fe07c808f103cda",
-          "bytes": 19333,
-          "git_blob": "6aff5433b839fa90f8a2f6809b37bb9934349488"
+          "sha256": "9a689cd77f1e65d707a45cc72c2877de10908d13e41cfb4782d4de4c56f22127",
+          "bytes": 21880,
+          "git_blob": "6b914fa2ebd4f41aa2782766b242ce723db9ffc6"
         },
         "SKILL.md": {
           "path": "references/patrons/legis/SKILL.md",
@@ -636,16 +636,16 @@
         "scripts/index.json": {
           "path": "references/patrons/legis/scripts/index.json",
           "repository_path": "skills/legis/scripts/index.json",
-          "sha256": "491a7d12dae7b7ae81ab8ca46d5984067e5f6159cd9a4dc14c4c5ffcd7b3fb9b",
+          "sha256": "d13aa5c7a909852af40b2e49b0c79cbdd4b9fcafec38cbca69bc8167afd8f3f7",
           "bytes": 2325,
-          "git_blob": "f1752a7386e95282d5f7657ec8fbdf96aa368444"
+          "git_blob": "691b959f3287115c7591252636ddae66fcf5a8e3"
         },
         "scripts/README.md": {
           "path": "references/patrons/legis/scripts/README.md",
           "repository_path": "skills/legis/scripts/README.md",
-          "sha256": "2251f5596e20570a4109e4ddd58ad304a3f8de6b8e211a6e18b9366d0c590327",
-          "bytes": 4603,
-          "git_blob": "cae41e91a4210172501bef6893e0aac57e24c183"
+          "sha256": "409c720e39e7b7b8928e747d67592bfb25359c911082d30255fb32adc94643a4",
+          "bytes": 4677,
+          "git_blob": "60e8eee91819d4555bd07d9dea81823a2b40fdd5"
         },
         "scripts/report.py": {
           "path": "references/patrons/legis/scripts/report.py",
@@ -671,9 +671,9 @@
         "scripts/audit.py": {
           "path": "references/patrons/legis/scripts/audit.py",
           "repository_path": "skills/legis/scripts/audit.py",
-          "sha256": "b407ca33dbf6652859f01d6e78b1a500b79cf710b1faba02c61af418c5a83558",
-          "bytes": 62582,
-          "git_blob": "70bd8bd717ff51f7190ea0c494ffd575582a60b0"
+          "sha256": "6e18eef2b1beffa5428995f6b11ca7ad25c0f009d2b4e913d8034f40c703086c",
+          "bytes": 62397,
+          "git_blob": "3825ce227cb1fa67d209d750daa11c59ca311fba"
         },
         "scripts/backup.py": {
           "path": "references/patrons/legis/scripts/backup.py",
@@ -685,23 +685,23 @@
         "scripts/book.py": {
           "path": "references/patrons/legis/scripts/book.py",
           "repository_path": "skills/legis/scripts/book.py",
-          "sha256": "6560b6258000226fd5d28daf99739785d425c94c821db39853137c66ff0da2b2",
-          "bytes": 16528,
-          "git_blob": "d2ee9323a77b5c7cb96c76865dab27045d006486"
+          "sha256": "ca1c61534af3776fa78c488edf2b0ea34d9a4b02465470ca732e15e4108f5ea9",
+          "bytes": 17236,
+          "git_blob": "3b36070696683ee39832bb3397ce57bb7bedef55"
         },
         "scripts/relock.py": {
           "path": "references/patrons/legis/scripts/relock.py",
           "repository_path": "skills/legis/scripts/relock.py",
-          "sha256": "a10dd6a3150443f2ede98e9301074441b61a934ae7973d790c9bef8acc7598ef",
-          "bytes": 9009,
-          "git_blob": "eaf92715e89ccf55dab84abf747395021bfe447b"
+          "sha256": "04e84579d390b5b5ff3a5b6ba38771bb93db2c641d93aa937041d08661b992a2",
+          "bytes": 10299,
+          "git_blob": "e6aa59e2900e3237ea5d2d6f8ed1f2f165692929"
         },
         "scripts/tombstone.py": {
           "path": "references/patrons/legis/scripts/tombstone.py",
           "repository_path": "skills/legis/scripts/tombstone.py",
-          "sha256": "5a9965c2bdabc95807cb6e1c4554a199d20719f93848828585c627a19d7c0137",
-          "bytes": 30780,
-          "git_blob": "771c1c260ee82807eab245a6ee57ba6dffb44669"
+          "sha256": "903ef3739ab0b093e49565f13f91c98c594c11109a992c7028a6dd4d04b53ed7",
+          "bytes": 30859,
+          "git_blob": "f207558d54fd8f797335eaaee8769fff037213a4"
         },
         "scripts/inject.py": {
           "path": "references/patrons/legis/scripts/inject.py",
@@ -713,9 +713,9 @@
         "scripts/flow.py": {
           "path": "references/patrons/legis/scripts/flow.py",
           "repository_path": "skills/legis/scripts/flow.py",
-          "sha256": "cef0efbdfbbd9cd49da6280e39f4e91337a5e82caad6c3244a20f5dc2188e251",
-          "bytes": 34250,
-          "git_blob": "5fa9affbc412b71f743dd8fe689fefe6877aedc8"
+          "sha256": "c989faa95fc8d36541eaf89a1cf9233f5b3e28924f324cb0f1f5ec3b7eb304fd",
+          "bytes": 34724,
+          "git_blob": "81f5e3a71f5fad140df22aa861874d36b2ce4ebe"
         },
         "scripts/flow_py.py": {
           "path": "references/patrons/legis/scripts/flow_py.py",

@@ -16,6 +16,8 @@ A host with a bidirectional process channel can invoke the following command fro
 python3 -B scripts/dispatch.py PACKAGE MANIFEST.json FRESH_SESSION --stall-seconds 30 --tool-deadline 600
 ```
 
+Before that command, fill the run's AST from the specification, once, with Legis: `python3 -B references/patrons/legis/scripts/slices.py admit SPEC.md FRESH_SESSION/ast NAMESPACE`, with `SUPERGIT` naming Supergit's `hashing.py`. It calls no model. Every epoch and handoff then has its node and key before any worker starts, and each frame's `slice` names its own.
+
 Every line in both directions is one JSON object with an id. Several requests are open at once, so answer each as it finishes, in any order, repeating its id. Every epoch has a request open from the start; pass `--capacity N` only to state the most your host can run. A host that can take only one request at a time passes `--capacity 1`, or answers a second with `{"id": n, "busy": true}` without starting it; the run settles to one worker and carries on. See Horus's Swarm width rule.
 
 | Chiron writes | You answer |
@@ -96,7 +98,7 @@ account outside the workers’ writable directories.
 
 ```sh
 git clone https://github.com/andyfunke/false-battery.git
-git -C false-battery checkout --detach 8cc5fd658b846d405cf5f9bccc9fd2023c3d49d2
+git -C false-battery checkout --detach 862aa753c2ddb93233f0346ca6dc6fceeb778f8a
 export FALSE_BATTERY_HOME="$PWD/false-battery"
 python3 "$FALSE_BATTERY_HOME/battery.py"
 ```

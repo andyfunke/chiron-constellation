@@ -7,15 +7,15 @@
   "skills": {
     "canary": {
       "repo": "andyfunke/canary",
-      "commit": "7a5ff87f51640497187f454780b13442ece34bd4"
+      "commit": "a501d98dadf9655c76909452344c0fb2324b8d5f"
     },
     "chiron-ledgers": {
       "repo": "andyfunke/horus",
-      "commit": "1456ee6d4e4a9af1f08a0d3380387058657a897d"
+      "commit": "df8dbc858d0327d1b7253b35475182a87af12bc3"
     },
     "horus": {
       "repo": "andyfunke/horus",
-      "commit": "228a0e0b0ff8bc3b927f46bacfafc2bc5e380965"
+      "commit": "df8dbc858d0327d1b7253b35475182a87af12bc3"
     },
     "jacquard": {
       "repo": "andyfunke/jacquard",
@@ -35,19 +35,19 @@
     },
     "supergit": {
       "repo": "andyfunke/supergit",
-      "commit": "dc2b183b74687e7d7d1891b1ffaec503655ade5f"
+      "commit": "0a19e926dade3a9d7a6bdc1d393491304e338849"
     },
     "triple-hecate": {
       "repo": "andyfunke/triple-hecate",
-      "commit": "e3e8ad786ef28187a4db7a78c5d70cdd1669ddfa"
+      "commit": "ffdc8174b7d5a24ec068bae6a7647d9c308a1390"
     },
     "trismegistus": {
       "repo": "andyfunke/trismegistus",
-      "commit": "009409415caf2bfa0742192ad9849d369457f46b"
+      "commit": "1edc943df33cb28ff9147183e79ea727198ddf48"
     },
     "legis": {
       "repo": "andyfunke/Legis",
-      "commit": "4fef850b93f1c7086953da94b1596bc5f3c4ef28"
+      "commit": "95a957002b75c9b280992ec6aa5fc36ba1f4848c"
     },
     "ariadne": {
       "repo": "andyfunke/ariadne",

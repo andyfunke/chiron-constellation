@@ -85,7 +85,7 @@ class Installed(unittest.TestCase):
                                  ['result']['reason'], 'missing evidence')
                 self.assertEqual(pending.pop(frame['ticket']),frame['result']['value'])
                 self.assertEqual(frame['result']['ticket'],frame['ticket'])
-                self.assertTrue(frame['observation'].startswith('canary:'))
+                self.assertRegex(frame['observation'], '^[0-9a-f]{64}$')
                 self.assertEqual(frame['selection']['ticket'],frame['ticket'])
             return dict(ticket=frame['ticket'],consumed=True,evidence='fixture',
                         output=frame['output'],value=op,revision='v1',current=True,

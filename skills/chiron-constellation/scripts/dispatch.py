@@ -82,8 +82,8 @@ def verify(package):
 def bind(package, manifest, workspace, actors, **host):
     """Bind verified Horus and Legis to host-provided operator callables.
 
-    host passes Run's duties through: resume, reconcile, settings, binding, record, tools,
-    slices (the folder Legis's slices.py admit wrote).
+    host passes Run's duties through: resume, reconcile, settings, binding, record, tools.
+    The specification is read from WORKSPACE/ast, which Legis's slices.py admit fills first.
     """
     modules = verify(package)
     rules = standing_rules(json.loads((REF/'universe-template.json').read_bytes()))
@@ -224,8 +224,6 @@ def main(argv=None):
                         help='silence that marks a worker stalled')
     parser.add_argument('--tool-deadline', type=float, default=600,
                         help='longest tool or test run in a step that has a shell')
-    parser.add_argument('--slices', type=Path,
-                        help='keyed specification pieces written by Legis slices.py admit')
     parser.add_argument('--parallax-dir', type=Path,
                         help='trusted, host-only directory of ticket.json evidence snapshots')
     args = parser.parse_args(argv)
@@ -234,7 +232,7 @@ def main(argv=None):
     line = Line(args.workspace, patience=args.stall_seconds)
     actors = {n: (lambda code, frame, n=n: line.act(n, code, frame)) for n in names}
     run = line.run = bind(args.package, json.loads(args.manifest.read_bytes()), args.workspace,
-                          actors, record=line.record, tools=line.tools, slices=args.slices,
+                          actors, record=line.record, tools=line.tools,
                           settings=dict(stall_seconds=args.stall_seconds))
     if args.parallax_dir is not None:
         evidence_dir = args.parallax_dir.resolve(strict=True)

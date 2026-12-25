@@ -576,14 +576,14 @@
     {
       "id": "horus.wire",
       "actor": "horus",
-      "procedure": "Final wire-together Featuregen and integration epoch",
+      "procedure": "Wire each handoff as soon as both its epochs are built",
       "entry": "references/patrons/horus/PROCEDURE.md",
       "inputs": [
         "root",
         "authority",
         "expected_ports",
         "integration_tests",
-        "swarm_deliveries",
+        "epoch_deliveries",
         "root_frozen_tests",
         "root_integration_if_applicable"
       ],
@@ -605,6 +605,7 @@
         "authority",
         "expected_ports",
         "integration_tests",
+        "swarm_deliveries",
         "wired_candidate",
         "wire_matrix",
         "current_evidence"
@@ -1110,9 +1111,17 @@
       "scope": "run"
     },
     {
+      "from": "horus.epoch_qualify",
+      "emit": "epoch_delivery",
+      "to": "horus.wire",
+      "consume": "epoch_deliveries",
+      "guard": "both_ends_built",
+      "scope": "handoff"
+    },
+    {
       "from": "horus.swarm_collect",
       "emit": "swarm_deliveries",
-      "to": "horus.wire",
+      "to": "megistus.wire_gate",
       "consume": "swarm_deliveries",
       "guard": "all_required_deliveries",
       "scope": "root"
@@ -1494,6 +1503,7 @@
     "actual_slot_dispatched": "A real eligible slot was granted, bound and dispatched to its identified actor under available capacity and shared allowance.",
     "roster_registered": "Expected epoch slot, attempt, actor, branch, grants and return address are actually registered before dispatch.",
     "actual_epoch_delivery": "The exact qualified worker return envelope, source/test/branch revision, files, ports and local tests are present and accepted.",
+    "both_ends_built": "Both epochs of this handoff are built and current; no other epoch is waited for.",
     "all_required_deliveries": "The settled roster and source-derived expected epochs reconcile to all required current deliveries; missing/unknown/conflicting returns hold final integration without stopping siblings.",
     "integration_tests_frozen": "Root integration tests are frozen before actual root wiring.",
     "wire_candidate_returned": "The integration owner returned real composed artifact bytes, exact merge parents and a source-addressed wire matrix.",
