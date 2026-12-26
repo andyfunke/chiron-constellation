@@ -31,3 +31,7 @@ Activate the [recovery circuit](references/rail-execution.md#cc-011--convergence
 ## Doctrine
 
 The rules every run follows are in [doctrine](doctrine/). [The index](doctrine/index.json) says which operator gets which file, and the adapter will not start if a file is missing or altered. A worker reads the file named in its frame's `standing_rules` first. The host agent reads [authority](doctrine/authority.md), [records](doctrine/records.md) and [release](doctrine/release.md) itself.
+
+## Inspect the package
+
+[Constellation wrapper and permissions](../../README.md) | [Every Patron, module and pinned source](../../README.md#pantheon-map) | [Mechanical branch comparison](../../README.md#mechanical-map)
