@@ -1,0 +1,336 @@
+[
+  {
+    "ticket": "p05",
+    "mode": "clean",
+    "authority": "b38072b17c8cc4d5210c8498de1699cff86745e456b26c4477294ccca2af1f1d",
+    "seconds": 14.484,
+    "executions": {
+      "chiron.install": 1,
+      "horus.admit": 1,
+      "horus.port_contract": 1,
+      "horus.epochs": 1,
+      "horus.settle": 6,
+      "legis.holes": 1,
+      "horus.swarm_dispatch": 4,
+      "hecate.enumerate": 3,
+      "megistus.testgen": 2,
+      "codegen.emit": 2,
+      "oracle.check": 2,
+      "horus.epoch_join": 2,
+      "horus.epoch_qualify": 4,
+      "horus.wire": 1,
+      "megistus.root_integration_testgen": 1,
+      "horus.swarm_collect": 1,
+      "horus.run_suite": 1,
+      "megistus.gates": 1,
+      "examiner.independent": 1,
+      "horus.root_join": 1,
+      "horus.reduce": 1,
+      "horus.deliver": 1
+    },
+    "summary": {
+      "green": 76,
+      "hollow": 0,
+      "not_run": 0,
+      "open": 0,
+      "red": 0,
+      "unmarked": 0
+    },
+    "complete": true,
+    "tests": {
+      "Duration/test_duration.py": "482b8f5f72f3f75fdb97b15ab1013a8018861541df7eda52a8a06c4a4c6554e7",
+      "Fee/test_fee.py": "35a80136d4292099571c3e710e5303c25aa981ffd0495d6ebdf7449b0929e053",
+      "ROOT/test_whole.py": "88e5d8275622d5d8a2132e8b37ccab9b869fa1be535c6a56d4dd4cd5a18cceb8"
+    },
+    "battery": "333267a235e447aeba294d6963b233aa",
+    "exam": {
+      "passed": 33,
+      "failed": 0
+    },
+    "files": {
+      "Duration/duration.py": "4ceb498dfe2cacee48201b09d25ce3f023cf31e216162b9da2f6a0652bf0ce32",
+      "Fee/fee.py": "063282947ebfcfc2fb99bc53526f6c1d6e85065e2e0a09e75625269398106e32"
+    },
+    "wire": {
+      "command": "from duration import billable_minutes as a;from fee import fee_cents as b;print([(a(*v),b(a(*v))) for v in [(0,10),(600,611),(1439,30),(600,700)]])",
+      "expected": "[(0, 0), (11, 150), (31, 300), (100, 600)]",
+      "received": "[(0, 0), (11, 150), (31, 300), (100, 600)]"
+    }
+  },
+  {
+    "ticket": "r03",
+    "mode": "clean",
+    "authority": "b78e5875858a0d6212a4fea03d25ab7af4eec781a27feb3ab2ddfa57c21e0e6c",
+    "seconds": 27.617,
+    "executions": {
+      "chiron.install": 1,
+      "horus.admit": 1,
+      "horus.port_contract": 1,
+      "horus.epochs": 1,
+      "horus.settle": 6,
+      "legis.holes": 1,
+      "horus.swarm_dispatch": 4,
+      "hecate.enumerate": 3,
+      "megistus.testgen": 2,
+      "codegen.emit": 2,
+      "oracle.check": 2,
+      "horus.epoch_join": 2,
+      "horus.epoch_qualify": 4,
+      "horus.wire": 1,
+      "megistus.root_integration_testgen": 1,
+      "horus.swarm_collect": 1,
+      "horus.run_suite": 1,
+      "megistus.gates": 1,
+      "examiner.independent": 1,
+      "horus.root_join": 1,
+      "horus.reduce": 1,
+      "horus.deliver": 1
+    },
+    "summary": {
+      "green": 174,
+      "hollow": 0,
+      "not_run": 0,
+      "open": 0,
+      "red": 0,
+      "unmarked": 0
+    },
+    "complete": true,
+    "tests": {
+      "Card/test_card.py": "eabaabb443a83c42e82d5985025568899cc37bfb312be79ee5c5fe2956c36b4a",
+      "Fare/test_fare.py": "c83ca2ddf565a79be1e3adbfed1b0c69afab7579b2e34bacc028e58361e234cd",
+      "ROOT/test_whole.py": "6ce92361d17a86cbca6b1c7c011d3a81e5abd1b97db04718bdc350ce9ef627de"
+    },
+    "battery": "63b69017704d4205902bc05d8da4842c",
+    "exam": {
+      "passed": 64,
+      "failed": 0
+    },
+    "files": {
+      "Card/card.py": "8434d18b5449775466ffdb83c0fb48955ddf77bb2c07daf47185437dae78ff4f",
+      "Fare/fare.py": "b280d0f7842ab3f3c21eb18f80e84069eb6e979c8c84eaf80e394ba8fb688f3f"
+    },
+    "wire": {
+      "command": "from card import top_up,ride,rides;from fare import fare;print([top_up(500),ride(fare(3)),rides(),ride(fare(1)),rides()])",
+      "expected": "[500, 260, 1, 140, 2]",
+      "received": "[500, 260, 1, 140, 2]"
+    }
+  },
+  {
+    "ticket": "c05",
+    "mode": "reject",
+    "authority": "b38072b17c8cc4d5210c8498de1699cff86745e456b26c4477294ccca2af1f1d",
+    "seconds": 6.454,
+    "executions": {
+      "chiron.install": 1,
+      "horus.admit": 1,
+      "horus.port_contract": 1,
+      "horus.epochs": 1,
+      "horus.settle": 6,
+      "legis.holes": 1,
+      "horus.swarm_dispatch": 4,
+      "hecate.enumerate": 3,
+      "megistus.testgen": 2,
+      "codegen.emit": 2,
+      "oracle.check": 2,
+      "horus.epoch_join": 2,
+      "horus.epoch_qualify": 5,
+      "megistus.root_integration_testgen": 1,
+      "horus.wire": 1,
+      "horus.swarm_collect": 1,
+      "horus.run_suite": 2,
+      "horus.flash": 2,
+      "ariadne.audit": 6
+    },
+    "summary": {
+      "green": 71,
+      "hollow": 0,
+      "not_run": 0,
+      "open": 0,
+      "red": 5,
+      "unmarked": 0
+    },
+    "complete": false,
+    "tests": {
+      "Duration/test_duration.py": "482b8f5f72f3f75fdb97b15ab1013a8018861541df7eda52a8a06c4a4c6554e7",
+      "Fee/test_fee.py": "35a80136d4292099571c3e710e5303c25aa981ffd0495d6ebdf7449b0929e053",
+      "ROOT/test_whole.py": "88e5d8275622d5d8a2132e8b37ccab9b869fa1be535c6a56d4dd4cd5a18cceb8"
+    },
+    "before": {
+      "green": 76,
+      "hollow": 0,
+      "not_run": 0,
+      "open": 0,
+      "red": 0,
+      "unmarked": 0
+    },
+    "fault": {
+      "green": 71,
+      "hollow": 0,
+      "not_run": 0,
+      "open": 0,
+      "red": 5,
+      "unmarked": 0
+    },
+    "ruling": {
+      "cause": "Regression (Direct)",
+      "owner": "Fee",
+      "node": "fee.py::fee_cents",
+      "why": "R05.1 cap changed from 2000 to 2001 at the failing function. Identical tests passed before the single edit.",
+      "prior": {
+        "own": {
+          "Duration/duration.py": "4ceb498dfe2cacee48201b09d25ce3f023cf31e216162b9da2f6a0652bf0ce32",
+          "Fee/fee.py": "063282947ebfcfc2fb99bc53526f6c1d6e85065e2e0a09e75625269398106e32"
+        },
+        "tests": {
+          "Duration/test_duration.py": "482b8f5f72f3f75fdb97b15ab1013a8018861541df7eda52a8a06c4a4c6554e7",
+          "Fee/test_fee.py": "35a80136d4292099571c3e710e5303c25aa981ffd0495d6ebdf7449b0929e053",
+          "ROOT/test_whole.py": "88e5d8275622d5d8a2132e8b37ccab9b869fa1be535c6a56d4dd4cd5a18cceb8"
+        }
+      },
+      "now": {
+        "own": {
+          "Duration/duration.py": "4ceb498dfe2cacee48201b09d25ce3f023cf31e216162b9da2f6a0652bf0ce32",
+          "Fee/fee.py": "b056b4335307efd24427a27b5a80610bdc1e07473a6888a09a20a135ea17ff15"
+        },
+        "tests": {
+          "Duration/test_duration.py": "482b8f5f72f3f75fdb97b15ab1013a8018861541df7eda52a8a06c4a4c6554e7",
+          "Fee/test_fee.py": "35a80136d4292099571c3e710e5303c25aa981ffd0495d6ebdf7449b0929e053",
+          "ROOT/test_whole.py": "88e5d8275622d5d8a2132e8b37ccab9b869fa1be535c6a56d4dd4cd5a18cceb8"
+        }
+      },
+      "keys": [
+        "Fee/test_fee.Fee.test_07@35a80136d4292099",
+        "Fee/test_fee.Fee.test_08@35a80136d4292099",
+        "Fee/test_fee.Fee.test_19@35a80136d4292099",
+        "ROOT/test_whole.Whole.test_05@88e5d8275622d5d8",
+        "ROOT/test_whole.Whole.test_08@88e5d8275622d5d8"
+      ]
+    },
+    "partial": {
+      "green": 23,
+      "red": 11
+    },
+    "owner": "codegen.emit",
+    "tombstones": {
+      "pending/open": 5
+    }
+  },
+  {
+    "ticket": "c06",
+    "mode": "repair",
+    "authority": "b38072b17c8cc4d5210c8498de1699cff86745e456b26c4477294ccca2af1f1d",
+    "seconds": 19.948,
+    "executions": {
+      "chiron.install": 1,
+      "horus.admit": 1,
+      "horus.port_contract": 1,
+      "horus.epochs": 1,
+      "horus.settle": 6,
+      "legis.holes": 1,
+      "horus.swarm_dispatch": 4,
+      "hecate.enumerate": 3,
+      "megistus.testgen": 2,
+      "codegen.emit": 2,
+      "oracle.check": 2,
+      "horus.epoch_join": 2,
+      "horus.epoch_qualify": 6,
+      "megistus.root_integration_testgen": 1,
+      "horus.wire": 1,
+      "horus.swarm_collect": 1,
+      "horus.run_suite": 3,
+      "horus.flash": 2,
+      "ariadne.audit": 2,
+      "megistus.gates": 1,
+      "examiner.independent": 1,
+      "horus.root_join": 1,
+      "horus.reduce": 1,
+      "horus.deliver": 1
+    },
+    "summary": {
+      "green": 76,
+      "hollow": 0,
+      "not_run": 0,
+      "open": 0,
+      "red": 0,
+      "unmarked": 0
+    },
+    "complete": true,
+    "tests": {
+      "Duration/test_duration.py": "482b8f5f72f3f75fdb97b15ab1013a8018861541df7eda52a8a06c4a4c6554e7",
+      "Fee/test_fee.py": "35a80136d4292099571c3e710e5303c25aa981ffd0495d6ebdf7449b0929e053",
+      "ROOT/test_whole.py": "88e5d8275622d5d8a2132e8b37ccab9b869fa1be535c6a56d4dd4cd5a18cceb8"
+    },
+    "before": {
+      "green": 76,
+      "hollow": 0,
+      "not_run": 0,
+      "open": 0,
+      "red": 0,
+      "unmarked": 0
+    },
+    "fault": {
+      "green": 71,
+      "hollow": 0,
+      "not_run": 0,
+      "open": 0,
+      "red": 5,
+      "unmarked": 0
+    },
+    "ruling": {
+      "cause": "Regression (Direct)",
+      "owner": "Fee",
+      "node": "fee.py::fee_cents",
+      "why": "R05.1 cap changed from 2000 to 2001 at the failing function. Identical tests passed before the single edit.",
+      "prior": {
+        "own": {
+          "Duration/duration.py": "4ceb498dfe2cacee48201b09d25ce3f023cf31e216162b9da2f6a0652bf0ce32",
+          "Fee/fee.py": "063282947ebfcfc2fb99bc53526f6c1d6e85065e2e0a09e75625269398106e32"
+        },
+        "tests": {
+          "Duration/test_duration.py": "482b8f5f72f3f75fdb97b15ab1013a8018861541df7eda52a8a06c4a4c6554e7",
+          "Fee/test_fee.py": "35a80136d4292099571c3e710e5303c25aa981ffd0495d6ebdf7449b0929e053",
+          "ROOT/test_whole.py": "88e5d8275622d5d8a2132e8b37ccab9b869fa1be535c6a56d4dd4cd5a18cceb8"
+        }
+      },
+      "now": {
+        "own": {
+          "Duration/duration.py": "4ceb498dfe2cacee48201b09d25ce3f023cf31e216162b9da2f6a0652bf0ce32",
+          "Fee/fee.py": "b056b4335307efd24427a27b5a80610bdc1e07473a6888a09a20a135ea17ff15"
+        },
+        "tests": {
+          "Duration/test_duration.py": "482b8f5f72f3f75fdb97b15ab1013a8018861541df7eda52a8a06c4a4c6554e7",
+          "Fee/test_fee.py": "35a80136d4292099571c3e710e5303c25aa981ffd0495d6ebdf7449b0929e053",
+          "ROOT/test_whole.py": "88e5d8275622d5d8a2132e8b37ccab9b869fa1be535c6a56d4dd4cd5a18cceb8"
+        }
+      },
+      "keys": [
+        "Fee/test_fee.Fee.test_07@35a80136d4292099",
+        "Fee/test_fee.Fee.test_08@35a80136d4292099",
+        "Fee/test_fee.Fee.test_19@35a80136d4292099",
+        "ROOT/test_whole.Whole.test_05@88e5d8275622d5d8",
+        "ROOT/test_whole.Whole.test_08@88e5d8275622d5d8"
+      ]
+    },
+    "partial": {
+      "green": 34
+    },
+    "owner": "horus.flash",
+    "tombstones": {
+      "armed/clear": 5
+    },
+    "battery": "7e3e94faac614c448cfb6f3cab5f9195",
+    "exam": {
+      "passed": 33,
+      "failed": 0
+    },
+    "files": {
+      "Duration/duration.py": "4ceb498dfe2cacee48201b09d25ce3f023cf31e216162b9da2f6a0652bf0ce32",
+      "Fee/fee.py": "063282947ebfcfc2fb99bc53526f6c1d6e85065e2e0a09e75625269398106e32"
+    },
+    "wire": {
+      "command": "from duration import billable_minutes as a;from fee import fee_cents as b;print([(a(*v),b(a(*v))) for v in [(0,10),(600,611),(1439,30),(600,700)]])",
+      "expected": "[(0, 0), (11, 150), (31, 300), (100, 600)]",
+      "received": "[(0, 0), (11, 150), (31, 300), (100, 600)]"
+    }
+  }
+]

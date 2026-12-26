@@ -2,6 +2,8 @@
 
 Execute on load. This is an agent-operated installation procedure in the current host, independent of a scripting language or a second controller. Input is the selected constellation package and authorized working environment. Output is an active `universe` record and the bound rail, ready to receive an uberspec and `go`.
 
+For session installation, use the [entry procedure](../SKILL.md) and [Horus controls](narrator.md). Resolve all paths against the same selected revision. The [public map](../../../README.md#constellation-map) lists every pinned source. A compatible host retrieves missing files, provides authorized tools and checks the bindings. The local dispatcher verifies the supplied package and does not download it. A missing required binding prevents READY. Log and narration commands never start construction.
+
 ## 1. Resolve the complete universe
 
 Read `constellation-lock.json` and the local literal `compendium.md` and `compendium-index.json`, when bundled. Resolve each selected module from its indexed entry and immutable Git revision. Retrieve missing package files from the exact registered GitHub repository, commit and repository path using the user's authorized host facility. Verify exact content against the declared SHA-256. Do not substitute a local mutable prompt merely by matching its God name.
@@ -57,7 +59,7 @@ Read `pantheon-rail.json`. For each node resolve its actor or object pointer thr
 
 Register expected mandatory and guarded nodes and returns before queueing work. Validate dependency and event graph, module availability and capability limits. Freeze the `universe` installation receipt with selected module revisions, compendium/index digests, rail revision, expected node catalog, actual bindings, host capabilities and open gaps. READY means the rail is installed with the exact admitted module procedures and an actual host binding for every applicable operation. A partial installation keeps unavailable work explicit and admits independently available actions.
 
-The host is ready to compile. An approved uberspec and go starts legis.compile. Bind the resulting Admission instructions to the verified installation and actual commission. Otherwise remain ready for the next authorized construction instruction. Installation and activation grant no independent authority to transmit data, incur costs or alter a user's product specification.
+The host is ready to compile. An approved uberspec and go starts legis.compile. The user's combined command `constellation install <Jacquard specification>` supplies go for that named local commission unless the user limits the endpoint. Bind the resulting Admission instructions to the verified installation and actual commission. Otherwise remain ready for the next authorized construction instruction. Installation and activation grant no independent authority to transmit data, incur costs or alter a user's product specification.
 
 ## CC-01.1 · Recovery binding
 For dependency records with explicit repo and commit use those instead of the enclosing module in retrieval and literal headers. Before READY verify all six origins feed the current Ada frame, observations and Horus intervention, Ada feeds the intervention and its ordinary result routes back to the saved caller. Bind the event in every host including agent-only installations. Require a live dispatch and return capability or record the gap.
